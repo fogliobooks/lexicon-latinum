@@ -7,7 +7,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const load = (k, d) => { try { const v = localStorage.getItem('lt.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem('lt.' + k, JSON.stringify(v)); } catch (e) { } };
-  const S = { settings: Object.assign({ theme: 'illustrata', font: 'mixed', fs: 16, abridge: true, clitics: true, lang: /^it/i.test(navigator.language || '') ? 'it' : 'en' }, load('settings', {})), history: load('history', []), favs: load('favs', []) };
+  const S = { settings: Object.assign({ theme: 'marco', font: 'mixed', fs: 16, abridge: true, clitics: true, lang: /^it/i.test(navigator.language || '') ? 'it' : 'en' }, load('settings', {})), history: load('history', []), favs: load('favs', []) };
   const norm = s => TM.norm(s || '');
   const strip = s => TM.strip(s || '');
   const loose = k => { k = k.replace(/x/g, 's').replace(/z/g, 's').replace(/ss/g, 's').replace(/'/g, ''); k = k.replace(/([bcdfglmnprstv])\1/g, '$1').replace(/j/g, 'i').replace(/ch/g, 'c').replace(/gh/g, 'g'); return k; };
@@ -227,7 +227,7 @@
     $('#chkupd').onclick = async () => { const b = $('#chkupd'); b.textContent = 'Checking…'; try { const r = await fetch('version.json', { cache: 'no-store' }).then(x => x.json()); if (r.build && r.build !== APP_BUILD) { toast('Update found, reloading…'); if (window.LX_REG) await window.LX_REG.update().catch(() => { }); setTimeout(() => location.reload(), 1200); return; } b.textContent = 'Up to date'; } catch (e) { b.textContent = 'Could not check'; } };
     $('#hardreload').onclick = async () => { try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } catch (e) { } location.reload(); };
   }
-  const SKINS = [['candida', 'Bianco', 'Plain white'], ['illustrata', 'Rosso', 'Treviso red and white'], ['rustic', 'Rùstego', 'Parchment and sketched icons'], ['navy', 'Note', 'Deep blue night with neon mint'], ['peach', 'Pèrsego', 'Soft apricot and terracotta'], ['marco', 'San Marco', 'The gold and crimson of the Venetian flag'], ['sage', 'Salvia', 'Cool sage greens'], ['ember', 'Brasa', 'Charcoal with glowing amber'], ['purpura', 'Viola', 'Purple with gold']];
+  const SKINS = [['marco', 'San Marco', 'The gold and crimson of the Venetian flag'], ['candida', 'Bianco', 'Plain white'], ['illustrata', 'Rosso', 'Treviso red and white'], ['rustic', 'Rùstego', 'Parchment and sketched icons'], ['navy', 'Note', 'Deep blue night with neon mint'], ['peach', 'Pèrsego', 'Soft apricot and terracotta'], ['sage', 'Salvia', 'Cool sage greens'], ['ember', 'Brasa', 'Charcoal with glowing amber'], ['purpura', 'Viola', 'Purple with gold']];
   const SKIN_PREVIEW = { navy: ['#0a1730', '#3dffc6'], peach: ['#fff0e4', '#df6b35'], marco: ['#8a1c3b', '#f3b73a'], sage: ['#edf3ea', '#2e6b4e'], ember: ['#1d1a1f', '#ff9d3f'], rustic: ['#ece0c4', '#7a3b1e'], illustrata: ['#b3362e', '#ffffff'], candida: ['#ffffff', '#8b2e2e'], purpura: ['#2a1033', '#e4b84a'] };
   const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function applyTheme() {
@@ -236,7 +236,7 @@
     document.querySelectorAll('#tabs a').forEach(a => { if (!a.dataset.label) a.dataset.label = a.textContent.trim(); const tn = [...a.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = T(a.dataset.label); });
     const qel = $('#q'); if (qel) { if (!qel.dataset.ph) qel.dataset.ph = qel.placeholder; qel.placeholder = T(qel.dataset.ph); }
     if (IS_NATIVE) r.dataset.native = '1';
-    if (!SKINS.some(k => k[0] === t)) { t = 'illustrata'; S.settings.theme = t; save('settings', S.settings); }
+    if (!SKINS.some(k => k[0] === t)) { t = 'marco'; S.settings.theme = t; save('settings', S.settings); }
     r.dataset.skin = t;
     if (S.settings.font === 'mixed') delete r.dataset.font; else r.dataset.font = S.settings.font;
     if (window.LX_EMBEDDED) r.dataset.embedded = '1';
