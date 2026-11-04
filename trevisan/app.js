@@ -1,7 +1,7 @@
 /* Lessico Trevisan — app logic */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-11-04.1643';
+  const APP_BUILD = '2026-11-04.1702';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
