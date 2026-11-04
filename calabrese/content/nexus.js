@@ -1,0 +1,14 @@
+/* Nexus: four groups of four Calabrian words. Easiest group first (0), hardest last (3). */
+var NEXUS = [
+ { groups: [['Family', 0, ['patri', 'matri', 'frati', 'soru']], ['Animals of the farm', 1, ['vacca', 'ciucciu', 'porcu', 'gaddina']], ['Things to eat', 2, ['pani', 'casu', 'pipi', 'sopressata']], ['Days of the week', 3, ['luni', 'jovi', 'sàbbatu', 'dumìnica']]] },
+ { groups: [['Parts of the body', 0, ['testa', 'manu', 'gamba', 'panza']], ['Weather', 1, ['chiovi', 'nivi', 'ventu', 'suli']], ['In the house', 2, ['tàvula', 'seggia', 'lettu', 'fucularu']], ['Said when surprised', 3, ['mannaja', 'bedda matri', 'arrassusia', 'madonna']]] },
+ { groups: [['To eat and drink', 0, ['mangiari', 'biviri', 'cociri', 'tagghiari']], ['To move', 1, ['jiri', 'veniri', 'curriri', 'turnari']], ['To speak', 2, ['parrari', 'diri', 'gridari', 'dumandari']], ['Irregular in the present', 3, ['fari', 'sapiri', 'putiri', 'vuliri']]] },
+ { groups: [['Fruit', 0, ['ficu', 'portuallu', 'pira', 'racina']], ['Trees and plants', 1, ['àrvulu', 'aliva', 'castagna', 'vigna']], ['Places in the village', 2, ['chiazza', 'chiesa', 'putìa', 'furnu']], ['Towns of Calabria', 3, ['Riggiu', 'Catanzaru', 'Cusenza', 'Cutroni']]] },
+ { groups: [['Colours', 0, ['russu', 'jancu', 'niru', 'virdi']], ['Opposites of "big"', 1, ['nicu', 'picculu', 'finu', 'curtu']], ['Good and bad', 2, ['bonu', 'malu', 'tintu', 'beddu']], ['Mean "very"', 3, ['assai', 'troppu', 'tantu', 'forti']]] },
+ { groups: [['Pronouns', 0, ['eu', 'tu', 'iddu', 'nui']], ['Little words with n', 1, ['nci', 'ndi', 'nta', 'ncunu']], ['Mean "that"', 2, ['ca', 'chi', 'mu', 'pemmu']], ['Mean "where / when / how"', 3, ['undi', 'quandu', 'comu', 'pecchì']]] },
+ { groups: [['Numbers', 0, ['dui', 'tri', 'cincu', 'deci']], ['Time of day', 1, ['matina', 'jornu', 'sira', 'notti']], ['Words for "now" and "then"', 2, ['ora', 'mo', 'tandu', 'oj']], ['Months', 3, ['jinnaru', 'maju', 'agustu', 'dicembri']]] },
+ { groups: [['Wild animals', 0, ['lupu', 'vurpi', 'serpi', 'sùrici']], ['Sea and shore', 1, ['mari', 'spiaggia', 'scogghiu', 'varca']], ['The land', 2, ['ciumara', 'muntagna', 'timpa', 'chianu']], ['Music', 3, ['tarantella', 'zampugna', 'organettu', 'tamburreddu']]] },
+ { groups: [['Clothes', 0, ['scarpa', 'cammisa', 'cappeddu', 'vestitu']], ['Kitchen things', 1, ['cuteddu', 'furchetta', 'cucchiaru', 'pignata']], ['Greek words', 2, ['naca', 'catoju', 'zìmmaru', 'cuddura']], ['People of the village', 3, ['parrinu', 'mastru', 'massaru', 'cumpari']]] },
+ { groups: [['Forms of jiri', 0, ['vaju', 'jamu', 'jiu', 'jutu']], ['Forms of fari', 1, ['fazzu', 'fici', 'fattu', 'facendu']], ['Forms of essiri', 2, ['sugnu', 'simu', 'fui', 'statu']], ['Forms of aviri', 3, ['haju', 'avimu', 'appi', 'avutu']]] },
+];
+if (typeof module === 'object' && module.exports) module.exports = NEXUS;
