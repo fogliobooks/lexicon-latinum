@@ -1,7 +1,7 @@
 /* Lessico Trevisan — app logic */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-11-04.1556';
+  const APP_BUILD = '2026-11-04.1559';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -213,8 +213,8 @@
     $('#chkupd').onclick = async () => { const b = $('#chkupd'); b.textContent = 'Checking…'; try { const r = await fetch('version.json', { cache: 'no-store' }).then(x => x.json()); if (r.build && r.build !== APP_BUILD) { toast('Update found, reloading…'); if (window.LX_REG) await window.LX_REG.update().catch(() => { }); setTimeout(() => location.reload(), 1200); return; } b.textContent = 'Up to date'; } catch (e) { b.textContent = 'Could not check'; } };
     $('#hardreload').onclick = async () => { try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } catch (e) { } location.reload(); };
   }
-  const SKINS = [['candida', 'Bianco', 'Plain white'], ['illustrata', 'Rosso', 'Treviso red and white'], ['rustic', 'Rùstego', 'Parchment and sketched icons'], ['navy', 'Note', 'Deep blue night with neon mint'], ['peach', 'Pèrsego', 'Soft apricot and terracotta'], ['blush', 'Rosa', 'Rose pink'], ['sage', 'Salvia', 'Cool sage greens'], ['ember', 'Brasa', 'Charcoal with glowing amber'], ['purpura', 'Viola', 'Purple with gold']];
-  const SKIN_PREVIEW = { navy: ['#0a1730', '#3dffc6'], peach: ['#fff0e4', '#df6b35'], blush: ['#fceff4', '#d4336e'], sage: ['#edf3ea', '#2e6b4e'], ember: ['#1d1a1f', '#ff9d3f'], rustic: ['#ece0c4', '#7a3b1e'], illustrata: ['#b3362e', '#ffffff'], candida: ['#ffffff', '#8b2e2e'], purpura: ['#2a1033', '#e4b84a'] };
+  const SKINS = [['candida', 'Bianco', 'Plain white'], ['illustrata', 'Rosso', 'Treviso red and white'], ['rustic', 'Rùstego', 'Parchment and sketched icons'], ['navy', 'Note', 'Deep blue night with neon mint'], ['peach', 'Pèrsego', 'Soft apricot and terracotta'], ['marco', 'San Marco', 'The gold and crimson of the Venetian flag'], ['sage', 'Salvia', 'Cool sage greens'], ['ember', 'Brasa', 'Charcoal with glowing amber'], ['purpura', 'Viola', 'Purple with gold']];
+  const SKIN_PREVIEW = { navy: ['#0a1730', '#3dffc6'], peach: ['#fff0e4', '#df6b35'], marco: ['#8a1c3b', '#f3b73a'], sage: ['#edf3ea', '#2e6b4e'], ember: ['#1d1a1f', '#ff9d3f'], rustic: ['#ece0c4', '#7a3b1e'], illustrata: ['#b3362e', '#ffffff'], candida: ['#ffffff', '#8b2e2e'], purpura: ['#2a1033', '#e4b84a'] };
   const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function applyTheme() {
     const r = document.documentElement; let t = S.settings.theme;
