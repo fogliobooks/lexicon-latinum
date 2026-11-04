@@ -7,10 +7,11 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const load = (k, d) => { try { const v = localStorage.getItem('lt.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem('lt.' + k, JSON.stringify(v)); } catch (e) { } };
-  const S = { settings: Object.assign({ theme: 'illustrata', font: 'mixed', fs: 16, abridge: true, clitics: true }, load('settings', {})), history: load('history', []), favs: load('favs', []) };
+  const S = { settings: Object.assign({ theme: 'illustrata', font: 'mixed', fs: 16, abridge: true, clitics: true, lang: /^it/i.test(navigator.language || '') ? 'it' : 'en' }, load('settings', {})), history: load('history', []), favs: load('favs', []) };
   const norm = s => TM.norm(s || '');
   const strip = s => TM.strip(s || '');
   const loose = k => { k = k.replace(/x/g, 's').replace(/z/g, 's').replace(/ss/g, 's').replace(/'/g, ''); k = k.replace(/([bcdfglmnprstv])\1/g, '$1').replace(/j/g, 'i').replace(/ch/g, 'c').replace(/gh/g, 'g'); return k; };
+  window.LX_LANG = S.settings.lang; const IT = () => S.settings.lang === 'it';
   const navStack = []; let searchTimer = null; const noteSearchHash = h => { if (navStack[navStack.length - 1] !== h) navStack.push(h); };
   // ---------------- data ----------------
   const mem = {};
@@ -25,13 +26,19 @@
   // compatibility shims used by the games code
   async function idxRecord(nk) { const e = await lookup(norm(nk)); return e ? [e.nk, e.hw, e.pos, gloss(e)] : null; }
   const CORE = { pos: { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', pron: 'pronoun', prep: 'preposition', conj: 'conjunction', intj: 'interjection', num: 'numeral', name: 'proper name', art: 'article', contr: 'contraction', phr: 'phrase' } };
-  const gloss = e => (e.en && e.en[0]) || (e.it && e.it[0] && ('it. ' + e.it[0])) || '';
+  const gloss = e => IT() ? ((e.it && e.it[0]) || (e.en && e.en[0] && ('ingl. ' + e.en[0])) || '') : ((e.en && e.en[0]) || (e.it && e.it[0] && ('it. ' + e.it[0])) || '');
+  const gloss2 = e => IT() ? (e.en && e.en[0] ? 'ingl. ' + e.en[0] : '') : (e.it && e.it[0] ? 'it. ' + e.it[0] : '');
   async function isKnownForm(w) { const nq = norm(w); if (await lookup(nq)) return true; for (const c of TM.analyze(nq)) { if (c.key !== nq) { const e = await lookup(norm(c.key)); if (e && (!c.pos || e.pos === c.pos || (c.pos === 'n' && e.pos === 'adj'))) return true; } } return false; }
   // ---------------- helpers ----------------
   const PACKS_ALL = typeof PACKS !== 'undefined' ? PACKS : {};
-  const TI = typeof TENSE_INFO !== 'undefined' ? TENSE_INFO : {}; const FI = typeof FORM_INFO !== 'undefined' ? FORM_INFO : {};
+  const TI_EN = typeof TENSE_INFO !== 'undefined' ? TENSE_INFO : {}, FI_EN = typeof FORM_INFO !== 'undefined' ? FORM_INFO : {};
+  const TI_IT = typeof TENSE_INFO_IT !== 'undefined' ? TENSE_INFO_IT : {}, FI_IT = typeof FORM_INFO_IT !== 'undefined' ? FORM_INFO_IT : {};
+  const PK_IT = typeof PACKS_IT !== 'undefined' ? PACKS_IT : {}; const GR_IT = typeof GRAMMAR_IT !== 'undefined' ? GRAMMAR_IT : {}; const RD_IT = typeof READER_IT !== 'undefined' ? READER_IT : {};
+  const tinfo = t => (IT() && TI_IT[t]) || TI_EN[t]; const finfo = k => (IT() && FI_IT[k]) || FI_EN[k];
+  const packTitle = (id, pk) => (IT() && PK_IT[id] && PK_IT[id].title) || pk.title; const packIntro = (id, pk) => (IT() && PK_IT[id] && PK_IT[id].intro) || pk.intro;
+  const packSent = (id, pk, t, i) => { const row = pk.s[t][i]; const tr = IT() && PK_IT[id] && PK_IT[id].s[t] ? PK_IT[id].s[t][i] : row[1]; return [row[0], tr]; };
   function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, ms || 1800); }
-  const POS_LABEL = e => { const p = CORE.pos[e.pos] || e.pos; const g = e.pos === 'n' && e.g ? ({ m: 'masculine', f: 'feminine', mf: 'masc./fem.' }[e.g]) : null; const cls = e.pos === 'v' && e.v ? (TM.IRR[e.nk.replace(/se$/, '')] ? 'irregular' : ({ 1: '1st conjugation (-ar)', 2: '2nd conjugation (-er)', 3: '3rd conjugation (-ir)' }[e.v.cls] || '')) : null; return [p, g, cls].filter(Boolean).join(' · '); };
+  const POS_LABEL = e => { const p = T(CORE.pos[e.pos] || e.pos); const g = e.pos === 'n' && e.g ? T({ m: 'masculine', f: 'feminine', mf: 'masc./fem.' }[e.g]) : null; const cls = e.pos === 'v' && e.v ? (TM.IRR[e.nk.replace(/se$/, '')] ? T('irregular') : T({ 1: '1st conjugation (-ar)', 2: '2nd conjugation (-er)', 3: '3rd conjugation (-ir)' }[e.v.cls] || '')) : null; return [p, g, cls].filter(Boolean).join(' · '); };
   const SRC_LABEL = { core: 'Treviso today', bi: 'Bindoni 1884', bo: 'Boerio 1829', wk: 'Wiktionary' };
   function packFor(e) { if (e.pos === 'v') { const base = e.nk.replace(/se$/, ''); const irr = TM.IRR[base]; if (/se$/.test(e.nk) && e.nk.length > 4) return 'V-REFL'; if (irr) { const k = 'V-' + base.toUpperCase().replace('È', 'E'); if (PACKS_ALL[k]) return k; } const cls = (irr && irr.cls) || (e.v && e.v.cls) || TM.classOf(base); return cls === 1 ? 'V-1' : cls === 2 ? 'V-2' : cls === '3b' || (cls === 3 && TM.classOf(base) === '3b') ? 'V-3b' : 'V-3'; } if (e.pos === 'n') return /a$/.test(e.nk) ? 'N-A' : /o$/.test(e.nk) ? 'N-O' : /e$/.test(e.nk) ? 'N-E' : 'N-C'; if (e.pos === 'adj') return 'ADJ'; return null; }
   const ibtn = info => `<button class="ibtn" type="button" data-info='${esc(JSON.stringify(info))}' aria-label="Explain">i</button>`;
@@ -41,42 +48,43 @@
     const clit = S.settings.clitics; const pid = packFor(e);
     const cell = f => { const on = hl && norm(f.replace(/^(te|el|la|i|le|me|se|ve) /, '')) === hl; return `<td class="la ${on ? 'hl' : ''}">${esc(f)}</td>`; };
     const persons = c.refl ? ['mi', 'ti', 'lu / ela', 'noaltri', 'voaltri', 'lori / lore'] : ['mi', 'ti', 'lu / ela', 'noaltri', 'voaltri', 'lori / lore'];
-    let html = `<div class="section-title">Conjugation <span class="muted">· ${c.irregular ? 'irregular' : 'class ' + c.cls}${c.refl ? ', reflexive' : ''} · auxiliary <i>${c.aux === 'esser' ? 'èsser' : 'aver'}</i></span></div><p class="small muted">Tap <b>i</b> beside a tense to see what it does, with a sentence for every form.</p>`;
+    let html = `<div class="section-title">${T('Conjugation')} <span class="muted">· ${c.irregular ? T('irregular') : T('class') + ' ' + c.cls}${c.refl ? ', ' + T('reflexive') : ''} · ${T('auxiliary')} <i>${c.aux === 'esser' ? 'èsser' : 'aver'}</i></span></div><p class="small muted">${T('Tap <b>i</b> beside a tense to see what it does, with a sentence for every form.')}</p>`;
     const tenses = [['pres', 'Present'], ['perf', 'Compound past'], ['impf', 'Imperfect'], ['fut', 'Future'], ['cond', 'Conditional'], ['subj', 'Present subjunctive'], ['isubj', 'Imperfect subjunctive']];
-    html += `<div class="subtabs">${tenses.map(([t, n], i) => `<button data-show="vt-${t}" class="${i === 0 ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+    html += `<div class="subtabs">${tenses.map(([t, n], i) => `<button data-show="vt-${t}" class="${i === 0 ? 'on' : ''}">${T(n)}</button>`).join('')}</div>`;
     for (const [t, n] of tenses) {
       const forms = t === 'perf' ? c.tenses.perf : (clit ? TM.withClitics(c.tenses[t]) : c.tenses[t]);
       const fem = t === 'perf' ? null : (clit ? TM.withClitics(c.tenses[t], true) : null);
-      html += `<div class="vt" id="vt-${t}" ${t === 'pres' ? '' : 'hidden'}><table class="para"><thead><tr><th>${esc(n)} ${ibtn({ kind: 'tense', t, pid, hw: e.hw })}</th><th>${t === 'subj' || t === 'isubj' ? '<span class="muted">che</span>' : ''}</th></tr></thead><tbody>${forms.map((f, i) => `<tr><th>${esc(persons[i])}</th>${cell(f)}${fem && (i === 2 || i === 5) && fem[i] !== f ? `<td class="la muted">${esc(fem[i])}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+      html += `<div class="vt" id="vt-${t}" ${t === 'pres' ? '' : 'hidden'}><table class="para"><thead><tr><th>${esc(T(n))} ${ibtn({ kind: 'tense', t, pid, hw: e.hw })}</th><th>${t === 'subj' || t === 'isubj' ? '<span class="muted">che</span>' : ''}</th></tr></thead><tbody>${forms.map((f, i) => `<tr><th>${esc(persons[i])}</th>${cell(f)}${fem && (i === 2 || i === 5) && fem[i] !== f ? `<td class="la muted">${esc(fem[i])}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
     }
-    html += `<table class="para"><tbody>${c.imp ? `<tr><th>Imperative ${ibtn({ kind: 'tense', t: 'imp', pid, hw: e.hw })}</th>${cell(c.imp[0] + '! · ' + c.imp[1] + '!')}</tr>` : ''}<tr><th>Gerund ${ibtn({ kind: 'tense', t: 'ger', pid, hw: e.hw })}</th>${cell(c.ger)}</tr><tr><th>Past participle ${ibtn({ kind: 'tense', t: 'pp', pid, hw: e.hw })}</th>${cell(c.ppForms.join(', '))}</tr></tbody></table>`;
+    html += `<table class="para"><tbody>${c.imp ? `<tr><th>${T('Imperative')} ${ibtn({ kind: 'tense', t: 'imp', pid, hw: e.hw })}</th>${cell(c.imp[0] + '! · ' + c.imp[1] + '!')}</tr>` : ''}<tr><th>${T('Gerund')} ${ibtn({ kind: 'tense', t: 'ger', pid, hw: e.hw })}</th>${cell(c.ger)}</tr><tr><th>${T('Past participle')} ${ibtn({ kind: 'tense', t: 'pp', pid, hw: e.hw })}</th>${cell(c.ppForms.join(', '))}</tr></tbody></table>`;
     return html;
   }
   function nounFormsHTML(e, hl) {
     const pid = packFor(e); const art = e.g === 'f' ? ['la', 'le'] : ['el', 'i']; const pl = (e.f && e.f.pl) || TM.plural(e.hw, e.g);
     const sg = e.hw; const a = (w, A) => (/^[aeiouàèéìòóù]/.test(w) && A.length === 2 ? "l'" : A + ' ') + w;
     const cell = (f, w) => `<td class="la ${hl && norm(w) === hl ? 'hl' : ''}">${esc(f)}</td>`;
-    return `<div class="section-title">Forms</div><table class="para"><tbody><tr><th>Singular ${ibtn({ kind: 'form', k: 'sg', pid, hw: e.hw })}</th>${cell(a(sg, art[0]), sg)}</tr><tr><th>Plural ${ibtn({ kind: 'form', k: 'pl', pid, hw: e.hw })}</th>${cell(art[1] + ' ' + pl, pl)}</tr></tbody></table>`;
+    return `<div class="section-title">${T('Forms')}</div><table class="para"><tbody><tr><th>${T('Singular')} ${ibtn({ kind: 'form', k: 'sg', pid, hw: e.hw })}</th>${cell(a(sg, art[0]), sg)}</tr><tr><th>${T('Plural')} ${ibtn({ kind: 'form', k: 'pl', pid, hw: e.hw })}</th>${cell(art[1] + ' ' + pl, pl)}</tr></tbody></table>`;
   }
   function adjFormsHTML(e, hl) {
     const pid = 'ADJ'; const f = e.f || {}; const auto = TM.adjForms(e.hw); const forms = [e.hw, f.f || auto[1], f.mp || auto[2], f.fp || auto[3]];
     const cell = w => `<td class="la ${hl && norm(w) === hl ? 'hl' : ''}">${esc(w)}</td>`;
-    return `<div class="section-title">Forms</div><table class="para"><tbody>${[['Masculine', 'm'], ['Feminine', 'f'], ['Masculine plural', 'mp'], ['Feminine plural', 'fp']].map(([n, k], i) => `<tr><th>${n} ${ibtn({ kind: 'form', k, pid, hw: e.hw })}</th>${cell(forms[i])}</tr>`).join('')}</tbody></table>`;
+    return `<div class="section-title">${T('Forms')}</div><table class="para"><tbody>${[['Masculine', 'm'], ['Feminine', 'f'], ['Masculine plural', 'mp'], ['Feminine plural', 'fp']].map(([n, k], i) => `<tr><th>${T(n)} ${ibtn({ kind: 'form', k, pid, hw: e.hw })}</th>${cell(forms[i])}</tr>`).join('')}</tbody></table>`;
   }
   const srcText = t => esc(t).replace(/\n\n/g, '</p><p>');
   async function renderWord(nk, hlForm) {
     await Data.ready;
     view.innerHTML = `<div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:70%"></div>`;
     const e = await lookup(nk);
-    if (!e) { const alts = await looseMatches(nk); view.innerHTML = `<div class="empty">No entry for <b>${esc(nk)}</b>.${alts.length ? ` Did you mean ${alts.map(a => `<a href="#/w/${encodeURIComponent(a.nk)}">${esc(a.hw)}</a>`).join(', ')}?` : ''}<br><a class="btn" href="#/s/${encodeURIComponent(nk)}">Search</a></div>`; return; }
+    if (!e) { const alts = await looseMatches(nk); view.innerHTML = `<div class="empty">${T('No entry for')} <b>${esc(nk)}</b>.${alts.length ? ` ${T('Did you mean')} ${alts.map(a => `<a href="#/w/${encodeURIComponent(a.nk)}">${esc(a.hw)}</a>`).join(', ')}?` : ''}<br><a class="btn" href="#/s/${encodeURIComponent(nk)}">${T('Search')}</a></div>`; return; }
     pushHistory(e.nk, e.hw, gloss(e));
     const fav = S.favs.some(f => f.nk === e.nk);
-    const chips = Object.keys(e.src).filter(k => SRC_LABEL[k]).map(k => `<span class="chip">${SRC_LABEL[k]}</span>`).join('');
+    const chips = Object.keys(e.src).filter(k => SRC_LABEL[k]).map(k => `<span class="chip">${T(SRC_LABEL[k])}</span>`).join('');
     let html = `<div class="entry-top"><h1 class="la">${esc(e.hw)}</h1><div class="entry-actions">${navigator.share ? `<button class="iconbtn sharebtn" data-hw="${esc(e.hw)}" aria-label="Share">${ICONS.share}</button>` : ''}<button class="iconbtn fav" data-nk="${esc(e.nk)}" data-hw="${esc(e.hw)}" aria-label="Save">${fav ? '★' : '☆'}</button></div></div>`;
-    html += `<div class="jumps">${[['meaning', 'Meaning'], e.pos === 'v' || e.pos === 'n' || e.pos === 'adj' ? ['forms', 'Forms'] : null, e.src.bi || e.src.bo ? ['sources', 'Dictionaries'] : null].filter(Boolean).map(([id, n]) => `<a class="chip" data-jump="${id}" href="#">${n}</a>`).join('')}</div>`;
-    html += `<div class="card entry" id="meaning"><div class="hwline"><span class="hw la">${esc(e.hw)}</span>${e.f && e.f.alt ? ` <span class="muted small">also ${esc(e.f.alt.slice(0, 3).join(', '))}</span>` : ''}</div><div class="meta">${esc(POS_LABEL(e))} ${chips}</div>`;
-    if (e.en.length) html += `<div class="gl-en">${e.en.map(g => `<div>${esc(g)}</div>`).join('')}</div>`;
-    if (e.it.length) html += `<div class="gl-it"><span class="k">Italian</span> ${esc([...new Set(e.it.map(x => x.toLowerCase()))].join('; '))}</div>`;
+    html += `<div class="jumps">${[['meaning', 'Meaning'], e.pos === 'v' || e.pos === 'n' || e.pos === 'adj' ? ['forms', 'Forms'] : null, e.src.bi || e.src.bo ? ['sources', 'Dictionaries'] : null].filter(Boolean).map(([id, n]) => `<a class="chip" data-jump="${id}" href="#">${T(n)}</a>`).join('')}</div>`;
+    html += `<div class="card entry" id="meaning"><div class="hwline"><span class="hw la">${esc(e.hw)}</span>${e.f && e.f.alt ? ` <span class="muted small">${T('also')} ${esc(e.f.alt.slice(0, 3).join(', '))}</span>` : ''}</div><div class="meta">${esc(POS_LABEL(e))} ${chips}</div>`;
+    const itList = [...new Set(e.it.map(x => x.toLowerCase()))];
+    if (IT()) { if (itList.length) html += `<div class="gl-en">${itList.map(g => `<div>${esc(g)}</div>`).join('')}</div>`; if (e.en.length) html += `<div class="gl-it"><span class="k">${T('English')}</span> ${esc(e.en.join('; '))}</div>`; }
+    else { if (e.en.length) html += `<div class="gl-en">${e.en.map(g => `<div>${esc(g)}</div>`).join('')}</div>`; if (itList.length) html += `<div class="gl-it"><span class="k">${T('Italian')}</span> ${esc(itList.join('; '))}</div>`; }
     if (e.note) html += `<p class="note-line">${esc(e.note)}</p>`;
     if (e.ex && e.ex.length) html += `<div class="exs">${e.ex.map(x => `<div class="la">${esc(x)}</div>`).join('')}</div>`;
     if (e.ety) html += `<p class="small muted ety">${esc(e.ety)}</p>`;
@@ -86,14 +94,14 @@
     else if (e.pos === 'adj') html += `<div id="forms">${adjFormsHTML(e, hlForm)}</div>`;
     if (e.src.bi || e.src.bo) {
       html += `<div id="sources">`;
-      if (e.src.bi) html += `<details class="src" open><summary>Bindoni, <i>Vocabolarietto del dialetto trevigiano</i> (Treviso, 1884)</summary><div class="srcbody"><p>${srcText(e.src.bi)}</p><p class="small muted">Trevisan on the left of the dash, Italian on the right, as printed. Text from an OCR scan and may contain errors.</p></div></details>`;
-      if (e.src.bo) html += `<details class="src" ${e.src.bi ? '' : 'open'}><summary>Boerio, <i>Dizionario del dialetto veneziano</i> (Venice, 1829)</summary><div class="srcbody ${S.settings.abridge ? 'abridged' : ''}"><p>${srcText(e.src.bo)}</p>${S.settings.abridge && e.src.bo.length > 600 ? '<button class="morebtn" type="button">more…</button>' : ''}<p class="small muted">The Venetian of the lagoon, with Italian explanations. OCR text; errors are the scanner\'s.</p></div></details>`;
+      if (e.src.bi) html += `<details class="src" open><summary>Bindoni, <i>Vocabolarietto del dialetto trevigiano</i> (Treviso, 1884)</summary><div class="srcbody"><p>${srcText(e.src.bi)}</p><p class="small muted">${T('Trevisan on the left of the dash, Italian on the right, as printed. Text from an OCR scan and may contain errors.')}</p></div></details>`;
+      if (e.src.bo) html += `<details class="src" ${e.src.bi ? '' : 'open'}><summary>Boerio, <i>Dizionario del dialetto veneziano</i> (Venice, 1829)</summary><div class="srcbody ${S.settings.abridge ? 'abridged' : ''}"><p>${srcText(e.src.bo)}</p>${S.settings.abridge && e.src.bo.length > 600 ? `<button class="morebtn" type="button">${T('more…')}</button>` : ''}<p class="small muted">${T('The Venetian of the lagoon, with Italian explanations. OCR text; errors are the scanner\'s.')}</p></div></details>`;
       html += `</div>`;
     }
     const sims = await looseMatches(e.nk);
     const { arr } = await letter(letterOf(e.nk)); const near = arr.filter(x => x.nk !== e.nk && x.nk.startsWith(e.nk.slice(0, Math.min(4, e.nk.length)))).slice(0, 10);
     const simAll = [...sims, ...near.filter(n => !sims.includes(n))].slice(0, 12);
-    if (simAll.length) html += `<div class="section-title">Nearby words</div><p class="similar">${simAll.map(s => `<a href="#/w/${encodeURIComponent(s.nk)}"><span class="la">${esc(s.hw)}</span><span class="gl">${esc(gloss(s))}</span></a>`).join('')}</p>`;
+    if (simAll.length) html += `<div class="section-title">${T('Nearby words')}</div><p class="similar">${simAll.map(s => `<a href="#/w/${encodeURIComponent(s.nk)}"><span class="la">${esc(s.hw)}</span><span class="gl">${esc(gloss(s))}</span></a>`).join('')}</p>`;
     view.innerHTML = html;
     view.querySelectorAll('.morebtn').forEach(b => b.onclick = () => { b.parentElement.classList.remove('abridged'); b.remove(); });
     if (hlForm) { const el = view.querySelector('.hl'); if (el) { const pane = el.closest('.vt'); if (pane && pane.hidden) { view.querySelectorAll('.vt').forEach(x => x.hidden = x !== pane); view.querySelectorAll('.subtabs button').forEach(x => x.classList.toggle('on', x.dataset.show === pane.id)); } el.scrollIntoView({ block: 'center' }); } }
@@ -102,7 +110,7 @@
   function pushHistory(nk, hw, gl) { S.history = [{ nk, hw, gl }].concat(S.history.filter(h => h.nk !== nk)).slice(0, 100); save('history', S.history); }
   // ---------------- search ----------------
   let lastQuery = '';
-  const row = (e, extra) => `<a class="row" href="#/w/${encodeURIComponent(e.nk)}${extra && extra.form ? '?f=' + encodeURIComponent(extra.form) : ''}"><span class="hw la">${esc(e.hw)}</span> <span class="pos">${esc(CORE.pos[e.pos] || e.pos)}${e.pos === 'n' && e.g ? ' ' + e.g : ''}</span>${extra && extra.desc ? `<span class="chip">${esc(extra.desc)}</span>` : ''}<span class="gl">${esc(gloss(e))}${e.it && e.it[0] && e.en.length ? ` <i class="muted">· it. ${esc(e.it[0])}</i>` : ''}</span></a>`;
+  const row = (e, extra) => `<a class="row" href="#/w/${encodeURIComponent(e.nk)}${extra && extra.form ? '?f=' + encodeURIComponent(extra.form) : ''}"><span class="hw la">${esc(e.hw)}</span> <span class="pos">${esc(T(CORE.pos[e.pos] || e.pos))}${e.pos === 'n' && e.g ? ' ' + e.g : ''}</span>${extra && extra.desc ? `<span class="chip">${esc(T(extra.desc))}</span>` : ''}<span class="gl">${esc(gloss(e))}${gloss2(e) && e.en.length && e.it.length ? ` <i class="muted">· ${esc(gloss2(e))}</i>` : ''}</span></a>`;
   async function doSearch(q) {
     const nq = norm(q); lastQuery = q;
     if (!nq) { renderHome(); return; }
@@ -124,9 +132,9 @@
     if (lastQuery !== q) return;
     let html = '';
     const main = [...found.values()];
-    if (main.length) html += `<div class="section-title">Trevisan</div><div class="results">${main.map(({ e, x }) => row(e, x)).join('')}</div>`;
+    if (main.length) html += `<div class="section-title">${T('Trevisan')}</div><div class="results">${main.map(({ e, x }) => row(e, x)).join('')}</div>`;
     html += `<div id="engres"><div class="skel" style="width:50%"></div></div>`;
-    if (pre.length) html += `<div class="section-title">Begins with ${esc(nq)}</div><div class="results">${pre.map(e => row(e)).join('')}</div>`;
+    if (pre.length) html += `<div class="section-title">${T('Begins with')} ${esc(nq)}</div><div class="results">${pre.map(e => row(e)).join('')}</div>`;
     view.innerHTML = html; view.scrollTo(0, 0);
     // English and Italian → Trevisan
     try {
@@ -138,8 +146,8 @@
       const box = $('#engres'); if (!box) return;
       let h2 = '';
       const render = async (hits, title) => { const es = []; for (const [id] of hits) { const e = await byId(id); if (e && !found.has(e.nk)) es.push(e); } if (es.length) h2 += `<div class="section-title">${title}</div><div class="results">${es.map(e => row(e)).join('')}</div>`; };
-      await render(enHits, `English → Trevisan`); await render(itHits, `Italian → Trevisan`);
-      if (!main.length && !pre.length && !h2) h2 = `<div class="empty">Nothing found for <b>${esc(q)}</b>. Try another spelling: s for z or x, single for double letters (casa, cassa, caxa).</div>`;
+      if (IT()) { await render(itHits, T('Italian → Trevisan')); await render(enHits, T('English → Trevisan')); } else { await render(enHits, T('English → Trevisan')); await render(itHits, T('Italian → Trevisan')); }
+      if (!main.length && !pre.length && !h2) h2 = `<div class="empty">${T('Nothing found for')} <b>${esc(q)}</b>. ${T('Try another spelling: s for z or x, single for double letters (casa, cassa, caxa).')}</div>`;
       box.innerHTML = h2;
     } catch (e) { const box = $('#engres'); if (box) box.innerHTML = ''; }
   }
@@ -147,6 +155,7 @@
   const CV = typeof CORE_VOCAB !== 'undefined' ? CORE_VOCAB : [];
   const WOTD = CV.filter(w => !/\s/.test(w[0]) && w[1] !== 'art' && w[1] !== 'pron' && w[1] !== 'conj' && w[0].length > 2).map(w => norm(w[0]));
   const TIPS = ['Type any form of a verb: magnemo, parlava, go dito all lead to the dictionary word, with the form named.', 'Spelling varies from village to village: if a word is not found, try s for z, z for x, or a single letter for a double one.', 'Tap the small i beside a tense to see what it does, with a sentence for every person.', 'Type an English or Italian word to go the other way: "dog", "cane" and "can" all meet at the same entry.', 'The clitic pronouns te, el, la, i, le are part of the verb: te parli, el parla, i parla. Switch them off in Settings to see the bare forms.', 'The question form turns the clitic round: parlitu? vutu? cossa fatu?', 'Bindoni 1884 gives the Treviso word with its Italian; Boerio 1829 gives the Venetian of the lagoon in full.', 'Save a word with ☆ at the top of its entry; the bookmark at the top of the screen opens your own lexicon.', 'The Reader has only real texts: the prayers and songs of the people, Boccaccio in the Treviso dialect of 1875, Goldoni, and a friar\'s Venetian of the 1300s.', 'In Treviso zinque, zento and zena are said with the tongue between the teeth: the interdental z is the sound of the town.'];
+  const TIPS_IT = ['Scrivi qualunque forma di un verbo: magnemo, parlava, go dito portano tutte alla parola del dizionario, con la forma nominata.', 'La grafia cambia da paese a paese: se una parola non si trova, prova s per z, z per x, o una lettera semplice per una doppia.', 'Tocca la piccola i accanto a un tempo per vedere a cosa serve, con una frase per ogni persona.', 'Scrivi una parola italiana o inglese per andare nell\'altro senso: "cane", "dog" e "can" si incontrano alla stessa voce.', 'I pronomi clitici te, el, la, i, le fanno parte del verbo: te parli, el parla, i parla. Disattivali nelle Impostazioni per vedere le forme nude.', 'La forma interrogativa gira il clitico: parlitu? vutu? cossa fatu?', 'Bindoni 1884 dà la parola trevigiana con il suo italiano; Boerio 1829 dà per esteso il veneziano della laguna.', 'Salva una parola con ☆ in cima alla sua voce; il segnalibro in alto apre il tuo lessico.', 'Il Lettore ha solo testi veri: le preghiere e i canti del popolo, Boccaccio nel dialetto di Treviso del 1875, Goldoni, e il veneziano di un frate del Trecento.', 'A Treviso zinque, zento e zena si dicono con la lingua fra i denti: la z interdentale è il suono della città.'];
   const ICONS = {
     noun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14"/><path d="M4 20h16M8 8h8M8 12h8M8 16h5"/></svg>',
     adj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18L10 4l6 14M6.5 13h7"/><path d="M17 10l3 3-3 3"/></svg>',
@@ -168,45 +177,48 @@
     const day = Math.floor(Date.now() / 86400000); const w = WOTD[day % WOTD.length]; const tip = TIPS[day % TIPS.length];
     const hist = S.history.slice(0, 12), favs = S.favs.slice(0, 12);
     const banners = (typeof HOME_ART !== 'undefined' ? HOME_ART : Object.keys(ART)).filter(k => ART[k]); const bk = banners.length ? banners[Math.floor(Math.random() * banners.length)] : null;
-    let html = (bk ? artHTML(bk, 'banner') : '') + `<div class="card hero-card" id="wotd"><div class="wotd-head"><span class="section-title" style="margin:0">Word of the day</span><a class="btn small" href="#/w/${WOTD[Math.floor(Math.random() * WOTD.length)]}">${ICONS.dice.replace('<svg', '<svg width="16" height="16" style="vertical-align:-3px;margin-right:4px"')}Random</a></div><a class="wotd-hw" href="#/w/${w}">${esc(w)}</a><div class="skel" style="width:60%"></div></div>`;
+    let html = (bk ? artHTML(bk, 'banner') : '') + `<div class="card hero-card" id="wotd"><div class="wotd-head"><span class="section-title" style="margin:0">${T('Word of the day')}</span><a class="btn small" href="#/w/${WOTD[Math.floor(Math.random() * WOTD.length)]}">${ICONS.dice.replace('<svg', '<svg width="16" height="16" style="vertical-align:-3px;margin-right:4px"')}${T('Random')}</a></div><a class="wotd-hw" href="#/w/${w}">${esc(w)}</a><div class="skel" style="width:60%"></div></div>`;
     const mini = h => `<a class="mini" href="#/w/${encodeURIComponent(h.nk)}"><span class="hw">${esc(h.hw)}</span><span class="gl">${esc(h.gl || '')}</span></a>`;
-    if (hist.length) html += `<div class="section-title">Recent</div><div class="hscroll">${hist.map(mini).join('')}</div>`;
-    if (favs.length) html += `<div class="section-title">My lexicon <a class="small" href="#/saved" style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px">all ${S.favs.length} ›</a></div><div class="hscroll">${favs.map(mini).join('')}</div>`;
-    html += `<div class="section-title">Grammar</div><div class="tiles">${Object.entries(GROUP_INFO).map(([g, [ic, d, short]]) => `<a class="tile" href="#/gg/${encodeURIComponent(g)}">${ICONS[ic]}<b>${esc(short)}</b><span>${esc(d)}</span></a>`).join('')}</div>`;
+    if (hist.length) html += `<div class="section-title">${T('Recent')}</div><div class="hscroll">${hist.map(mini).join('')}</div>`;
+    if (favs.length) html += `<div class="section-title">${T('My lexicon')} <a class="small" href="#/saved" style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px">${T('all')} ${S.favs.length} ›</a></div><div class="hscroll">${favs.map(mini).join('')}</div>`;
+    html += `<div class="section-title">${T('Grammar')}</div><div class="tiles">${Object.entries(GROUP_INFO).map(([g, [ic, d, short]]) => `<a class="tile" href="#/gg/${encodeURIComponent(g)}">${ICONS[ic]}<b>${esc(T(short))}</b><span>${esc(T(d))}</span></a>`).join('')}</div>`;
     const rd = load('read', { done: [], last: null }); const lastP = rd.last && READ.find(x => x.id === rd.last);
-    html += `<a class="tile wide" href="#/r${lastP ? '/' + lastP.id : ''}">${ICONS.book}<div><b>${lastP ? 'Continue reading' : 'Reader'}</b><span>${lastP ? esc(lastP.title) + ' <i>· ' + esc(lastP.author) + '</i>' : 'Proverbs, prayers, folk songs, Boccaccio in Trevisan and Goldoni, every word tappable'}</span>${rd.done.length ? `<div class="meta2"><em>${rd.done.length} of ${READ.length} read</em></div>` : ''}</div></a>`;
+    html += `<a class="tile wide" href="#/r${lastP ? '/' + lastP.id : ''}">${ICONS.book}<div><b>${lastP ? T('Continue reading') : T('Reader')}</b><span>${lastP ? esc(ptitle(lastP)) + ' <i>· ' + esc(lastP.author) + '</i>' : T('Proverbs, prayers, folk songs, Boccaccio in Trevisan and Goldoni, every word tappable')}</span>${rd.done.length ? `<div class="meta2"><em>${rd.done.length} ${T('of')} ${READ.length} ${T('read')}</em></div>` : ''}</div></a>`;
     const st = load('stats', { rounds: 0, best: 0 });
-    html += `<a class="tile wide" href="#/play">${ICONS.dice}<div><b>Games</b><span>Verbum, Nexus, Corona, matching and more</span>${st.rounds ? `<div class="meta2"><em>${st.rounds} round${st.rounds === 1 ? '' : 's'} played</em>${st.best ? `<em>best ${st.best.toFixed(1)}s</em>` : ''}</div>` : ''}</div></a>`;
-    html += `<div class="card tip"><div class="k">Tip</div>${esc(tip)}</div>`;
+    html += `<a class="tile wide" href="#/play">${ICONS.dice}<div><b>${T('Games')}</b><span>${T('Verbum, Nexus, Corona, matching and more')}</span>${st.rounds ? `<div class="meta2"><em>${st.rounds} ${st.rounds === 1 ? T('round') : T('rounds')} ${T('played')}</em>${st.best ? `<em>${T('best')} ${st.best.toFixed(1)}s</em>` : ''}</div>` : ''}</div></a>`;
+    html += `<div class="card tip"><div class="k">${T('Tip')}</div>${esc(IT() ? (TIPS_IT[TIPS.indexOf(tip)] || tip) : tip)}</div>`;
     html += `<footer class="credits">Sources: <b>Vincenzo Bindoni, Vocabolarietto del dialetto trevigiano</b> (Treviso 1884, public domain); <b>Giuseppe Boerio, Dizionario del dialetto veneziano</b> (Venice 1829, public domain); <b>Wiktionary</b> Venetian entries (CC BY-SA); a core vocabulary, grammar and reader written for this app. ${Data.meta ? `${Data.meta.n.toLocaleString()} entries.` : ''}</footer>`;
     view.innerHTML = html;
     try {
       await Data.ready; const e = await lookup(w); const box = $('#wotd'); if (!box || !e) return;
       box.querySelector('.wotd-hw').textContent = e.hw;
-      box.querySelector('.skel').outerHTML = `<div class="muted small">${esc(POS_LABEL(e))}</div><div class="wotd-gl">${esc(gloss(e))}${e.it[0] ? ` <span class="muted">· it. ${esc(e.it[0])}</span>` : ''}</div><a class="btn primary" href="#/w/${w}">Open entry</a>`;
+      box.querySelector('.skel').outerHTML = `<div class="muted small">${esc(POS_LABEL(e))}</div><div class="wotd-gl">${esc(gloss(e))}${gloss2(e) ? ` <span class="muted">· ${esc(gloss2(e))}</span>` : ''}</div><a class="btn primary" href="#/w/${w}">${T('Open entry')}</a>`;
     } catch (e) { }
   }
   function renderSaved() {
-    let html = `<h1>My lexicon</h1><p class="lexintro">A <i>lexicon</i> is a word-hoard. Every word you save here becomes part of your own: look it up, read it in context, play with it until it is yours. The app is built around that single idea, enlarging the store of Trevisan words you truly know.</p>`;
-    html += S.favs.length ? `${S.favs.length >= 4 ? '<p><a class="btn primary" href="#/play/saved">Play with these words</a></p>' : ''}<div class="results">${S.favs.map(h => `<a class="row" href="#/w/${encodeURIComponent(h.nk)}"><span class="hw">${esc(h.hw)}</span><span class="gl">${esc(h.gl || '')}</span></a>`).join('')}</div>` : `<div class="empty">Tap ☆ on a word to save it here.</div>`;
-    html += `<h2>History</h2>`;
-    html += S.history.length ? `<div class="results">${S.history.map(h => `<a class="row" href="#/w/${encodeURIComponent(h.nk)}"><span class="hw">${esc(h.hw)}</span><span class="gl">${esc(h.gl || '')}</span></a>`).join('')}</div><p><button class="btn" id="clearhist">Clear history</button></p>` : `<div class="empty">No lookups yet.</div>`;
+    let html = `<h1>${T('My lexicon')}</h1><p class="lexintro">${T('A <i>lexicon</i> is a word-hoard. Every word you save here becomes part of your own: look it up, read it in context, play with it until it is yours. The app is built around that single idea, enlarging the store of Trevisan words you truly know.')}</p>`;
+    html += S.favs.length ? `${S.favs.length >= 4 ? `<p><a class="btn primary" href="#/play/saved">${T('Play with these words')}</a></p>` : ''}<div class="results">${S.favs.map(h => `<a class="row" href="#/w/${encodeURIComponent(h.nk)}"><span class="hw">${esc(h.hw)}</span><span class="gl">${esc(h.gl || '')}</span></a>`).join('')}</div>` : `<div class="empty">${T('Tap ☆ on a word to save it here.')}</div>`;
+    html += `<h2>${T('History')}</h2>`;
+    html += S.history.length ? `<div class="results">${S.history.map(h => `<a class="row" href="#/w/${encodeURIComponent(h.nk)}"><span class="hw">${esc(h.hw)}</span><span class="gl">${esc(h.gl || '')}</span></a>`).join('')}</div><p><button class="btn" id="clearhist">${T('Clear history')}</button></p>` : `<div class="empty">${T('No lookups yet.')}</div>`;
     view.innerHTML = html;
     const b = $('#clearhist'); if (b) b.onclick = () => { S.history = []; save('history', []); renderSaved(); };
   }
   function renderSettings() {
     const s = S.settings;
-    view.innerHTML = `<h1>Settings</h1><div class="settings-h">Dictionary</div>
-      <div class="setting"><div><b>Subject clitics in tables</b><div class="d">Show te, el, la, i, le before the verb forms (te parli, el parla), as they are always said.</div></div><button class="btn ${s.clitics ? 'on' : ''}" data-set="clitics">${s.clitics ? 'On' : 'Off'}</button></div>
-      <div class="setting"><div><b>Abridged Boerio</b><div class="d">Show long Venetian entries trimmed with a "more" link.</div></div><button class="btn ${s.abridge ? 'on' : ''}" data-set="abridge">${s.abridge ? 'On' : 'Off'}</button></div>
-      <div class="settings-h">Appearance</div><h2>Theme</h2><div class="swatches">${SKINS.map(([id, name, desc]) => `<button class="swatch ${s.theme === id ? 'on' : ''}" data-skin="${id}" title="${esc(desc)}"><div class="pv" style="background:${SKIN_PREVIEW[id][0]};color:${SKIN_PREVIEW[id][1]}">Aa àè</div><div class="nm">${esc(name)}</div></button>`).join('')}</div>
-      <h2>Typeface</h2><div class="fontpick">${[['mixed', 'Mixed', 'EB Garamond for Trevisan, system sans for the rest'], ['serif', 'Serif', 'EB Garamond everywhere'], ['sans', 'Sans', 'System sans everywhere']].map(([id, name, desc]) => `<button class="${s.font === id ? 'on' : ''}" data-font="${id}"><span class="big" style="font-family:${id === 'sans' ? 'var(--sans-stack)' : 'var(--serif-stack)'}">${esc(name)} · tosat</span><span class="sm">${esc(desc)}</span></button>`).join('')}</div>
-      <div class="setting"><div><b>Text size</b></div><input type="range" id="fs" min="14" max="22" step="1" value="${s.fs}"></div>
-      <div class="settings-h">Data &amp; updates</div>
-      <div class="setting webonly"><div><b>App version</b><div class="d">Build ${esc(APP_BUILD)}. The app checks for a newer version each time it opens and reloads itself when one is found.</div></div><button class="btn" id="chkupd">Check for updates</button></div>
-      <div class="setting webonly"><div><b>Reload app</b><div class="d">Force a fresh copy of the app from the server (keeps your saved words and settings).</div></div><button class="btn" id="hardreload">Reload</button></div>
-      <h2>About</h2><p class="small">Lessico Trevisan brings together three sources. <b>Vincenzo Bindoni, Vocabolarietto del dialetto trevigiano</b> (Treviso, 1884): the Treviso word with its Italian equivalent, compiled for the town's schools. <b>Giuseppe Boerio, Dizionario del dialetto veneziano</b> (Venice, 1829): the great dictionary of the lagoon, given in full. <b>Wiktionary</b>'s Venetian entries (CC BY-SA 4.0): English meanings and forms. Both old books were read by machine from scans and keep the scanner's errors.</p><p class="small">The core vocabulary, the conjugation tables, the grammar and the example sentences were written for this app in the Trevisan of the city and its plain. The Reader contains only real texts, transcribed from public-domain editions: Dalmedico's proverbs and songs (1848, 1857), Bernoni's prayers, songs and lullabies (1872, 1873), Musatti (1886), Gritti (1815), Lamberti, Papanti's Boccaccio in Trevisan and Venetian (1875), Goldoni (1760, Wikisource) and the Trattati religiosi of the 1300s (ed. 1891).</p><p class="small muted">Data built ${Data.meta ? esc(Data.meta.built) : ''} · <a href="https://github.com/fogliobooks/lexicon-latinum">Lexicon Latinum, the sister app</a></p>`;
+    view.innerHTML = `<h1>${T('Settings')}</h1><div class="settings-h">${T('Language')}</div>
+      <div class="setting"><div><b>${T('App language')}</b><div class="d">${T('Explanations, translations and the interface in English or Italian. The dictionary always shows both.')}</div></div><div class="seg" id="langseg"><button data-l="en" class="${s.lang === 'en' ? 'on' : ''}">English</button><button data-l="it" class="${s.lang === 'it' ? 'on' : ''}">Italiano</button></div></div>
+      <div class="settings-h">${T('Dictionary')}</div>
+      <div class="setting"><div><b>${T('Subject clitics in tables')}</b><div class="d">${T('Show te, el, la, i, le before the verb forms (te parli, el parla), as they are always said.')}</div></div><button class="btn ${s.clitics ? 'on' : ''}" data-set="clitics">${s.clitics ? T('On') : T('Off')}</button></div>
+      <div class="setting"><div><b>${T('Abridged Boerio')}</b><div class="d">${T('Show long Venetian entries trimmed with a "more" link.')}</div></div><button class="btn ${s.abridge ? 'on' : ''}" data-set="abridge">${s.abridge ? T('On') : T('Off')}</button></div>
+      <div class="settings-h">${T('Appearance')}</div><h2>${T('Theme')}</h2><div class="swatches">${SKINS.map(([id, name, desc]) => `<button class="swatch ${s.theme === id ? 'on' : ''}" data-skin="${id}" title="${esc(T(desc))}"><div class="pv" style="background:${SKIN_PREVIEW[id][0]};color:${SKIN_PREVIEW[id][1]}">Aa àè</div><div class="nm">${esc(name)}</div></button>`).join('')}</div>
+      <h2>${T('Typeface')}</h2><div class="fontpick">${[['mixed', 'Mixed', 'EB Garamond for Trevisan, system sans for the rest'], ['serif', 'Serif', 'EB Garamond everywhere'], ['sans', 'Sans', 'System sans everywhere']].map(([id, name, desc]) => `<button class="${s.font === id ? 'on' : ''}" data-font="${id}"><span class="big" style="font-family:${id === 'sans' ? 'var(--sans-stack)' : 'var(--serif-stack)'}">${esc(T(name))} · tosat</span><span class="sm">${esc(T(desc))}</span></button>`).join('')}</div>
+      <div class="setting"><div><b>${T('Text size')}</b></div><input type="range" id="fs" min="14" max="22" step="1" value="${s.fs}"></div>
+      <div class="settings-h">${T('Data & updates')}</div>
+      <div class="setting webonly"><div><b>${T('App version')}</b><div class="d">Build ${esc(APP_BUILD)}.</div></div><button class="btn" id="chkupd">${T('Check for updates')}</button></div>
+      <div class="setting webonly"><div><b>${T('Reload app')}</b></div><button class="btn" id="hardreload">${T('Reload')}</button></div>
+      <h2>${T('About')}</h2><p class="small">Lessico Trevisan brings together three sources. <b>Vincenzo Bindoni, Vocabolarietto del dialetto trevigiano</b> (Treviso, 1884): the Treviso word with its Italian equivalent, compiled for the town's schools. <b>Giuseppe Boerio, Dizionario del dialetto veneziano</b> (Venice, 1829): the great dictionary of the lagoon, given in full. <b>Wiktionary</b>'s Venetian entries (CC BY-SA 4.0): English meanings and forms. Both old books were read by machine from scans and keep the scanner's errors.</p><p class="small">The core vocabulary, the conjugation tables, the grammar and the example sentences were written for this app in the Trevisan of the city and its plain. The Reader contains only real texts, transcribed from public-domain editions: Dalmedico's proverbs and songs (1848, 1857), Bernoni's prayers, songs and lullabies (1872, 1873), Musatti (1886), Gritti (1815), Lamberti, Papanti's Boccaccio in Trevisan and Venetian (1875), Goldoni (1760, Wikisource) and the Trattati religiosi of the 1300s (ed. 1891).</p><p class="small muted">Data built ${Data.meta ? esc(Data.meta.built) : ''} · <a href="https://github.com/fogliobooks/lexicon-latinum">Lexicon Latinum, the sister app</a></p>`;
     view.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { s[b.dataset.set] = !s[b.dataset.set]; save('settings', s); renderSettings(); });
+    $('#langseg').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; s.lang = b.dataset.l; save('settings', s); applyTheme(); renderSettings(); };
     view.querySelectorAll('.swatch').forEach(b => b.onclick = () => { s.theme = b.dataset.skin; save('settings', s); applyTheme(); view.querySelectorAll('.swatch').forEach(x => x.classList.toggle('on', x === b)); });
     view.querySelectorAll('.fontpick button').forEach(b => b.onclick = () => { s.font = b.dataset.font; save('settings', s); applyTheme(); view.querySelectorAll('.fontpick button').forEach(x => x.classList.toggle('on', x === b)); });
     $('#fs').oninput = ev => { s.fs = +ev.target.value; save('settings', s); applyTheme(); };
@@ -218,6 +230,9 @@
   const IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   function applyTheme() {
     const r = document.documentElement; let t = S.settings.theme;
+    window.LX_LANG = S.settings.lang; r.lang = S.settings.lang;
+    document.querySelectorAll('#tabs a').forEach(a => { if (!a.dataset.label) a.dataset.label = a.textContent.trim(); const tn = [...a.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if (tn) tn.textContent = T(a.dataset.label); });
+    const qel = $('#q'); if (qel) { if (!qel.dataset.ph) qel.dataset.ph = qel.placeholder; qel.placeholder = T(qel.dataset.ph); }
     if (IS_NATIVE) r.dataset.native = '1';
     if (!SKINS.some(k => k[0] === t)) { t = 'illustrata'; S.settings.theme = t; save('settings', S.settings); }
     r.dataset.skin = t;
@@ -229,33 +244,34 @@
   }
   // ---------------- artwork ----------------
   const ART = (typeof ARTWORK !== 'undefined') ? ARTWORK : {};
-  const artHTML = (key, cls) => { const a = ART[key]; if (!a) return ''; return `<figure class="art ${cls || ''}"><img src="art/${a.file}" alt="${esc(a.title)}" loading="lazy"><figcaption class="cap">${esc(a.artist)}, <i>${esc(a.title)}</i>${a.year ? ' (' + esc(a.year) + ')' : ''} · public domain</figcaption></figure>`; };
+  const artHTML = (key, cls) => { const a = ART[key]; if (!a) return ''; return `<figure class="art ${cls || ''}"><img src="art/${a.file}" alt="${esc(a.title)}" loading="lazy"><figcaption class="cap">${esc(a.artist)}, <i>${esc(a.title)}</i>${a.year ? ' (' + esc(a.year) + ')' : ''} · ${T('public domain')}</figcaption></figure>`; };
   // ---------------- reader ----------------
   const READ = typeof READER !== 'undefined' ? READER : [];
+  const ptitle = p => (IT() && RD_IT[p.id] && RD_IT[p.id].title) || p.title; const pintro = p => (IT() && RD_IT[p.id] && RD_IT[p.id].intro) || p.intro; const ptrans = (p, k) => (IT() && RD_IT[p.id] ? RD_IT[p.id].en[k] : p.en[k]) || ''; const pnotes = p => (IT() && RD_IT[p.id] && RD_IT[p.id].notes) || p.notes;
   const LEVELS = { 1: ['First steps', 'Proverbs, prayers, songs and lullabies of the people'], 2: ['Songs and fables', 'Folk songs, the Pater Noster of the people, Lamberti, Gritti'], 3: ['Prose and theatre', 'Boccaccio in Trevisan and Venetian, Goldoni, the oldest Venetian'] };
   function renderReader() {
     const rd = load('read', { done: [], last: null });
-    let html = `<h1>Reader</h1>${artHTML('reader')}<p class="small muted">Real Trevisan and Venetian to read, from the proverbs and prayers of the people to Boccaccio in the Treviso of 1875 and Goldoni. Every text is public domain, transcribed from the printed editions; tap any word for its meaning and form, and show the translation paragraph by paragraph.</p><div class="progress"><i style="width:${Math.round(100 * rd.done.length / READ.length)}%"></i></div>`;
+    let html = `<h1>${T('Reader')}</h1>${artHTML('reader')}<p class="small muted">${T('Real Trevisan and Venetian to read, from the proverbs and prayers of the people to Boccaccio in the Treviso of 1875 and Goldoni. Every text is public domain, transcribed from the printed editions; tap any word for its meaning and form, and show the translation paragraph by paragraph.')}</p><div class="progress"><i style="width:${Math.round(100 * rd.done.length / READ.length)}%"></i></div>`;
     for (const l of [1, 2, 3]) {
       const ps = READ.filter(p => p.level === l); if (!ps.length) continue;
-      html += `<div class="lvlhead"><span class="lvl l${l}">Level ${l}</span><div><h2>${esc(LEVELS[l][0])}</h2><div class="d">${esc(LEVELS[l][1])}</div></div></div>`;
-      html += ps.map(p => `<a class="card pcard ${rd.done.includes(p.id) ? 'read' : ''}" href="#/r/${p.id}">${ART[p.art || p.id] ? `<img src="art/${ART[p.art || p.id].file}" alt="" loading="lazy">` : '<span></span>'}<span><span class="t">${esc(p.title)}</span><span class="a">${esc(p.author)} · ${esc(p.work)} · ${p.la.join(' ').split(/\s+/).length} words</span></span></a>`).join('');
+      html += `<div class="lvlhead"><span class="lvl l${l}">${T('Level')} ${l}</span><div><h2>${esc(T(LEVELS[l][0]))}</h2><div class="d">${esc(T(LEVELS[l][1]))}</div></div></div>`;
+      html += ps.map(p => `<a class="card pcard ${rd.done.includes(p.id) ? 'read' : ''}" href="#/r/${p.id}">${ART[p.art || p.id] ? `<img src="art/${ART[p.art || p.id].file}" alt="" loading="lazy">` : '<span></span>'}<span><span class="t">${esc(ptitle(p))}</span><span class="a">${esc(p.author)} · ${esc(p.work)} · ${p.la.join(' ').split(/\s+/).length} ${T('words')}</span></span></a>`).join('');
     }
     view.innerHTML = html; view.scrollTo(0, 0);
   }
   const wordify = txt => esc(txt).replace(/([A-Za-zÀ-ÿ]+(?:'[A-Za-zÀ-ÿ]+)?)/g, m => `<span class="w" data-w="${m}">${m}</span>`);
   function renderPassage(id) {
-    const p = READ.find(x => x.id === id); if (!p) { view.innerHTML = `<div class="empty">Passage not found.</div>`; return; }
+    const p = READ.find(x => x.id === id); if (!p) { view.innerHTML = `<div class="empty">${T('Passage not found.')}</div>`; return; }
     const rd = load('read', { done: [], last: null }); rd.last = id; save('read', rd);
     const i = READ.indexOf(p); const prev = READ[i - 1], next = READ[i + 1]; const done = rd.done.includes(id);
-    let html = `<p class="small muted"><a href="#/r">Reader</a> · <span class="lvl l${p.level}">Level ${p.level}</span></p><h1>${esc(p.title)}</h1><p class="muted">${esc(p.author)}, <i>${esc(p.work)}</i></p>${artHTML(p.art || p.id)}<p class="small">${esc(p.intro)}</p>`;
-    html += `<div class="rtools"><button class="btn" id="trbtn">Show translation</button><button class="btn ${done ? 'on' : ''}" id="donebtn">${done ? 'Read ✓' : 'Mark as read'}</button><a class="btn" href="#/play/cloze/${p.id}">Fill the blanks</a></div><p class="small muted" style="margin:2px 0 0">Tap a word to look it up.</p>`;
-    html += `<div class="passage verse" id="passage">${p.la.map((para, k) => `<p>${wordify(para)}</p><div class="tr"><div>${esc(p.en[k] || '')}</div></div>`).join('')}</div>`;
-    if (p.notes && p.notes.length) html += `<h2>Notes</h2><dl class="notes">${p.notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
-    html += `<div class="pnav">${prev ? `<a class="btn" href="#/r/${prev.id}">‹ ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#/r/${next.id}">${esc(next.title)} ›</a>` : ''}</div>`;
+    let html = `<p class="small muted"><a href="#/r">${T('Reader')}</a> · <span class="lvl l${p.level}">${T('Level')} ${p.level}</span></p><h1>${esc(ptitle(p))}</h1><p class="muted">${esc(p.author)}, <i>${esc(p.work)}</i></p>${artHTML(p.art || p.id)}<p class="small">${esc(pintro(p))}</p>`;
+    html += `<div class="rtools"><button class="btn" id="trbtn">${T('Show translation')}</button><button class="btn ${done ? 'on' : ''}" id="donebtn">${done ? T('Read ✓') : T('Mark as read')}</button><a class="btn" href="#/play/cloze/${p.id}">${T('Fill the blanks')}</a></div><p class="small muted" style="margin:2px 0 0">${T('Tap a word to look it up.')}</p>`;
+    html += `<div class="passage verse" id="passage">${p.la.map((para, k) => `<p>${wordify(para)}</p><div class="tr"><div>${esc(ptrans(p, k))}</div></div>`).join('')}</div>`;
+    const nts = pnotes(p); if (nts && nts.length) html += `<h2>${T('Notes')}</h2><dl class="notes">${nts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    html += `<div class="pnav">${prev ? `<a class="btn" href="#/r/${prev.id}">‹ ${esc(ptitle(prev))}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#/r/${next.id}">${esc(ptitle(next))} ›</a>` : ''}</div>`;
     view.innerHTML = html; view.scrollTo(0, 0);
-    $('#trbtn').onclick = () => { const ps = $('#passage'); ps.classList.toggle('showtr'); $('#trbtn').textContent = ps.classList.contains('showtr') ? 'Hide translation' : 'Show translation'; };
-    $('#donebtn').onclick = () => { const r = load('read', { done: [], last: null }); if (r.done.includes(id)) r.done = r.done.filter(x => x !== id); else r.done.push(id); save('read', r); const on = r.done.includes(id); $('#donebtn').textContent = on ? 'Read ✓' : 'Mark as read'; $('#donebtn').classList.toggle('on', on); if (on) toast('Marked as read'); };
+    $('#trbtn').onclick = () => { const ps = $('#passage'); ps.classList.toggle('showtr'); $('#trbtn').textContent = ps.classList.contains('showtr') ? T('Hide translation') : T('Show translation'); };
+    $('#donebtn').onclick = () => { const r = load('read', { done: [], last: null }); if (r.done.includes(id)) r.done = r.done.filter(x => x !== id); else r.done.push(id); save('read', r); const on = r.done.includes(id); $('#donebtn').textContent = on ? T('Read ✓') : T('Mark as read'); $('#donebtn').classList.toggle('on', on); if (on) toast(T('Marked as read')); };
     $('#passage').onclick = ev => { const w = ev.target.closest('.w'); if (!w) return; ev.stopPropagation(); if (w.classList.contains('on') && popEl) { closePop(); return; } $('#passage').querySelectorAll('.w.on').forEach(x => x.classList.remove('on')); w.classList.add('on'); wordPop(w); };
   }
   // Venetian spellings in the old texts, mapped to the Treviso headword
@@ -282,11 +298,11 @@
       let html;
       if (list.length) {
         const g = list[0]; const e = g.e;
-        html = `<div class="ph"><span class="phw">${esc(e.hw)}</span><a class="pgo" href="#/w/${encodeURIComponent(e.nk)}?f=${encodeURIComponent(nq)}">Entry ›</a></div><div class="pgl">${esc(gloss(e))}${e.it[0] && e.en.length ? ` <span class="muted">· it. ${esc(e.it[0])}</span>` : ''}</div><div class="pgr"><b>${esc(g.desc)}</b> · ${esc(POS_LABEL(e))}${list.length > 1 ? `<span class="palt">or <a href="#/w/${encodeURIComponent(list[1].e.nk)}?f=${encodeURIComponent(nq)}">${esc(list[1].e.hw)}</a>, ${esc(list[1].desc)}</span>` : ''}</div>`;
-      } else html = `<div class="ph"><span class="phw">${esc(word)}</span><a class="pgo" href="#/s/${encodeURIComponent(nq)}">Search ›</a></div><div class="pgl muted">Not found as a form; perhaps a name or an old spelling.</div>`;
+        html = `<div class="ph"><span class="phw">${esc(e.hw)}</span><a class="pgo" href="#/w/${encodeURIComponent(e.nk)}?f=${encodeURIComponent(nq)}">${T('Entry ›')}</a></div><div class="pgl">${esc(gloss(e))}${gloss2(e) && e.en.length && e.it.length ? ` <span class="muted">· ${esc(gloss2(e))}</span>` : ''}</div><div class="pgr"><b>${esc(T(g.desc))}</b> · ${esc(POS_LABEL(e))}${list.length > 1 ? `<span class="palt">${T('or')} <a href="#/w/${encodeURIComponent(list[1].e.nk)}?f=${encodeURIComponent(nq)}">${esc(list[1].e.hw)}</a>, ${esc(T(list[1].desc))}</span>` : ''}</div>`;
+      } else html = `<div class="ph"><span class="phw">${esc(word)}</span><a class="pgo" href="#/s/${encodeURIComponent(nq)}">${T('Search ›')}</a></div><div class="pgl muted">${T('Not found as a form; perhaps a name or an old spelling.')}</div>`;
       popEl.innerHTML = html; placePop(wEl);
       requestAnimationFrame(() => { const g = popEl && popEl.querySelector('.pgr'); if (g) g.classList.add('in'); });
-    } catch (e) { if (popEl) popEl.innerHTML = `<div class="pgl muted">Could not look that up.</div>`; }
+    } catch (e) { if (popEl) popEl.innerHTML = `<div class="pgl muted">${T('Could not look that up.')}</div>`; }
   }
   function placePop(wEl) {
     let r = wEl.getBoundingClientRect(); const pw = popEl.offsetWidth || 300; const ph = popEl.offsetHeight || 80;
@@ -306,34 +322,36 @@
   // ---------------- grammar ----------------
   const GRAM = typeof GRAMMAR !== 'undefined' ? GRAMMAR : [];
   const PACK_GROUP = { 'Nouns and articles': id => id.startsWith('N-') || id === 'ADJ', 'Verbs': id => id.startsWith('V-') };
+  const cview = c => (IT() && GR_IT[c.id]) ? Object.assign({}, c, GR_IT[c.id], { group: c.group }) : c; const ctitle = c => cview(c).title; const gname = g => (IT() && (GROUP_IT[g] || g)) || g;
+  const GROUP_IT = { 'Introduction': 'Introduzione', 'Nouns and articles': 'Nomi e articoli', 'Pronouns': 'Pronomi', 'Verbs': 'Verbi', 'Syntax': 'Sintassi', 'Everyday': 'Ogni giorno' };
   const blurb = c => c.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110).replace(/\s\S*$/, '') + '…';
   function renderGrammarIndex(only) {
     const groups = {}; for (const c of GRAM) (groups[c.group] = groups[c.group] || []).push(c);
-    let html = only ? `<p class="small muted"><a href="#/g">Grammar</a></p><h1>${esc(only)}</h1>` : `<h1>Grammar</h1><p class="small muted">Chapters to read, and a paradigm page for every class of verb and noun with a sentence for each form.</p>`;
+    let html = only ? `<p class="small muted"><a href="#/g">${T('Grammar')}</a></p><h1>${esc(gname(only))}</h1>` : `<h1>${T('Grammar')}</h1><p class="small muted">${T('Chapters to read, and a paradigm page for every class of verb and noun with a sentence for each form.')}</p>`;
     for (const g in groups) {
       if (only && g !== only) continue;
       const info = GROUP_INFO[g] || ['ref', '', g];
-      html += `<section class="gsec"><h2>${ICONS[info[0]]}${esc(g)}</h2>`;
+      html += `<section class="gsec"><h2>${ICONS[info[0]]}${esc(gname(g))}</h2>`;
       const pred = PACK_GROUP[g]; const ids = pred ? Object.keys(PACKS_ALL).filter(pred) : [];
-      if (ids.length) html += `<div class="section-title" style="margin-top:6px">Paradigms</div><div class="paras">${ids.map(id => `<a href="#/p/${id}">${esc(PACKS_ALL[id].title.replace(/:.*$/, ''))}<span class="la">${esc(PACKS_ALL[id].model)}</span></a>`).join('')}</div>`;
-      html += `<div class="section-title" style="margin-top:8px">Chapters</div><div class="results">${groups[g].map(c => `<a class="row" href="#/g/${c.id}"><span class="hw">${esc(c.title)}</span><span class="gl">${esc(blurb(c))}</span></a>`).join('')}</div></section>`;
+      if (ids.length) html += `<div class="section-title" style="margin-top:6px">${T('Paradigms')}</div><div class="paras">${ids.map(id => `<a href="#/p/${id}">${esc(packTitle(id, PACKS_ALL[id]).replace(/:.*$/, ''))}<span class="la">${esc(PACKS_ALL[id].model)}</span></a>`).join('')}</div>`;
+      html += `<div class="section-title" style="margin-top:8px">${T('Chapters')}</div><div class="results">${groups[g].map(c => `<a class="row" href="#/g/${c.id}"><span class="hw">${esc(ctitle(c))}</span><span class="gl">${esc(blurb(cview(c)))}</span></a>`).join('')}</div></section>`;
     }
     view.innerHTML = html;
   }
   function renderChapter(id) {
-    const c = GRAM.find(x => x.id === id); if (!c) { view.innerHTML = `<div class="empty">Chapter not found.</div>`; return; }
-    const i = GRAM.indexOf(c); const prev = GRAM[i - 1], next = GRAM[i + 1];
-    view.innerHTML = `<p class="small muted"><a href="#/g">Grammar</a> · ${esc(c.group)}</p><h1>${esc(c.title)}</h1><div class="chapter">${c.html}</div><div class="pnav">${prev ? `<a class="btn" href="#/g/${prev.id}">‹ ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#/g/${next.id}">${esc(next.title)} ›</a>` : ''}</div>`;
+    const c0 = GRAM.find(x => x.id === id); if (!c0) { view.innerHTML = `<div class="empty">${T('Chapter not found.')}</div>`; return; } const c = cview(c0);
+    const i = GRAM.indexOf(c0); const prev = GRAM[i - 1], next = GRAM[i + 1];
+    view.innerHTML = `<p class="small muted"><a href="#/g">${T('Grammar')}</a> · ${esc(gname(c0.group))}</p><h1>${esc(c.title)}</h1><div class="chapter">${c.html}</div><div class="pnav">${prev ? `<a class="btn" href="#/g/${prev.id}">‹ ${esc(ctitle(prev))}</a>` : '<span></span>'}${next ? `<a class="btn primary" href="#/g/${next.id}">${esc(ctitle(next))} ›</a>` : ''}</div>`;
     view.scrollTo(0, 0);
   }
   const PERSON_LABEL = ['mi', 'ti te', 'lu el / ela la', 'noaltri', 'voaltri', 'lori i / lore le'];
   function renderPack(id) {
-    const pk = PACKS_ALL[id]; if (!pk) { view.innerHTML = `<div class="empty">Paradigm not found.</div>`; return; }
-    let html = `<p class="small muted"><a href="#/g">Grammar</a> · ${esc(pk.group)}</p><h1>${esc(pk.title)}</h1><p class="small">${esc(pk.intro)}</p><p><a class="btn" href="#/w/${encodeURIComponent(norm(pk.model))}">Open the entry for ${esc(pk.model)}</a></p>`;
+    const pk = PACKS_ALL[id]; if (!pk) { view.innerHTML = `<div class="empty">${T('Paradigm not found.')}</div>`; return; }
+    let html = `<p class="small muted"><a href="#/g">${T('Grammar')}</a> · ${esc(gname(pk.group))}</p><h1>${esc(packTitle(id, pk))}</h1><p class="small">${esc(packIntro(id, pk))}</p><p><a class="btn" href="#/w/${encodeURIComponent(norm(pk.model))}">${T('Open the entry for')} ${esc(pk.model)}</a></p>`;
     const order = pk.group === 'Verbs' ? ['pres', 'perf', 'impf', 'fut', 'cond', 'subj', 'isubj', 'imp', 'ger', 'pp'] : Object.keys(pk.s);
     for (const t of order) {
-      const rows = pk.s[t]; if (!rows) continue; const info = TI[t] || FI[t] || { title: t };
-      html += `<h2>${esc(info.title)}${info.short ? ` <span class="muted small">· ${esc(info.short)}</span>` : ''}</h2><table class="para sent"><tbody>${rows.map(([la, en], i) => `<tr>${rows.length === 6 ? `<th>${esc(PERSON_LABEL[i])}</th>` : ''}<td><span class="la">${esc(la)}</span><br><span class="en muted">${esc(en)}</span></td></tr>`).join('')}</tbody></table>`;
+      const rows = pk.s[t]; if (!rows) continue; const info = tinfo(t) || finfo(t) || { title: t };
+      html += `<h2>${esc(info.title)}${info.short ? ` <span class="muted small">· ${esc(info.short)}</span>` : ''}</h2><table class="para sent"><tbody>${rows.map((r, i) => { const [la, en] = packSent(id, pk, t, i); return `<tr>${rows.length === 6 ? `<th>${esc(PERSON_LABEL[i])}</th>` : ''}<td><span class="la">${esc(la)}</span><br><span class="en muted">${esc(en)}</span></td></tr>`; }).join('')}</tbody></table>`;
     }
     view.innerHTML = html; view.scrollTo(0, 0);
   }
@@ -341,16 +359,16 @@
   function showInfo(p) {
     const pk = p.pid ? PACKS_ALL[p.pid] : null; let html = '';
     if (p.kind === 'tense') {
-      const info = TI[p.t] || { title: p.t, html: '' };
+      const info = tinfo(p.t) || { title: p.t, html: '' };
       html += `<h2>${esc(info.title)}</h2>${info.html}`;
-      if (p.hw && pk && pk.model !== p.hw && pk.group === 'Verbs') { try { const c = TM.conjugate(p.hw); const forms = p.t === 'imp' ? (c.imp || []) : p.t === 'ger' ? [c.ger] : p.t === 'pp' ? c.ppForms : (p.t === 'perf' ? c.tenses.perf : TM.withClitics(c.tenses[p.t])); html += `<div class="yourword">Your word: <b class="la">${esc(forms.join(', '))}</b></div>`; } catch (e) { } }
-      if (pk && pk.s[p.t]) html += `<div class="card"><div class="small muted">Examples with <b class="la">${esc(pk.model)}</b> (${esc(pk.title.toLowerCase())})</div>${pk.s[p.t].map(([la, en], i) => `<p class="ex">${pk.s[p.t].length === 6 ? `<span class="muted small">${esc(PERSON_LABEL[i])}</span> ` : ''}${esc(la)}</p><p class="en">${esc(en)}</p>`).join('')}</div>`;
+      if (p.hw && pk && pk.model !== p.hw && pk.group === 'Verbs') { try { const c = TM.conjugate(p.hw); const forms = p.t === 'imp' ? (c.imp || []) : p.t === 'ger' ? [c.ger] : p.t === 'pp' ? c.ppForms : (p.t === 'perf' ? c.tenses.perf : TM.withClitics(c.tenses[p.t])); html += `<div class="yourword">${T('Your word')}: <b class="la">${esc(forms.join(', '))}</b></div>`; } catch (e) { } }
+      if (pk && pk.s[p.t]) html += `<div class="card"><div class="small muted">${T('Examples with')} <b class="la">${esc(pk.model)}</b> (${esc(packTitle(p.pid, pk).toLowerCase())})</div>${pk.s[p.t].map((r, i) => { const [la, en] = packSent(p.pid, pk, p.t, i); return `<p class="ex">${pk.s[p.t].length === 6 ? `<span class="muted small">${esc(PERSON_LABEL[i])}</span> ` : ''}${esc(la)}</p><p class="en">${esc(en)}</p>`; }).join('')}</div>`;
     } else if (p.kind === 'form') {
-      const info = FI[p.k] || { title: p.k, html: '' };
+      const info = finfo(p.k) || { title: p.k, html: '' };
       html += `<h2>${esc(info.title)}</h2>${info.html}`;
-      if (pk && pk.s[p.k]) html += `<div class="card"><div class="small muted">Examples with <b class="la">${esc(pk.model)}</b></div>${pk.s[p.k].map(([la, en]) => `<p class="ex">${esc(la)}</p><p class="en">${esc(en)}</p>`).join('')}</div>`;
+      if (pk && pk.s[p.k]) html += `<div class="card"><div class="small muted">${T('Examples with')} <b class="la">${esc(pk.model)}</b></div>${pk.s[p.k].map((r, i) => { const [la, en] = packSent(p.pid, pk, p.k, i); return `<p class="ex">${esc(la)}</p><p class="en">${esc(en)}</p>`; }).join('')}</div>`;
     }
-    if (pk) html += `<p class="small"><a href="#/p/${p.pid}">All forms of ${esc(pk.model)} with example sentences →</a></p>`;
+    if (pk) html += `<p class="small"><a href="#/p/${p.pid}">${T('All forms of')} ${esc(pk.model)} ${T('with example sentences →')}</a></p>`;
     $('#sheet .sheet-body').innerHTML = html; $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
   }
   function closeSheet() { $('#sheet').hidden = true; document.body.style.overflow = ''; }
@@ -395,7 +413,7 @@
     const tb = ev.target.closest('.subtabs button'); if (tb) { const grp = tb.parentElement; grp.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === tb)); grp.querySelectorAll('button').forEach(b => { const pane = document.getElementById(b.dataset.show); if (pane) pane.hidden = b !== tb; }); return; }
     const jp = ev.target.closest('[data-jump]'); if (jp) { ev.preventDefault(); const el = document.getElementById(jp.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const sh = ev.target.closest('.sharebtn'); if (sh) { navigator.share({ title: sh.dataset.hw + ' — Lessico Trevisan', text: sh.dataset.hw, url: location.href }).catch(() => { }); return; }
-    const fv = ev.target.closest('.fav'); if (fv) { const nk = fv.dataset.nk, hw = fv.dataset.hw; if (S.favs.some(f => f.nk === nk)) { S.favs = S.favs.filter(f => f.nk !== nk); fv.textContent = '☆'; toast('Removed from my lexicon'); } else { const hh = S.history.find(h => h.nk === nk); S.favs.unshift({ nk, hw, gl: hh ? hh.gl : '' }); fv.textContent = '★'; toast('Added to my lexicon'); } save('favs', S.favs); return; }
+    const fv = ev.target.closest('.fav'); if (fv) { const nk = fv.dataset.nk, hw = fv.dataset.hw; if (S.favs.some(f => f.nk === nk)) { S.favs = S.favs.filter(f => f.nk !== nk); fv.textContent = '☆'; toast(T('Removed from my lexicon')); } else { const hh = S.history.find(h => h.nk === nk); S.favs.unshift({ nk, hw, gl: hh ? hh.gl : '' }); fv.textContent = '★'; toast(T('Added to my lexicon')); } save('favs', S.favs); return; }
     if (ev.target.closest('.sheet-bg') || ev.target.closest('.sheet-close')) closeSheet();
   });
   document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
@@ -403,7 +421,7 @@
   applyTheme();
   if (!window.LX_EMBEDDED && !IS_NATIVE && 'serviceWorker' in navigator) {
     let hadController = !!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) { toast('Updating to the latest version…'); setTimeout(() => location.reload(), 600); } hadController = true; });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) { toast(T('Updating to the latest version…')); setTimeout(() => location.reload(), 600); } hadController = true; });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => { window.LX_REG = reg; reg.update().catch(() => { }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); }); setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000); }).catch(() => { });
   }
   navStack.push(location.hash || '#/');
