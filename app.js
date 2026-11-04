@@ -1,7 +1,7 @@
 /* Lexicon Latinum — app logic */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-10-28.1955';
+  const APP_BUILD = '2026-11-04.1556';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -552,7 +552,7 @@
     const exact = arr.find(r => r[0] === nq);
     return { nq, list, exact };
   }
-  let popEl = null;
+  let popEl = null, popScroll = 0;
   function closePop() { if (popEl) { popEl.remove(); popEl = null; } view.querySelectorAll('.passage .w.on').forEach(x => x.classList.remove('on')); }
   async function wordPop(wEl) {
     const word = wEl.dataset.w;
@@ -576,7 +576,7 @@
   function placePop(wEl) {
     let r = wEl.getBoundingClientRect(); const pw = popEl.offsetWidth || 300; const ph = popEl.offsetHeight || 80;
     const barTop = window.innerHeight - (tabsOn ? 96 : 22) - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0);
-    if (r.bottom > barTop - 8) { view.scrollBy({ top: r.bottom - (barTop - 8), left: 0, behavior: 'instant' }); r = wEl.getBoundingClientRect(); }
+    if (r.bottom > barTop - 8) { popScroll = Date.now(); view.scrollBy({ top: r.bottom - (barTop - 8), left: 0, behavior: 'instant' }); r = wEl.getBoundingClientRect(); }
     const vw = document.documentElement.clientWidth; const headerH = ($('#top') ? $('#top').getBoundingClientRect().bottom : 0);
     let left = r.left + r.width / 2 - pw / 2; left = Math.max(12, Math.min(vw - pw - 12, left));
     const above = r.top - headerH > ph + 14;
@@ -586,7 +586,7 @@
   }
   document.addEventListener('click', ev => { if (popEl && !ev.target.closest('.passage .w')) closePop(); });
   window.addEventListener('hashchange', closePop);
-  view.addEventListener('scroll', () => { if (popEl) closePop(); }, { passive: true });
+  view.addEventListener('scroll', () => { if (popEl && Date.now() - popScroll > 400) closePop(); }, { passive: true });
   async function quickGloss(word) {
     const body = $('#sheet .sheet-body'); body.innerHTML = `<div class="gloss-hw">${esc(word)}</div><div class="skel" style="width:50%"></div><div class="skel"></div>`; $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
     try {
