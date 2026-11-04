@@ -170,6 +170,7 @@
     corona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="4.5" r="1.4" fill="currentColor"/><circle cx="19" cy="8.5" r="1.4" fill="currentColor"/><circle cx="19" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor"/><circle cx="5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="5" cy="8.5" r="1.4" fill="currentColor"/><path d="M12 4.5L19 15.5L5 15.5z"/></svg>',
     anagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l4 10h4"/><path d="M3 17h4l4-10h4"/><path d="M18 5l3 2-3 2M18 15l3 2-3 2"/></svg>',
     hang: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h8M7 21V3h9v3"/><circle cx="16" cy="9.5" r="2.5"/><path d="M16 12v5M13 14.5l3-1.5 3 1.5M16 17l-2 3M16 17l2 3"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><circle cx="12" cy="7" r="2.2" fill="currentColor"/><circle cx="12" cy="13.5" r="2.2" fill="currentColor"/><path d="M14.5 7h5M4.5 13.5h5"/></svg>',
     share: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
   };
   const GROUP_INFO = { 'Introduction': ['ref', 'What Trevisan is, sounds and spelling', 'Introduction'], 'Nouns and articles': ['noun', 'Articles, plurals, adjectives', 'Nouns'], 'Pronouns': ['pron', 'mi, ti te, lu el: the two sets of pronouns', 'Pronouns'], 'Verbs': ['verb', 'Three conjugations, the past, the irregulars', 'Verbs'], 'Syntax': ['syntax', 'Negation, questions, prepositions', 'Syntax'], 'Everyday': ['book', 'Numbers, phrases, Treviso and Venice', 'Everyday'] };
@@ -182,6 +183,7 @@
     if (hist.length) html += `<div class="section-title">${T('Recent')}</div><div class="hscroll">${hist.map(mini).join('')}</div>`;
     if (favs.length) html += `<div class="section-title">${T('My lexicon')} <a class="small" href="#/saved" style="font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px">${T('all')} ${S.favs.length} ›</a></div><div class="hscroll">${favs.map(mini).join('')}</div>`;
     html += `<div class="section-title">${T('Grammar')}</div><div class="tiles">${Object.entries(GROUP_INFO).map(([g, [ic, d, short]]) => `<a class="tile" href="#/gg/${encodeURIComponent(g)}">${ICONS[ic]}<b>${esc(T(short))}</b><span>${esc(T(d))}</span></a>`).join('')}</div>`;
+    html += `<a class="tile wide hist" href="#/h">${ICONS.clock}<div><b>${T('History of the language')}</b><span>${T('From the Veneti to today: a timeline with the writers, the dictionaries and the texts')}</span></div></a>`;
     const rd = load('read', { done: [], last: null }); const lastP = rd.last && READ.find(x => x.id === rd.last);
     html += `<a class="tile wide" href="#/r${lastP ? '/' + lastP.id : ''}">${ICONS.book}<div><b>${lastP ? T('Continue reading') : T('Reader')}</b><span>${lastP ? esc(ptitle(lastP)) + ' <i>· ' + esc(lastP.author) + '</i>' : T('Proverbs, prayers, folk songs, Boccaccio in Trevisan and Goldoni, every word tappable')}</span>${rd.done.length ? `<div class="meta2"><em>${rd.done.length} ${T('of')} ${READ.length} ${T('read')}</em></div>` : ''}</div></a>`;
     const st = load('stats', { rounds: 0, best: 0 });
@@ -319,6 +321,26 @@
   window.addEventListener('hashchange', closePop);
   view.addEventListener('scroll', () => { if (popEl && Date.now() - popScroll > 400) closePop(); }, { passive: true });
 /*GAMES*/
+  // ---------------- history timeline ----------------
+  const HIST = typeof HISTORY !== 'undefined' ? HISTORY : [];
+  const L = o => (o && (o[IT() ? 'it' : 'en'] || o.en)) || '';
+  function renderHistory() {
+    const eras = HIST.slice().sort((a, b) => a.year - b.year);
+    let html = `<h1>${T('History of the language')}</h1><p class="small muted">${T('Scroll down through the centuries. Tap an era for the full story, with links to the texts and chapters.')}</p>`;
+    html += `<div class="erajump">${eras.map(e => `<a href="#era-${e.id}" data-era="${e.id}">${esc(L(e.when))}</a>`).join('')}</div>`;
+    html += `<div class="timeline">${eras.map((e, i) => `<section class="tl-item" id="era-${e.id}" data-era="${e.id}"><div class="tl-dot"></div><div class="tl-when">${esc(L(e.when))}</div><div class="card tl-card">${ART[e.art] ? `<img class="tl-img" src="art/${ART[e.art].file}" alt="" loading="lazy">` : ''}<h2>${esc(L(e.title))}</h2><p>${esc(L(e.short))}</p><div class="tl-foot"><span class="muted small">${ART[e.art] ? esc(ART[e.art].artist + ', ' + ART[e.art].title) : ''}</span><button class="btn small" data-more="${e.id}">${T('More')} ›</button></div></div></section>`).join('')}</div>`;
+    view.innerHTML = html; view.scrollTo(0, 0);
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) x.target.classList.add('in'); }), { root: view, threshold: 0.15 });
+    view.querySelectorAll('.tl-item').forEach(el => io.observe(el));
+    view.querySelector('.timeline').onclick = ev => { const b = ev.target.closest('[data-more]'); const card = ev.target.closest('.tl-card'); if (!b && !card) return; const id = (b || ev.target.closest('.tl-item')).dataset.more || ev.target.closest('.tl-item').dataset.era; showEra(id); };
+    view.querySelector('.erajump').onclick = ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); const el = document.getElementById('era-' + a.dataset.era); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function showEra(id) {
+    const e = HIST.find(x => x.id === id); if (!e) return;
+    const links = (e.links || []).map(([k, i]) => { if (k === 'r') { const p = READ.find(x => x.id === i); return p ? `<a class="chip" href="#/r/${i}">${ICONS.book.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px;margin-right:3px"')}${esc(ptitle(p))}</a>` : ''; } const c = GRAM.find(x => x.id === i); return c ? `<a class="chip" href="#/g/${i}">${esc(ctitle(c))}</a>` : ''; }).filter(Boolean).join(' ');
+    $('#sheet .sheet-body').innerHTML = `<p class="small muted">${esc(L(e.when))}</p><h2>${esc(L(e.title))}</h2>${ART[e.art] ? `<figure class="art"><img src="art/${ART[e.art].file}" alt=""><figcaption class="cap">${esc(ART[e.art].artist)}, <i>${esc(ART[e.art].title)}</i>${ART[e.art].year ? ' (' + esc(ART[e.art].year) + ')' : ''}</figcaption></figure>` : ''}<div class="chapter">${L(e.more)}</div>${links ? `<div class="section-title">${T('Read and learn')}</div><p class="jumps">${links}</p>` : ''}`;
+    $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
+  }
   // ---------------- grammar ----------------
   const GRAM = typeof GRAMMAR !== 'undefined' ? GRAMMAR : [];
   const PACK_GROUP = { 'Nouns and articles': id => id.startsWith('N-') || id === 'ADJ', 'Verbs': id => id.startsWith('V-') };
@@ -380,7 +402,7 @@
   $('#tabhandle').addEventListener('click', () => setTabs(true));
   let swipeY = null; document.addEventListener('touchstart', ev => { const t = ev.touches[0]; swipeY = t.clientY > window.innerHeight - 70 ? t.clientY : null; }, { passive: true });
   document.addEventListener('touchmove', ev => { if (swipeY === null) return; if (swipeY - ev.touches[0].clientY > 24) { setTabs(true); swipeY = null; } }, { passive: true });
-  const BAR_SHOW = h => h === '#/' || h === '' || h === '#/g' || h === '#/r' || h === '#/play' || h === '#/settings' || h === '#/saved' || /^#\/(gg|s)\//.test(h);
+  const BAR_SHOW = h => h === '#/' || h === '' || h === '#/h' || h === '#/g' || h === '#/r' || h === '#/play' || h === '#/settings' || h === '#/saved' || /^#\/(gg|s)\//.test(h);
   async function route() {
     const h = location.hash || '#/';
     view.classList.remove('fit'); lastY = 0; setTabs(BAR_SHOW(h));
@@ -395,6 +417,7 @@
       else if (h === '#/play' || kind === 'play') { setTab('play'); renderPlay(arg); }
       else if (h === '#/r' || kind === 'r') { setTab('read'); arg ? renderPassage(arg) : renderReader(); }
       else if (h === '#/g') { setTab('grammar'); renderGrammarIndex(); view.scrollTo(0, 0); }
+      else if (h === '#/h') { setTab('home'); renderHistory(); }
       else if (kind === 'w') { setTab('home'); await renderWord(norm(arg), qs && qs.get('f') ? norm(qs.get('f')) : null); }
       else if (kind === 's') { setTab('home'); $('#q').value = arg; $('#clearq').hidden = !arg; await doSearch(arg); }
       else if (kind === 'gg') { setTab('grammar'); renderGrammarIndex(arg); view.scrollTo(0, 0); }
