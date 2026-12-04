@@ -1,5 +1,5 @@
-const VERSION = 'sermo-2026-12-04.2';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fonts.css', 'engine/srs.js', 'engine/md.js', 'engine/check.js', 'engine/store.js', 'engine/audio.js', 'engine/course.js', 'engine/gen.js', 'courses/index.js', 'manifest.webmanifest', 'icon.svg'];
+const VERSION = 'sermo-2026-12-04.3';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'fonts.css', 'engine/srs.js', 'engine/md.js', 'engine/check.js', 'engine/store.js', 'engine/audio.js', 'engine/course.js', 'engine/gen.js', 'courses/index.js', 'manifest.webmanifest', 'icon.svg', 'grain.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).catch(() => { })).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'sermo-audio' && k !== 'sermo-static').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

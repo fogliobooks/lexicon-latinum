@@ -6,7 +6,7 @@
   const read = (k, d) => { try { const v = localStorage.getItem(PREFIX + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); return true; } catch (e) { console.warn('store', e); return false; } };
   const DEFAULTS = {
-    theme: 'auto', fontSize: 17, lessonLength: 20, autoAdvance: 700, inputMode: 'type', speaking: false,
+    theme: 'auto', fontSize: 18, lessonLength: 20, autoAdvance: 700, inputMode: 'type', speaking: false,
     autoplay: true, slowRate: 0.7, retention: 0.9, reviewMix: 0.3, romanTyping: false, sound: true, animations: true,
     introStyle: 'card', keyboard: true, showMarks: {}, dailyGoalMin: 0
   };
