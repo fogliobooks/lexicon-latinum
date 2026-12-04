@@ -16,6 +16,7 @@ sermo/
   docs/                               research and design notes
 source/sermo/build/
   validate.js                         checks every course and writes out/<code>.json
+  test_engine.js                      runs the lesson/review/placement generators over a course
   audio.py                            Lingua Libre → Tatoeba → neural TTS → MP3, idempotent
   listen.py                           builds listen/<code>.json from the Tatoeba exports
 ```
@@ -27,7 +28,8 @@ Locally: `python3 -m http.server 8000` then http://localhost:8000/sermo/.
 ## Add or extend a language
 1. Write `sermo/courses/<code>/course.js` and level files following `courses/SCHEMA.md`.
 2. Register them in `sermo/courses/index.js`.
-3. `node source/sermo/build/validate.js <code>` until it reports no errors.
+3. `node source/sermo/build/validate.js <code>` until it reports no errors, then
+   `node source/sermo/build/test_engine.js <code>` (prints `engine ok`).
 4. `python3 source/sermo/build/audio.py --only <code>` (needs `ffmpeg`; `pip install edge-tts` for the free
    neural voices, or set `AZURE_SPEECH_KEY`/`GOOGLE_TTS_KEY`/`ELEVENLABS_API_KEY` and pass `--provider`).
    Run again later with `--upgrade-human` to swap synthetic clips for native recordings as they are found.
