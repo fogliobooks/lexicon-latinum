@@ -12,6 +12,7 @@
   let C = null;        // current course (built)
   let P = null;        // progress for C
   let session = null;  // active session
+  const BIRD = '<svg class="bird" width="72" height="69" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 50">  <path d="M9 50 Q20.5 45 32 50 Q43.5 45 55 50 L55 54.5 Q43.5 49.5 32 54.5 Q20.5 49.5 9 54.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>  <path d="M32 50 V54.5" stroke="currentColor" stroke-width="1.4"/>  <path d="M14 51.6 Q23 48.6 30 51.4 M34 51.4 Q41 48.6 50 51.6" stroke="currentColor" stroke-width=".8" fill="none" opacity=".5"/>  <path d="M18 32.5 L28 36 L25.5 41.5 Z" fill="currentColor"/>  <ellipse cx="33" cy="37" rx="11.5" ry="8.8" fill="currentColor"/>  <path d="M23 40 Q33 48.5 44.5 38.5 Q40.5 46 33 46 Q26.5 46 23 40 Z" fill="var(--acc,#b1512d)"/>  <path d="M25.5 36.5 Q31 31.5 38.5 34.5" stroke="var(--paper,#f2ebdd)" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".55"/>  <circle cx="42" cy="28.5" r="6.6" fill="currentColor"/>  <circle cx="44.2" cy="27.2" r="1.3" fill="var(--paper,#f2ebdd)"/>  <path d="M47.6 26.6 L55.5 24 L48.6 30.6 Z" fill="var(--acc,#b1512d)"/>  <path d="M30 45.5 l-1.6 4 M34.2 45.8 l0 4.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>  <path d="M50.5 19.5 l3.2 -3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>  <path d="M42.5 13 h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>  <circle cx="33.5" cy="9.5" r="1.25" fill="currentColor"/><circle cx="37.5" cy="9.5" r="1.25" fill="currentColor"/></svg>';
   const KNOWN_MILESTONES = [25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000];
 
   /* ---------- helpers ---------- */
@@ -99,7 +100,7 @@
       return `<li style="--acc:${dark ? r.accentDark : r.accent};--acc-soft:${dark ? '#2a2420' : r.accentSoft}"><a href="#/c/${r.code}"><span class="mono">${esc(r.emblem)}</span><span class="grow"><div class="native l2">${esc(r.nativeName)}</div><div class="name">${esc(r.name)}</div></span><span class="state">${state}</span></a></li>`;
     }).join('');
     const active = SERMO.registry.map(r => [r, Store.progress(r.code)]).filter(x => x[1].meta.lastAt).sort((a, b) => b[1].meta.lastAt - a[1].meta.lastAt)[0];
-    view.innerHTML = `<div class="wrap fade"><div class="mast"><div class="title">Sermo</div><div class="sub">Five languages, one quiet method.</div><div class="rulebar"></div></div>
+    view.innerHTML = `<div class="wrap fade"><div class="mast">${BIRD}<div class="title">Sermo</div><div class="sub">Five languages, one quiet method.</div><div class="rulebar"></div></div>
       ${active ? `<p style="text-align:center;margin:14px 0 4px"><a class="btn primary" href="#/c/${active[0].code}" style="--acc:${dark ? active[0].accentDark : active[0].accent}">Continue ${esc(active[0].name)}</a></p>` : ''}
       <ul class="contents">${rows}</ul>
       <p class="home-note">Short lessons you can run straight through. Every word scheduled by spaced repetition, real voices, honest progress. No points, no streaks to lose.</p>

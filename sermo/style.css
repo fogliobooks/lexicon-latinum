@@ -101,7 +101,8 @@ em,i{font-style:italic}
 .dot.known{background:var(--acc);border-color:var(--acc)} .dot.learning{background:var(--acc);border-color:var(--acc);opacity:.45} .dot.suspended{background:var(--bad);border-color:var(--bad)}
 
 /* home: a contents page */
-.mast{text-align:center;padding:26px 0 10px}
+.mast{text-align:center;padding:18px 0 10px}
+.mast .bird{display:block;width:72px;height:auto;margin:0 auto 6px;color:var(--ink)}
 .mast .title{font-family:var(--caps);font-weight:700;font-size:2rem;letter-spacing:.3em;text-transform:uppercase;margin-left:.3em;color:var(--ink)}
 .mast .sub{font-style:italic;font-size:1.15rem;color:var(--ink2);margin-top:.3em}
 .mast .rulebar{width:64px;height:1px;background:var(--ink2);margin:16px auto 0;position:relative}
