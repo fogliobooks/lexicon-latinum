@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sermo</title>
+<meta name="description" content="Sermo: a quiet, rigorous language course app. Russian, Latin, French, German, Italian, with natural audio, spaced repetition and honest progress.">
+<meta name="theme-color" content="#f2ebdd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sermo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><div class="topbar"><a id="back" class="iconbtn" href="#/" aria-label="Back" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><span id="title" class="brand">Sermo</span><a href="#/settings" class="iconbtn gear" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3.2 2.7"/></svg></a></div></header>
+<main id="view" aria-live="polite"></main>
+<div id="sheet" class="sheet" hidden><div class="sheet-bg"></div><div class="sheet-box" role="dialog" aria-modal="true"><div class="sheet-head"><div class="sheet-handle"></div><button class="iconbtn sheet-close" aria-label="Close">×</button></div><div class="sheet-body"></div></div></div>
+<div id="toast" hidden></div>
+<script src="engine/srs.js"></script>
+<script src="engine/md.js"></script>
+<script src="engine/check.js"></script>
+<script src="engine/store.js"></script>
+<script src="engine/audio.js"></script>
+<script src="engine/course.js"></script>
+<script src="engine/gen.js"></script>
+<script src="courses/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
