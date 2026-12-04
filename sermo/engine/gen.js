@@ -66,6 +66,7 @@
     return ex;
   }
   function exForm(C, it, label) { const labels = Object.keys(it.forms || {}); if (!labels.length) return null; label = label || pick(labels); return { type: 'type', key: keyForm(it.id), item: it, dir: 'l2', form: true, prompt: C.disp(it), sub: (it.formsTitle ? it.formsTitle + ' · ' : '') + label, accepted: [it.forms[label]], l1: it.l1, answerTts: it.forms[label], tts: null }; }
+  function exSpeak(C, s) { return { type: 'speak', key: keySent(s.id), sentence: s, tts: s.l2 }; }
   function exMatch(C, items) { return { type: 'match', key: null, keys: items.map(i => keyItem(i.id)), pairs: items.map(i => ({ id: i.id, l2: C.disp(i), tts: i.l2, l1: glossList(i.l1)[0] })) }; }
   function exRead(C, u) { return { type: 'read', key: null, unit: u, lines: u.dialogue, title: u.title }; }
 
@@ -99,45 +100,66 @@
     return null;
   }
 
-  /* ---- lesson for a unit ---- */
+  /* ---- lesson for a unit ----
+     Sentence-driven: walk the unit's sentences in order; before a sentence, introduce the unit's new
+     words it needs (in small batches: card, recognition), then the sentence itself; typed production of
+     each batch follows a few steps later. Words from earlier units count as met. */
   function lesson(C, P, S, unit, dueElsewhere) {
     const L = S.lessonLength || 20; const steps = [];
-    const metSet = new Set(C.itemList.filter(it => reps(P, keyItem(it.id)) > 0).map(it => it.id));
-    const newItems = unit.items.filter(it => !metSet.has(it.id) && !(card(P, keyItem(it.id)) || {}).suspended);
-    const usedSent = new Set();
-    const sentReady = () => unit.sentences.filter(s => !usedSent.has(s.id) && (s.words || []).every(w => metSet.has(w) || !C.items[w]));
-    const addSent = (max, firstTime) => { for (const s of sentReady().slice(0, max)) { usedSent.add(s.id); steps.push(reps(P, keySent(s.id)) === 0 ? (firstTime || S.inputMode === 'bank' ? exTranslateL1(C, s) : exTranslateL1(C, s)) : forCard(C, P, S, keySent(s.id))); } };
-    let i = 0;
-    const batchSize = L >= 30 ? 5 : 4;
-    while (i < newItems.length && steps.length < L * 1.6) {
-      const batch = newItems.slice(i, i + batchSize); i += batchSize;
+    const unitItems = new Set(unit.items.map(it => it.id));
+    const metSet = new Set(C.itemList.filter(it => reps(P, keyItem(it.id)) > 0 || !unitItems.has(it.id)).map(it => it.id));
+    const pending = unit.items.filter(it => !metSet.has(it.id) && !(card(P, keyItem(it.id)) || {}).suspended);
+    const bank = S.inputMode === 'bank';
+    const produce = it => bank ? exMcL1L2(C, it) : exTypeL2(C, it);
+    let batch = []; const later = []; // items awaiting their production step
+    const flushBatch = () => {
+      if (!batch.length) return;
       if (S.introStyle !== 'inline') for (const it of batch) steps.push(exMeet(C, it));
-      for (const it of batch) metSet.add(it.id);
       for (const it of shuffle(batch)) steps.push(exMcL2L1(C, it));
-      addSent(2, true);
-      for (const it of shuffle(batch)) steps.push(S.inputMode === 'bank' ? exMcL1L2(C, it) : exTypeL2(C, it));
-      addSent(2, true);
-      if (steps.length >= L && i < newItems.length) break;
+      later.push(...batch); batch = [];
+    };
+    const flushLater = () => { for (const it of shuffle(later)) steps.push(produce(it)); later.length = 0; };
+    const sentenceStep = s => { const n = reps(P, keySent(s.id)); return n === 0 ? exTranslateL1(C, s) : forCard(C, P, S, keySent(s.id)); };
+    const usedSent = new Set();
+    for (const s of unit.sentences) {
+      if (steps.length >= L && pending.length === 0) break;
+      const need = (s.words || []).filter(w => unitItems.has(w) && !metSet.has(w) && pending.includes(C.items[w]));
+      for (const w of need) { const it = C.items[w]; batch.push(it); metSet.add(w); pending.splice(pending.indexOf(it), 1); if (batch.length >= 4) flushBatch(); }
+      if (need.length) flushBatch();
+      if (later.length >= 4) flushLater();
+      // a sentence needs every unit word met and is skipped (for now) if the lesson is already full of new material
+      if ((s.words || []).every(w => metSet.has(w) || !C.items[w])) { steps.push(sentenceStep(s)); usedSent.add(s.id); }
+      if (steps.length >= L && later.length === 0) break;
+      if (steps.length >= L * 1.3) break;
     }
-    // remaining sentences and practice on already-met items of this unit
-    if (steps.length < L) addSent(L - steps.length, false);
+    flushBatch(); flushLater();
+    // if there was nothing new, this is practice: already-met words and sentences of the unit, weakest first
     if (steps.length < L) {
-      const old = shuffle(unit.items.filter(it => metSet.has(it.id) && !newItems.slice(0, i).includes(it)));
-      for (const it of old) { if (steps.length >= L) break; steps.push(forCard(C, P, S, keyItem(it.id))); }
+      const rest = unit.sentences.filter(s => !usedSent.has(s.id) && (s.words || []).every(w => metSet.has(w) || !C.items[w]));
+      for (const s of rest) { if (steps.length >= L) break; steps.push(sentenceStep(s)); usedSent.add(s.id); }
     }
-    if (steps.length < L) { const pool = shuffle(unit.items.filter(it => metSet.has(it.id))); for (const it of pool) { if (steps.length >= L) break; steps.push(forCard(C, P, S, keyItem(it.id))); } }
-    // a match round and a reading pass when the unit has a dialogue, early in the unit's life
+    if (steps.length < L) {
+      const pool = unit.items.filter(it => metSet.has(it.id) && !(card(P, keyItem(it.id)) || {}).suspended).map(it => [it, F.weakness(card(P, keyItem(it.id)) || {}, Date.now()) + Math.random() * 0.5]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+      for (const it of pool) { if (steps.length >= L) break; steps.push(forCard(C, P, S, keyItem(it.id))); }
+    }
+    // a match round once enough words are in play; a reading pass when the unit's dialogue is unlocked
     const matchable = unit.items.filter(it => metSet.has(it.id));
-    if (matchable.length >= 5 && steps.length >= 6) steps.splice(Math.min(steps.length - 1, Math.round(steps.length * 0.6)), 0, exMatch(C, shuffle(matchable).slice(0, 5)));
-    if (unit.dialogue && unit.dialogue.length && !(P.units[unit.id] || {}).read && newItems.length === 0) steps.unshift(exRead(C, unit));
-    // interleave due reviews from other units (bounded share)
+    if (matchable.length >= 5 && steps.length >= 8) steps.splice(Math.min(steps.length - 1, Math.round(steps.length * 0.6)), 0, exMatch(C, shuffle(matchable).slice(0, 5)));
+    if (unit.dialogue && unit.dialogue.length && !(P.units[unit.id] || {}).read && pending.length === 0 && unit.items.every(it => metSet.has(it.id))) steps.unshift(exRead(C, unit));
+    // interleave due reviews from other units (bounded share), never before the first few steps
     const share = Math.min(S.reviewMix == null ? 0.3 : S.reviewMix, 0.5);
     if (dueElsewhere && dueElsewhere.length && share > 0) {
       const n = Math.min(dueElsewhere.length, Math.round(steps.length * share));
       const extra = dueElsewhere.slice(0, n).map(k => forCard(C, P, S, k)).filter(Boolean);
       for (const ex of extra) steps.splice(Math.max(3, rnd(steps.length - 2) + 2), 0, ex);
     }
-    return steps.filter(Boolean);
+    return withSpeaking(spread(steps.filter(Boolean)), C, S);
+  }
+  /* optional speaking practice: after every fourth sentence exercise, say that sentence aloud */
+  function withSpeaking(steps, C, S) {
+    if (!S.speaking) return steps; const out = []; let n = 0;
+    for (const ex of steps) { out.push(ex); if (ex.sentence && ex.type !== 'speak' && ++n % 4 === 0) out.push(exSpeak(C, ex.sentence)); }
+    return out;
   }
 
   /* ---- reviews ---- */
@@ -148,7 +170,7 @@
   function exists(C, k) { const kind = k[0], id = k.slice(2); return kind === 's' ? !!C.sentences[id] : !!C.items[id]; }
   function review(C, P, S, n) {
     const keys = dueKeys(C, P); const chosen = keys.slice(0, n || S.lessonLength || 20);
-    return spread(chosen.map(k => forCard(C, P, S, k)).filter(Boolean));
+    return withSpeaking(spread(chosen.map(k => forCard(C, P, S, k)).filter(Boolean)), C, S);
   }
   /* avoid the same card twice in a row */
   function spread(steps) { const out = steps.slice(); for (let i = 1; i < out.length; i++) if (out[i].key && out[i].key === out[i - 1].key) { const j = out.findIndex((x, idx) => idx > i && x.key !== out[i - 1].key); if (j > 0) [out[i], out[j]] = [out[j], out[i]]; } return out; }
@@ -178,7 +200,7 @@
       if (b < sents.length && steps.length < L) { const s = sents[b++]; steps.push(reps(P, keySent(s.id)) === 0 ? exTranslateL1(C, s) : forCard(C, P, S, keySent(s.id))); }
     }
     if (items.length >= 5) steps.splice(Math.min(steps.length, 5), 0, exMatch(C, items.slice(0, 5)));
-    return steps.filter(Boolean);
+    return withSpeaking(steps.filter(Boolean), C, S);
   }
   /* ---- placement: one batch per level ---- */
   function placementBatch(C, levelId) {

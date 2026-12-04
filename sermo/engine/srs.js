@@ -29,7 +29,7 @@
     const c = Object.assign({}, card);
     const elapsed = c.last ? (now - c.last) / DAY : 0;
     let interval;
-    if (c.state === 0 || !c.last) {
+    if (c.state === 0) {
       c.d = initDifficulty(grade); c.s = initStability(grade);
       interval = grade === 1 ? 0 : grade === 2 ? 0 : grade === 3 ? nextInterval(c.s, retention) : Math.max(nextInterval(c.s, retention), 2);
       c.state = grade >= 3 ? 2 : 1;
