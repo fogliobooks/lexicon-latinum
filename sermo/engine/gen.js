@@ -23,10 +23,13 @@
     const same = x => x.id !== it.id && stripMarks(x.l2).toLowerCase() !== stripMarks(it.l2).toLowerCase() && glossList(x.l1)[0] !== glossList(it.l1)[0];
     const unit = C.unitById[it.unit]; const ui = unit ? unit.index : 0;
     const near = C.units.filter(u => Math.abs(u.index - ui) <= 2).flatMap(u => u.items);
-    let pool = shuffle(near.filter(x => same(x) && x.pos === it.pos && (it.pos !== 'n' || !it.gender || x.gender === it.gender)));
-    if (pool.length < n) pool = pool.concat(shuffle(near.filter(x => same(x) && x.pos === it.pos && !pool.includes(x))));
-    if (pool.length < n) pool = pool.concat(shuffle(C.itemList.filter(x => same(x) && x.pos === it.pos && !pool.includes(x))));
-    if (pool.length < n) pool = pool.concat(shuffle(C.itemList.filter(x => same(x) && !pool.includes(x))));
+    // Tiers in priority order; all are concatenated because the dedupe below may discard candidates
+    // whose gloss or form coincides (e.g. dir/euch both glossed 'you').
+    const t1 = shuffle(near.filter(x => same(x) && x.pos === it.pos && (it.pos !== 'n' || !it.gender || x.gender === it.gender)));
+    const t2 = shuffle(near.filter(x => same(x) && x.pos === it.pos && !t1.includes(x)));
+    const t3 = shuffle(C.itemList.filter(x => same(x) && x.pos === it.pos && !near.includes(x)));
+    const t4 = shuffle(C.itemList.filter(x => same(x) && x.pos !== it.pos));
+    const pool = t1.concat(t2, t3, t4);
     const seen1 = new Set([glossList(it.l1)[0].toLowerCase()]), seen2 = new Set([it.l2.toLowerCase()]), out = [];
     for (const x of pool) { const g = glossList(x.l1)[0].toLowerCase(); if (seen1.has(g) || seen2.has(x.l2.toLowerCase())) continue; seen1.add(g); seen2.add(x.l2.toLowerCase()); out.push(x); if (out.length >= n) break; }
     return out;
