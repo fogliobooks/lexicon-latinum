@@ -34,7 +34,7 @@ function loadCourse(entry) {
 }
 const POS = new Set(['n', 'v', 'adj', 'adv', 'pron', 'prep', 'conj', 'num', 'intj', 'det', 'phrase', 'part']);
 const GENDER = new Set(['m', 'f', 'n', 'mf', 'pl']);
-const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+const norm = s => String(s).normalize('NFC').toLowerCase().replace(/ё/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/\u0001/g, 'ё').replace(/\s+/g, ' ').trim();
 const tokens = s => String(s).normalize('NFC').split(/[\s]+/).map(t => t.replace(/^[«»"„“”‘’'¿¡(\[]+|[«»"„“”‘’'.,;:!?)\]…]+$/g, '')).filter(Boolean);
 
 function validate(entry) {
