@@ -1,0 +1,587 @@
+/* German A2: units 1–8 */
+SERMO.addUnits('de', [
+  {
+    id: 'de.a2.01',
+    level: 'A2',
+    title: 'The past with haben: the Perfekt',
+    intro: 'Talk about what you did yesterday and at the weekend. German speech uses the Perfekt (haben + participle) for almost all past events; this unit builds it with the most common verbs, weak and strong.',
+    grammar: [
+      {
+        id: 'de.g.perfekt-haben',
+        title: 'The Perfekt with haben',
+        body: 'The Perfekt is the normal spoken past tense: *I did, I have done, I was doing* are all **ich habe gemacht**. It is formed with **haben** in second position and the **Partizip II** at the very end of the clause.\n\n| 1 | 2 | middle | end |\n|---|---|---|---|\n| Ich | habe | gestern einen Film | gesehen. |\n| Was | hast | du am Wochenende | gemacht? |\n| Gestern | haben | wir Fußball | gespielt. |\n\n**Weak (regular) verbs**: **ge-** + stem + **-t**: machen → **gemacht**, kaufen → **gekauft**, spielen → **gespielt**, hören → **gehört**, kochen → **gekocht**, arbeiten → **gearbeitet** (-et after -t/-d).\n\n**Strong verbs**: **ge-** + (often changed) stem + **-en**. They must be learned: sehen → **gesehen**, lesen → **gelesen**, schreiben → **geschrieben**, essen → **gegessen**, trinken → **getrunken**, treffen → **getroffen**, schlafen → **geschlafen**, finden → **gefunden**, nehmen → **genommen**, sprechen → **gesprochen**.\n\nA few mixed verbs change the vowel but take -t: wissen → **gewusst**, kennen → **gekannt**, bringen → **gebracht**, denken → **gedacht**.'
+      },
+      {
+        id: 'de.g.partizip-praefix',
+        title: 'Participles of prefixed verbs',
+        body: '- **Separable verbs** put **-ge-** between prefix and stem: einkaufen → **eingekauft**, anrufen → **angerufen**, fernsehen → **ferngesehen**, anfangen → **angefangen**, aufstehen → **aufgestanden**.\n- **Inseparable verbs** (be-, emp-, ent-, er-, ge-, ver-, zer-) take **no ge-**: besuchen → **besucht**, bezahlen → **bezahlt**, verstehen → **verstanden**, erklären → **erklärt**, bekommen → **bekommen**.\n- Verbs in **-ieren** take no ge- and end in -t: studieren → **studiert**, telefonieren → **telefoniert**, passieren → **passiert**.\n\nTime words that go with the past: **gestern** (yesterday), **vorgestern** (the day before yesterday), **letzte Woche** (last week), **letztes Jahr**, **am Wochenende**, **vor zwei Tagen** (two days ago), **schon** (already), **noch nicht** (not yet), **gerade** (just now).'
+      }
+    ],
+    items: [
+      { id: 'de.gestern', l2: 'gestern', l1: 'yesterday', pos: 'adv', note: 'vorgestern = the day before yesterday; gestern Abend = last night (evening).' },
+      { id: 'de.wochenende', l2: 'das Wochenende', l1: 'the weekend', pos: 'n', gender: 'n', forms: { 'Plural': 'die Wochenenden' }, note: 'am Wochenende = at the weekend. Schönes Wochenende! = Have a nice weekend!' },
+      { id: 'de.woche', l2: 'die Woche', l1: 'the week', pos: 'n', gender: 'f', forms: { 'Plural': 'die Wochen' }, note: 'letzte Woche = last week, nächste Woche = next week, diese Woche = this week (all accusative, no preposition).' },
+      { id: 'de.monat', l2: 'der Monat', l1: 'the month', pos: 'n', gender: 'm', forms: { 'Plural': 'die Monate', 'Genitiv': 'des Monats' }, note: 'im Monat = per month; diesen Monat = this month.' },
+      { id: 'de.film', l2: 'der Film', l1: 'the film; the movie', pos: 'n', gender: 'm', forms: { 'Plural': 'die Filme', 'Genitiv': 'des Films' } },
+      { id: 'de.kino', l2: 'das Kino', l1: 'the cinema', pos: 'n', gender: 'n', forms: { 'Plural': 'die Kinos' }, note: 'ins Kino gehen = to go to the movies.' },
+      { id: 'de.musik', l2: 'die Musik', l1: 'the music', pos: 'n', gender: 'f', note: 'Stress on the last syllable: MuSIK. No plural.' },
+      { id: 'de.hoeren', l2: 'hören', l1: 'to hear; to listen to', pos: 'v', forms: { 'ich': 'höre', 'du': 'hörst', 'er/sie/es': 'hört', 'Partizip II': 'gehört', 'Präteritum': 'hörte' }, formsTitle: 'Formen', note: 'Musik hören = to listen to music (no preposition). zuhören = to listen attentively (dative).' },
+      { id: 'de.sehen', l2: 'sehen', l1: 'to see; to watch', pos: 'v', forms: { 'ich': 'sehe', 'du': 'siehst', 'er/sie/es': 'sieht', 'Partizip II': 'gesehen', 'Präteritum': 'sah' }, formsTitle: 'Formen (strong, e → ie)', note: 'einen Film sehen = to watch a film. Colloquial: gucken / schauen.' },
+      { id: 'de.lesen', l2: 'lesen', l1: 'to read', pos: 'v', forms: { 'ich': 'lese', 'du': 'liest', 'er/sie/es': 'liest', 'Partizip II': 'gelesen', 'Präteritum': 'las' }, formsTitle: 'Formen (strong, e → ie)' },
+      { id: 'de.schreiben', l2: 'schreiben', l1: 'to write', pos: 'v', forms: { 'ich': 'schreibe', 'du': 'schreibst', 'er/sie/es': 'schreibt', 'Partizip II': 'geschrieben', 'Präteritum': 'schrieb' }, formsTitle: 'Formen (strong)', note: 'jemandem schreiben = to write to someone (dative).' },
+      { id: 'de.spielen', l2: 'spielen', l1: 'to play', pos: 'v', forms: { 'ich': 'spiele', 'du': 'spielst', 'er/sie/es': 'spielt', 'Partizip II': 'gespielt', 'Präteritum': 'spielte' }, formsTitle: 'Formen', note: 'Games, sport and instruments all take spielen without an article: Fußball spielen, Klavier spielen.' },
+      { id: 'de.fussball', l2: 'der Fußball', l1: 'football (the game); the football', pos: 'n', gender: 'm', forms: { 'Plural': 'die Fußbälle' }, alt1: ['soccer'], note: 'Fußball spielen = to play football. The Bundesliga is the German league.' },
+      { id: 'de.schon', l2: 'schon', l1: 'already', pos: 'adv', note: 'Hast du schon gegessen? = Have you eaten yet? Also a softening particle: Das ist schon gut.' },
+      { id: 'de.noch', l2: 'noch', l1: 'still; yet', pos: 'adv', note: 'noch nicht = not yet; noch ein = another (one more); noch einmal = once more.' },
+      { id: 'de.sagen', l2: 'sagen', l1: 'to say; to tell', pos: 'v', forms: { 'ich': 'sage', 'du': 'sagst', 'er/sie/es': 'sagt', 'Partizip II': 'gesagt', 'Präteritum': 'sagte' }, formsTitle: 'Formen', note: 'jemandem etwas sagen = to tell someone something. Wie sagt man … auf Deutsch? = How do you say … in German?' },
+      { id: 'de.lange', l2: 'lange', l1: 'for a long time', pos: 'adv', note: 'Wie lange? = How long? The adjective is lang (ein langer Tag).' },
+      { id: 'de.treffen', l2: 'treffen', l1: 'to meet (someone)', pos: 'v', forms: { 'ich': 'treffe', 'du': 'triffst', 'er/sie/es': 'trifft', 'Partizip II': 'getroffen', 'Präteritum': 'traf' }, formsTitle: 'Formen (strong, e → i)', note: 'Takes the accusative: Ich treffe meinen Freund. Reflexive sich treffen = to meet up (A2 unit 8).' },
+      { id: 'de.kochen', l2: 'kochen', l1: 'to cook; to boil', pos: 'v', forms: { 'ich': 'koche', 'du': 'kochst', 'er/sie/es': 'kocht', 'Partizip II': 'gekocht' }, formsTitle: 'Formen' },
+      { id: 'de.besuchen', l2: 'besuchen', l1: 'to visit', pos: 'v', forms: { 'ich': 'besuche', 'du': 'besuchst', 'er/sie/es': 'besucht', 'Partizip II': 'besucht' }, formsTitle: 'Formen (inseparable)', note: 'Inseparable, so no ge- in the participle. Also "to attend": einen Kurs besuchen.' },
+      { id: 'de.studieren', l2: 'studieren', l1: 'to study (at university)', pos: 'v', forms: { 'ich': 'studiere', 'du': 'studierst', 'er/sie/es': 'studiert', 'Partizip II': 'studiert' }, formsTitle: 'Formen (-ieren)', note: 'Only for university study; revising or learning is lernen.' },
+      { id: 'de.letzte', l2: 'letzte', l1: 'last (most recent)', pos: 'adj', note: 'letzte Woche, letztes Jahr, letzten Monat, am letzten Tag. Opposite: nächste (next).' }
+    ],
+    sentences: [
+      { id: 'de.a2.01.s01', l2: 'Was hast du am Wochenende gemacht?', l1: 'What did you do at the weekend?', alt1: ['What did you do on the weekend?'], words: ['de.wochenende', 'de.machen', 'de.haben'], gap: 'gemacht', gapHint: 'Partizip II of machen', grammar: 'de.g.perfekt-haben' },
+      { id: 'de.a2.01.s02', l2: 'Ich habe einen Film gesehen.', l1: 'I watched a film.', alt1: ['I saw a movie.', 'I have seen a film.'], words: ['de.sehen', 'de.film'], gap: 'gesehen', gapHint: 'Partizip II of sehen', grammar: 'de.g.perfekt-haben' },
+      { id: 'de.a2.01.s03', l2: 'Gestern haben wir Fußball gespielt.', l1: 'Yesterday we played football.', alt1: ['We played soccer yesterday.'], words: ['de.gestern', 'de.spielen', 'de.fussball'], gap: 'gespielt', gapHint: 'Partizip II of spielen' },
+      { id: 'de.a2.01.s04', l2: 'Hast du das Buch schon gelesen? – Nein, noch nicht.', l1: 'Have you read the book yet? – No, not yet.', alt1: ['Have you already read the book? – No, not yet.'], words: ['de.lesen', 'de.schon', 'de.noch'], gap: 'gelesen', gapHint: 'Partizip II of lesen', grammar: 'de.g.perfekt-haben' },
+      { id: 'de.a2.01.s05', l2: 'Sie hat gestern Abend Musik gehört.', l1: 'She listened to music last night.', alt1: ['Yesterday evening she listened to music.'], words: ['de.hoeren', 'de.musik', 'de.gestern', 'de.abend'], gap: 'gehört', gapHint: 'Partizip II of hören' },
+      { id: 'de.a2.01.s06', l2: 'Wir haben lange geschlafen und dann Kaffee getrunken.', l1: 'We slept for a long time and then drank coffee.', alt1: ['We had a long sleep and then had coffee.'], words: ['de.lange', 'de.schlafen', 'de.trinken'], gap: 'getrunken', gapHint: 'Partizip II of trinken', grammar: 'de.g.perfekt-haben' },
+      { id: 'de.a2.01.s07', l2: 'Ich habe meine Freundin im Kino getroffen.', l1: 'I met my friend at the cinema.', alt1: ['I met my girlfriend at the movies.'], words: ['de.treffen', 'de.kino', 'de.freundin'], gap: 'getroffen', gapHint: 'Partizip II of treffen' },
+      { id: 'de.a2.01.s08', l2: 'Hast du schon eingekauft? – Ja, ich habe Brot und Käse gekauft.', l1: 'Have you done the shopping already? – Yes, I bought bread and cheese.', words: ['de.einkaufen', 'de.schon', 'de.kaufen'], gap: 'eingekauft', gapHint: 'separable verb: ein-ge-kauft', grammar: 'de.g.partizip-praefix' },
+      { id: 'de.a2.01.s09', l2: 'Er hat in Wien Medizin studiert.', l1: 'He studied medicine in Vienna.', words: ['de.studieren'], gap: 'studiert', gapHint: '-ieren verbs take no ge-', grammar: 'de.g.partizip-praefix' },
+      { id: 'de.a2.01.s10', l2: 'Letzte Woche habe ich meine Eltern besucht.', l1: 'Last week I visited my parents.', words: ['de.letzte', 'de.woche', 'de.besuchen', 'de.eltern'], gap: 'besucht', gapHint: 'inseparable verb: no ge-', grammar: 'de.g.partizip-praefix' },
+      { id: 'de.a2.01.s11', l2: 'Was hast du gestern gegessen? – Ich habe Pizza gegessen.', l1: 'What did you eat yesterday? – I ate pizza.', alt1: ['What did you have yesterday? – I had pizza.'], words: ['de.essen', 'de.gestern'], gap: 'gegessen', gapHint: 'Partizip II of essen' },
+      { id: 'de.a2.01.s12', l2: 'Hast du mich angerufen? Ich habe nichts gehört.', l1: 'Did you call me? I did not hear anything.', alt1: ["Did you phone me? I didn't hear anything."], words: ['de.anrufen', 'de.hoeren'], gap: 'angerufen', gapHint: 'separable: an-ge-rufen', grammar: 'de.g.partizip-praefix' },
+      { id: 'de.a2.01.s13', l2: 'Am Sonntag haben wir zusammen gekocht.', l1: 'On Sunday we cooked together.', words: ['de.kochen'], gap: 'gekocht', gapHint: 'Partizip II of kochen' },
+      { id: 'de.a2.01.s14', l2: 'Ich habe diesen Monat viel gearbeitet.', l1: 'I have worked a lot this month.', alt1: ['I worked a lot this month.'], words: ['de.monat', 'de.arbeiten'], gap: 'gearbeitet', gapHint: 'stem in -t: -et', grammar: 'de.g.perfekt-haben' },
+      { id: 'de.a2.01.s15', l2: 'Habt ihr den Film verstanden? – Nicht alles.', l1: 'Did you understand the film? – Not everything.', words: ['de.film', 'de.haben'], gap: 'verstanden', gapHint: 'verstehen, inseparable', grammar: 'de.g.partizip-praefix' },
+      { id: 'de.a2.01.s16', l2: 'Sie haben mir eine E-Mail geschrieben.', l1: 'They wrote me an email.', alt1: ['They have written me an email.'], words: ['de.schreiben'], gap: 'geschrieben', gapHint: 'Partizip II of schreiben' },
+      { id: 'de.a2.01.s17', l2: 'Was hat er gesagt? – Er hat nichts gesagt.', l1: 'What did he say? – He said nothing.', alt1: ["What did he say? – He didn't say anything."], words: ['de.sagen'], gap: 'gesagt', gapHint: 'Partizip II of sagen' },
+      { id: 'de.a2.01.s18', l2: 'Wie lange hast du geschlafen? – Neun Stunden.', l1: 'How long did you sleep? – Nine hours.', words: ['de.lange', 'de.schlafen', 'de.neun'], gap: 'lange' },
+      { id: 'de.a2.01.s19', l2: 'Wir sind noch nicht fertig, wir haben gerade erst angefangen.', l1: 'We are not finished yet, we have only just started.', alt1: ["We're not done yet, we've only just begun."], words: ['de.noch', 'de.anfangen'], gap: 'angefangen', gapHint: 'separable: an-ge-fangen', grammar: 'de.g.partizip-praefix' }
+    ],
+    dialogue: [
+      { who: 'Lukas', l2: 'Hallo Nina! Was hast du am Wochenende gemacht?', l1: 'Hi Nina! What did you do at the weekend?' },
+      { who: 'Nina', l2: 'Am Samstag habe ich lange geschlafen und dann eingekauft. Und du?', l1: 'On Saturday I slept in and then did the shopping. And you?' },
+      { who: 'Lukas', l2: 'Ich habe mit Freunden Fußball gespielt. Am Abend haben wir zusammen gekocht.', l1: 'I played football with friends. In the evening we cooked together.' },
+      { who: 'Nina', l2: 'Schön! Hast du den neuen Film im Kino schon gesehen?', l1: 'Nice! Have you seen the new film at the cinema yet?' },
+      { who: 'Lukas', l2: 'Nein, noch nicht. Hast du ihn gesehen?', l1: 'No, not yet. Have you seen it?' },
+      { who: 'Nina', l2: 'Ja, am Sonntag mit meiner Schwester. Er war sehr gut.', l1: 'Yes, on Sunday with my sister. It was very good.' },
+      { who: 'Lukas', l2: 'Dann sehe ich ihn nächste Woche. Hast du Zeit?', l1: 'Then I will see it next week. Do you have time?' },
+      { who: 'Nina', l2: 'Ja, aber ich habe ihn ja schon gesehen!', l1: 'Yes, but I have already seen it!' }
+    ]
+  },
+  {
+    id: 'de.a2.02',
+    level: 'A2',
+    title: 'Travel: the Perfekt with sein, war and hatte',
+    intro: 'Tell the story of a journey. Verbs of movement and change form their Perfekt with sein, and for sein and haben themselves German prefers the simple past war and hatte. You also learn weather and seasons.',
+    grammar: [
+      {
+        id: 'de.g.perfekt-sein',
+        title: 'The Perfekt with sein',
+        body: 'Some verbs form the Perfekt with **sein** instead of **haben**. They have no direct object and express:\n\n- **movement from A to B**: gehen → **ist gegangen**, fahren → **ist gefahren**, kommen → **ist gekommen**, fliegen → **ist geflogen**, reisen → **ist gereist**, laufen → **ist gelaufen**, ankommen → **ist angekommen**, abfahren → **ist abgefahren**\n- **a change of state**: aufstehen → **ist aufgestanden**, einschlafen → **ist eingeschlafen**, sterben → **ist gestorben**, werden → **ist geworden**\n- the verbs **sein** (ist gewesen), **bleiben** (ist geblieben) and **passieren** (ist passiert).\n\n| | |\n|---|---|\n| Ich **bin** nach Berlin **gefahren**. | I went to Berlin. |\n| Wann **bist** du **angekommen**? | When did you arrive? |\n| Wir **sind** drei Tage **geblieben**. | We stayed three days. |\n| Was **ist passiert**? | What happened? |\n\nAustrians and Swiss also use sein with sitzen, stehen and liegen (**ich bin gesessen**); in Germany these take haben.'
+      },
+      {
+        id: 'de.g.war-hatte',
+        title: 'war and hatte: the Präteritum of sein and haben',
+        body: 'Even in speech, the past of **sein** and **haben** is usually the simple past (Präteritum), not the Perfekt.\n\n| | sein | haben |\n|---|---|---|\n| ich | war | hatte |\n| du | warst | hattest |\n| er / sie / es | war | hatte |\n| wir | waren | hatten |\n| ihr | wart | hattet |\n| sie / Sie | waren | hatten |\n\n**Wo warst du gestern? Ich war im Kino. Wir hatten kein Auto. Das Wetter war schlecht.**\n\nThe same is true for the modal verbs (konnte, musste, wollte: unit 7). Other verbs use the Perfekt in speech; their Präteritum (B1) belongs to writing and storytelling.\n\nTime phrases: **vor** + dative = *ago* (**vor zwei Jahren**), **seit** + dative = *since / for* with a present tense (**Ich wohne seit drei Jahren hier** = I have lived here for three years), **letztes Jahr**, **im Sommer**, **am Montag**.'
+      }
+    ],
+    items: [
+      { id: 'de.reise', l2: 'die Reise', l1: 'the journey; the trip', pos: 'n', gender: 'f', forms: { 'Plural': 'die Reisen' }, note: 'Gute Reise! = Have a good trip! A business trip is die Dienstreise.' },
+      { id: 'de.reisen', l2: 'reisen', l1: 'to travel', pos: 'v', forms: { 'ich': 'reise', 'du': 'reist', 'er/sie/es': 'reist', 'Partizip II': 'ist gereist' }, formsTitle: 'Formen (Perfekt with sein)', note: 'Perfekt with sein. Also verreisen = to go away on a trip.' },
+      { id: 'de.fliegen', l2: 'fliegen', l1: 'to fly', pos: 'v', forms: { 'ich': 'fliege', 'du': 'fliegst', 'er/sie/es': 'fliegt', 'Partizip II': 'ist geflogen', 'Präteritum': 'flog' }, formsTitle: 'Formen (strong, sein)', note: 'Strong, Perfekt with sein. das Flugzeug = the aeroplane, der Flug = the flight.' },
+      { id: 'de.bleiben', l2: 'bleiben', l1: 'to stay; to remain', pos: 'v', forms: { 'ich': 'bleibe', 'du': 'bleibst', 'er/sie/es': 'bleibt', 'Partizip II': 'ist geblieben', 'Präteritum': 'blieb' }, formsTitle: 'Formen (strong, sein)', note: 'Perfekt with sein although there is no movement.' },
+      { id: 'de.ankommen', l2: 'ankommen', l1: 'to arrive', pos: 'v', forms: { 'ich': 'komme an', 'du': 'kommst an', 'er/sie/es': 'kommt an', 'Partizip II': 'ist angekommen' }, formsTitle: 'Formen (separable, sein)', note: 'in + dative: Wir sind in Hamburg angekommen. Es kommt darauf an = it depends.' },
+      { id: 'de.abfahren', l2: 'abfahren', l1: 'to depart; to leave (by vehicle)', pos: 'v', forms: { 'ich': 'fahre ab', 'du': 'fährst ab', 'er/sie/es': 'fährt ab', 'Partizip II': 'ist abgefahren' }, formsTitle: 'Formen (separable, a → ä, sein)', note: 'die Abfahrt = departure, die Ankunft = arrival (on timetables).' },
+      { id: 'de.passieren', l2: 'passieren', l1: 'to happen', pos: 'v', forms: { 'es': 'passiert', 'Partizip II': 'ist passiert' }, formsTitle: 'Formen (sein)', note: 'Perfekt with sein, no ge-. Was ist passiert? = What happened? The person affected is dative: Mir ist nichts passiert.' },
+      { id: 'de.hotel', l2: 'das Hotel', l1: 'the hotel', pos: 'n', gender: 'n', forms: { 'Plural': 'die Hotels' }, note: 'Cheaper: die Pension, die Jugendherberge (youth hostel), die Ferienwohnung (holiday flat).' },
+      { id: 'de.meer', l2: 'das Meer', l1: 'the sea', pos: 'n', gender: 'n', forms: { 'Plural': 'die Meere', 'Genitiv': 'des Meeres' }, note: 'am Meer = at the seaside; ans Meer fahren = to go to the sea. die See also means sea (die Nordsee, die Ostsee); der See = lake.' },
+      { id: 'de.berg', l2: 'der Berg', l1: 'the mountain', pos: 'n', gender: 'm', forms: { 'Plural': 'die Berge', 'Genitiv': 'des Berges' }, note: 'in die Berge fahren = to go to the mountains; in den Bergen = in the mountains.' },
+      { id: 'de.flughafen', l2: 'der Flughafen', l1: 'the airport', pos: 'n', gender: 'm', forms: { 'Plural': 'die Flughäfen' }, note: 'am Flughafen = at the airport; zum Flughafen = to the airport.' },
+      { id: 'de.fahrkarte', l2: 'die Fahrkarte', l1: 'the ticket (for bus or train)', pos: 'n', gender: 'f', forms: { 'Plural': 'die Fahrkarten' }, alt2: ['das Ticket'], note: 'Switzerland: das Billett. A plane ticket is das Ticket or der Flugschein; for events die Eintrittskarte.' },
+      { id: 'de.urlaub', l2: 'der Urlaub', l1: 'the holiday (time off work)', pos: 'n', gender: 'm', forms: { 'Plural': 'die Urlaube', 'Genitiv': 'des Urlaubs' }, alt1: ['the vacation'], note: 'Urlaub machen = to go on holiday; im Urlaub = on holiday. School holidays are die Ferien (plural).' },
+      { id: 'de.vor', l2: 'vor', l1: 'ago; before; in front of', pos: 'prep', note: 'vor zwei Jahren = two years ago (dative). vor dem Haus = in front of the house. Also time: Viertel vor acht.' },
+      { id: 'de.seit', l2: 'seit', l1: 'since; for (a period up to now)', pos: 'prep', note: 'Always dative and with the present tense: Ich lerne seit einem Jahr Deutsch = I have been learning German for a year.' },
+      { id: 'de.zeit', l2: 'die Zeit', l1: 'the time (duration, period)', pos: 'n', gender: 'f', forms: { 'Plural': 'die Zeiten' }, note: 'Ich habe keine Zeit = I have no time. Clock time is die Uhrzeit.' },
+      { id: 'de.wetter', l2: 'das Wetter', l1: 'the weather', pos: 'n', gender: 'n', note: 'Wie ist das Wetter? Das Wetter ist schön / schlecht.' },
+      { id: 'de.sommer', l2: 'der Sommer', l1: 'the summer', pos: 'n', gender: 'm', forms: { 'Plural': 'die Sommer' }, note: 'im Sommer = in summer. The seasons: der Frühling, der Sommer, der Herbst, der Winter, all masculine.' },
+      { id: 'de.winter', l2: 'der Winter', l1: 'the winter', pos: 'n', gender: 'm', forms: { 'Plural': 'die Winter' }, note: 'im Winter = in winter.' },
+      { id: 'de.warm', l2: 'warm', l1: 'warm', pos: 'adj', forms: { 'Komparativ': 'wärmer', 'Superlativ': 'am wärmsten' }, note: 'Umlaut in comparison: wärmer. Mir ist warm = I am warm (dative, not ich bin warm).' },
+      { id: 'de.kalt', l2: 'kalt', l1: 'cold', pos: 'adj', forms: { 'Komparativ': 'kälter', 'Superlativ': 'am kältesten' }, note: 'Mir ist kalt = I am cold. Es ist kalt = It is cold.' },
+      { id: 'de.regnen', l2: 'regnen', l1: 'to rain', pos: 'v', forms: { 'es': 'regnet', 'Partizip II': 'hat geregnet', 'Präteritum': 'regnete' }, formsTitle: 'Formen', note: 'Es regnet. The noun is der Regen; schneien = to snow.' }
+    ],
+    sentences: [
+      { id: 'de.a2.02.s01', l2: 'Wir sind letztes Jahr nach Italien gefahren.', l1: 'Last year we went to Italy.', alt1: ['We drove to Italy last year.'], words: ['de.fahren', 'de.letzte', 'de.jahr'], gap: 'gefahren', gapHint: 'Partizip II of fahren, with sein', grammar: 'de.g.perfekt-sein' },
+      { id: 'de.a2.02.s02', l2: 'Wann bist du angekommen? – Gestern Abend um zehn.', l1: 'When did you arrive? – Yesterday evening at ten.', alt1: ['When did you get here? – Last night at ten.'], words: ['de.ankommen', 'de.wann', 'de.gestern'], gap: 'bist', gapHint: 'auxiliary for ankommen', grammar: 'de.g.perfekt-sein' },
+      { id: 'de.a2.02.s03', l2: 'Ich bin mit dem Flugzeug nach Zürich geflogen.', l1: 'I flew to Zurich.', alt1: ['I went to Zurich by plane.'], words: ['de.fliegen', 'de.mit', 'de.nach'], gap: 'geflogen', gapHint: 'Partizip II of fliegen' },
+      { id: 'de.a2.02.s04', l2: 'Der Zug ist um acht Uhr abgefahren.', l1: 'The train left at eight o\'clock.', alt1: ['The train departed at eight.'], words: ['de.abfahren', 'de.zug', 'de.um'], gap: 'abgefahren', gapHint: 'separable, with sein', grammar: 'de.g.perfekt-sein' },
+      { id: 'de.a2.02.s05', l2: 'Wie lange seid ihr in Wien geblieben? – Drei Tage.', l1: 'How long did you stay in Vienna? – Three days.', words: ['de.bleiben', 'de.lange', 'de.drei'], gap: 'geblieben', gapHint: 'Partizip II of bleiben, with sein', grammar: 'de.g.perfekt-sein' },
+      { id: 'de.a2.02.s06', l2: 'Wo warst du im Urlaub? – Ich war am Meer.', l1: 'Where were you on holiday? – I was at the seaside.', alt1: ['Where did you go on vacation? – I was at the sea.'], words: ['de.urlaub', 'de.meer', 'de.sein'], gap: 'war', gapHint: 'sein, Präteritum, ich', grammar: 'de.g.war-hatte' },
+      { id: 'de.a2.02.s07', l2: 'Das Hotel war schön, aber das Wetter war schlecht.', l1: 'The hotel was nice, but the weather was bad.', words: ['de.hotel', 'de.wetter', 'de.schoen'], gap: 'war', gapHint: 'sein, Präteritum', grammar: 'de.g.war-hatte' },
+      { id: 'de.a2.02.s08', l2: 'Wir hatten kein Auto, also sind wir viel zu Fuß gegangen.', l1: 'We had no car, so we walked a lot.', alt1: ["We didn't have a car, so we went on foot a lot."], words: ['de.haben', 'de.kein', 'de.gehen'], gap: 'hatten', gapHint: 'haben, Präteritum, wir', grammar: 'de.g.war-hatte' },
+      { id: 'de.a2.02.s09', l2: 'Was ist passiert? – Nichts, ich bin nur spät aufgestanden.', l1: 'What happened? – Nothing, I just got up late.', words: ['de.passieren', 'de.aufstehen', 'de.spaet'], gap: 'passiert', gapHint: 'Partizip II of passieren', grammar: 'de.g.perfekt-sein' },
+      { id: 'de.a2.02.s10', l2: 'Vor zwei Jahren war ich in der Schweiz, in den Bergen.', l1: 'Two years ago I was in Switzerland, in the mountains.', words: ['de.vor', 'de.jahr', 'de.schweiz', 'de.berg'], gap: 'Vor', gapHint: 'ago', grammar: 'de.g.war-hatte' },
+      { id: 'de.a2.02.s11', l2: 'Seit wann bist du hier? – Seit Montag.', l1: 'Since when have you been here? – Since Monday.', alt1: ['How long have you been here? – Since Monday.'], words: ['de.seit', 'de.wann'], gap: 'Seit' },
+      { id: 'de.a2.02.s12', l2: 'Im Sommer ist es warm, im Winter ist es kalt.', l1: 'In summer it is warm, in winter it is cold.', alt1: ["It's warm in summer and cold in winter."], words: ['de.sommer', 'de.warm', 'de.winter', 'de.kalt'], gap: 'kalt' },
+      { id: 'de.a2.02.s13', l2: 'Hat es gestern geregnet? – Ja, den ganzen Tag.', l1: 'Did it rain yesterday? – Yes, all day.', alt1: ['Did it rain yesterday? – Yes, the whole day.'], words: ['de.regnen', 'de.gestern'], gap: 'geregnet', gapHint: 'Partizip II of regnen' },
+      { id: 'de.a2.02.s14', l2: 'Ich habe die Fahrkarte im Zug gekauft.', l1: 'I bought the ticket on the train.', words: ['de.fahrkarte', 'de.zug', 'de.kaufen'], gap: 'Fahrkarte' },
+      { id: 'de.a2.02.s15', l2: 'Das Wasser im See war kalt, aber wir sind geschwommen.', l1: 'The water in the lake was cold, but we swam.', alt1: ['The lake water was cold, but we went swimming.'], words: ['de.wasser', 'de.kalt', 'de.sein'], gap: 'geschwommen', gapHint: 'schwimmen, Partizip II, with sein' },
+      { id: 'de.a2.02.s16', l2: 'Wir sind am Samstag nach Hause gekommen.', l1: 'We came home on Saturday.', alt1: ['We got home on Saturday.'], words: ['de.kommen', 'de.nach'], gap: 'gekommen', gapHint: 'Partizip II of kommen', grammar: 'de.g.perfekt-sein' },
+      { id: 'de.a2.02.s17', l2: 'Reist du gern? – Ja, ich reise sehr gern.', l1: 'Do you like travelling? – Yes, I love travelling.', alt1: ['Do you like to travel? – Yes, I like travelling very much.'], words: ['de.reisen', 'de.gern'], gap: 'reise', gapHint: 'reisen, ich' },
+      { id: 'de.a2.02.s18', l2: 'Warst du schon einmal in Österreich? – Ja, vor drei Jahren.', l1: 'Have you ever been to Austria? – Yes, three years ago.', words: ['de.sein', 'de.oesterreich', 'de.vor'], gap: 'Warst', gapHint: 'sein, Präteritum, du', grammar: 'de.g.war-hatte' },
+      { id: 'de.a2.02.s19', l2: 'Die Reise war lang: Wir waren zehn Stunden am Flughafen.', l1: 'The journey was long: we were at the airport for ten hours.', words: ['de.reise', 'de.flughafen', 'de.zehn'], gap: 'waren', gapHint: 'sein, Präteritum, wir', grammar: 'de.g.war-hatte' },
+      { id: 'de.a2.02.s20', l2: 'Ich hatte keine Zeit, aber die Reise war trotzdem schön.', l1: 'I had no time, but the trip was lovely all the same.', alt1: ["I didn't have time, but the journey was nice anyway."], words: ['de.zeit', 'de.reise', 'de.haben'], gap: 'hatte', gapHint: 'haben, Präteritum, ich' }
+    ],
+    dialogue: [
+      { who: 'Jana', l2: 'Hallo Felix, du warst im Urlaub, oder? Wo warst du?', l1: 'Hi Felix, you were on holiday, right? Where were you?' },
+      { who: 'Felix', l2: 'In der Schweiz, in den Bergen. Wir sind mit dem Zug gefahren.', l1: 'In Switzerland, in the mountains. We went by train.' },
+      { who: 'Jana', l2: 'Wie lange seid ihr geblieben?', l1: 'How long did you stay?' },
+      { who: 'Felix', l2: 'Eine Woche. Das Hotel war klein, aber sehr schön.', l1: 'A week. The hotel was small but very nice.' },
+      { who: 'Jana', l2: 'Und wie war das Wetter?', l1: 'And what was the weather like?' },
+      { who: 'Felix', l2: 'Am Anfang hat es geregnet, aber dann war es warm.', l1: 'At the beginning it rained, but then it was warm.' },
+      { who: 'Jana', l2: 'Ist etwas passiert? Du hast nicht angerufen.', l1: 'Did something happen? You did not call.' },
+      { who: 'Felix', l2: 'Nein, nichts. Ich hatte einfach kein Internet. Wir sind gestern Abend angekommen.', l1: 'No, nothing. I simply had no internet. We arrived last night.' }
+    ]
+  },
+  {
+    id: 'de.a2.03',
+    level: 'A2',
+    title: 'Giving and helping: the dative case',
+    intro: 'Give presents, help people and say what you like. The dative marks the person something is given to or done for, and a group of common verbs (helfen, danken, gefallen …) always take it. Here you get the dative pronouns and the order of two objects.',
+    grammar: [
+      {
+        id: 'de.g.dativ-pronomen',
+        title: 'The dative: pronouns and indirect objects',
+        body: 'The dative answers **wem?** (to whom, for whom). The indirect object of **geben, schenken, zeigen, erklären, sagen, schreiben, bringen, kaufen** is dative; the thing given is accusative.\n\n| nominative | accusative | dative |\n|---|---|---|\n| ich | mich | **mir** |\n| du | dich | **dir** |\n| er | ihn | **ihm** |\n| sie | sie | **ihr** |\n| es | es | **ihm** |\n| wir | uns | **uns** |\n| ihr | euch | **euch** |\n| sie | sie | **ihnen** |\n| Sie | Sie | **Ihnen** |\n\n**Ich gebe dem Kind einen Apfel. Ich gebe ihm einen Apfel.**\n\nWord order with two objects:\n- noun + noun: dative first: **Er schenkt seiner Mutter Blumen.**\n- pronoun + noun: pronoun first: **Er schenkt ihr Blumen. Er schenkt sie seiner Mutter.**\n- two pronouns: **accusative first**: **Er schenkt sie ihr.**\n\nArticles in the dative (from A1 unit 6): **dem, der, dem, den + -n**; **einem, einer, einem**; **meinem, meiner, meinem, meinen**.'
+      },
+      {
+        id: 'de.g.dativ-verben',
+        title: 'Verbs that take the dative',
+        body: 'These verbs take a dative object where English has a direct object. Learn them as a set.\n\n| | |\n|---|---|\n| helfen + D | Ich helfe **dir**. |\n| danken + D | Ich danke **Ihnen**. |\n| gefallen + D | Das Bild gefällt **mir**. (I like the picture) |\n| gehören + D | Das Auto gehört **meinem Bruder**. |\n| schmecken + D | Der Kuchen schmeckt **uns**. |\n| antworten + D | Sie antwortet **dem Lehrer**. |\n| gratulieren + D | Wir gratulieren **dir**. |\n| passen + D | Die Hose passt **mir** nicht. |\n| glauben + D (person) | Ich glaube **dir**. |\n\n**gefallen** and **schmecken** turn the English sentence round: the thing liked is the subject, the person is dative: **Gefällt dir die Jacke?** = Do you like the jacket? The subject often comes after the verb.\n\nAlso dative: fixed expressions with sein: **Mir ist kalt. Wie geht es dir? Es tut mir leid.**'
+      }
+    ],
+    items: [
+      { id: 'de.geben', l2: 'geben', l1: 'to give', pos: 'v', forms: { 'ich': 'gebe', 'du': 'gibst', 'er/sie/es': 'gibt', 'Imperativ du': 'gib!', 'Partizip II': 'gegeben', 'Präteritum': 'gab' }, formsTitle: 'Formen (strong, e → i)', note: 'jemandem etwas geben: dative person, accusative thing.' },
+      { id: 'de.schenken', l2: 'schenken', l1: 'to give (as a present)', pos: 'v', forms: { 'ich': 'schenke', 'du': 'schenkst', 'er/sie/es': 'schenkt', 'Partizip II': 'geschenkt' }, formsTitle: 'Formen', note: 'Only for gifts: Was schenkst du ihm zum Geburtstag?' },
+      { id: 'de.zeigen', l2: 'zeigen', l1: 'to show', pos: 'v', forms: { 'ich': 'zeige', 'du': 'zeigst', 'er/sie/es': 'zeigt', 'Partizip II': 'gezeigt' }, formsTitle: 'Formen', note: 'jemandem etwas zeigen. Zeig mal! = Let me see!' },
+      { id: 'de.erklaeren', l2: 'erklären', l1: 'to explain', pos: 'v', forms: { 'ich': 'erkläre', 'du': 'erklärst', 'er/sie/es': 'erklärt', 'Partizip II': 'erklärt' }, formsTitle: 'Formen (inseparable)', note: 'Kannst du mir das erklären? Also "to declare".' },
+      { id: 'de.helfen', l2: 'helfen', l1: 'to help', pos: 'v', forms: { 'ich': 'helfe', 'du': 'hilfst', 'er/sie/es': 'hilft', 'Imperativ du': 'hilf!', 'Partizip II': 'geholfen', 'Präteritum': 'half' }, formsTitle: 'Formen (strong, e → i, + dative)', note: 'Dative: Ich helfe dir. helfen bei = to help with.' },
+      { id: 'de.danken', l2: 'danken', l1: 'to thank', pos: 'v', forms: { 'ich': 'danke', 'du': 'dankst', 'er/sie/es': 'dankt', 'Partizip II': 'gedankt' }, formsTitle: 'Formen (+ dative)', note: 'Dative: Ich danke dir / Ihnen. danken für = to thank for.' },
+      { id: 'de.gefallen', l2: 'gefallen', l1: 'to please; to be liked (by)', pos: 'v', forms: { 'es': 'gefällt', 'sie (pl)': 'gefallen', 'Partizip II': 'gefallen', 'Präteritum': 'gefiel' }, formsTitle: 'Formen (strong, a → ä, + dative)', note: 'Das gefällt mir = I like that (literally: that pleases me). Participle identical to the infinitive.' },
+      { id: 'de.gehoeren', l2: 'gehören', l1: 'to belong to', pos: 'v', forms: { 'es': 'gehört', 'sie (pl)': 'gehören', 'Partizip II': 'gehört' }, formsTitle: 'Formen (+ dative)', note: 'Dative, no preposition: Das gehört mir. gehören zu = to be part of.' },
+      { id: 'de.schmecken', l2: 'schmecken', l1: 'to taste (good); to taste of', pos: 'v', forms: { 'es': 'schmeckt', 'sie (pl)': 'schmecken', 'Partizip II': 'geschmeckt' }, formsTitle: 'Formen (+ dative)', note: 'Schmeckt es dir? = Do you like it (the food)? Das schmeckt nach Zitrone = It tastes of lemon.' },
+      { id: 'de.antworten', l2: 'antworten', l1: 'to answer; to reply', pos: 'v', forms: { 'ich': 'antworte', 'du': 'antwortest', 'er/sie/es': 'antwortet', 'Partizip II': 'geantwortet' }, formsTitle: 'Formen (+ dative)', note: 'The person is dative: Antworte mir! The question is auf + accusative: auf eine Frage antworten.' },
+      { id: 'de.gratulieren', l2: 'gratulieren', l1: 'to congratulate', pos: 'v', forms: { 'ich': 'gratuliere', 'du': 'gratulierst', 'er/sie/es': 'gratuliert', 'Partizip II': 'gratuliert' }, formsTitle: 'Formen (+ dative)', note: 'jemandem zu etwas gratulieren: Ich gratuliere dir zum Geburtstag.' },
+      { id: 'de.geschenk', l2: 'das Geschenk', l1: 'the present; the gift', pos: 'n', gender: 'n', forms: { 'Plural': 'die Geschenke', 'Genitiv': 'des Geschenks' } },
+      { id: 'de.geburtstag', l2: 'der Geburtstag', l1: 'the birthday', pos: 'n', gender: 'm', forms: { 'Plural': 'die Geburtstage' }, note: 'zum Geburtstag = for a birthday. Germans do not congratulate before the day; it is considered bad luck.' },
+      { id: 'de.blume', l2: 'die Blume', l1: 'the flower', pos: 'n', gender: 'f', forms: { 'Plural': 'die Blumen' }, note: 'A bunch of flowers is ein Blumenstrauß.' },
+      { id: 'de.party', l2: 'die Party', l1: 'the party', pos: 'n', gender: 'f', forms: { 'Plural': 'die Partys' }, note: 'Plural Partys (German spelling). A formal celebration is die Feier or das Fest.' },
+      { id: 'de.idee', l2: 'die Idee', l1: 'the idea', pos: 'n', gender: 'f', forms: { 'Plural': 'die Ideen' }, note: 'Stress on the last syllable: iDEE. Gute Idee! = Good idea!' },
+      { id: 'de.einladen', l2: 'einladen', l1: 'to invite; to treat (pay for someone)', pos: 'v', forms: { 'ich': 'lade ein', 'du': 'lädst ein', 'er/sie/es': 'lädt ein', 'Partizip II': 'eingeladen', 'Präteritum': 'lud ein' }, formsTitle: 'Formen (separable, strong, a → ä)', note: 'Accusative: Ich lade dich ein. Ich lade dich zum Essen ein = My treat.' },
+      { id: 'de.mir', l2: 'mir', l1: 'me; to me (dative)', pos: 'pron', alt1: ['to me'], note: 'Dative of ich. The accusative is mich.' },
+      { id: 'de.dir', l2: 'dir', l1: 'you; to you (dative, informal)', pos: 'pron', alt1: ['to you'], note: 'Dative of du. The accusative is dich.' },
+      { id: 'de.uns', l2: 'uns', l1: 'us; to us', pos: 'pron', alt1: ['to us'], note: 'Same form for accusative and dative.' },
+      { id: 'de.euch', l2: 'euch', l1: 'you; to you (informal plural)', pos: 'pron', alt1: ['to you'], note: 'Same form for accusative and dative.' },
+      { id: 'de.herzlichen-glueckwunsch', l2: 'Herzlichen Glückwunsch!', l1: 'Congratulations!', pos: 'phrase', alt1: ['Happy birthday!'], note: 'Herzlichen Glückwunsch zum Geburtstag! = Happy birthday! Also: Alles Gute zum Geburtstag!' }
+    ],
+    sentences: [
+      { id: 'de.a2.03.s01', l2: 'Kannst du mir helfen? – Ja, ich helfe dir gern.', l1: 'Can you help me? – Yes, I will gladly help you.', alt1: ["Can you help me? – Sure, I'd be glad to help you."], words: ['de.helfen', 'de.mir', 'de.dir'], gap: 'mir', gapHint: 'dative of ich', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s02', l2: 'Ich schenke meiner Mutter Blumen zum Geburtstag.', l1: 'I am giving my mother flowers for her birthday.', words: ['de.schenken', 'de.mutter', 'de.blume', 'de.geburtstag'], gap: 'meiner', gapHint: 'mein, dative feminine', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s03', l2: 'Das Geschenk gefällt ihm sehr.', l1: 'He likes the present very much.', alt1: ['He really likes the gift.'], words: ['de.geschenk', 'de.gefallen'], gap: 'gefällt', gapHint: 'gefallen, es', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s04', l2: 'Gehört dir das Auto? – Nein, es gehört meinem Bruder.', l1: 'Does the car belong to you? – No, it belongs to my brother.', alt1: ["Is the car yours? – No, it's my brother's."], words: ['de.gehoeren', 'de.dir', 'de.bruder'], gap: 'meinem', gapHint: 'mein, dative masculine', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s05', l2: 'Schmeckt euch der Kuchen? – Ja, er schmeckt uns sehr gut.', l1: 'Do you like the cake? – Yes, we like it very much.', alt1: ['Does the cake taste good to you? – Yes, it tastes very good to us.'], words: ['de.schmecken', 'de.euch', 'de.uns', 'de.kuchen'], gap: 'euch', gapHint: 'dative of ihr', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s06', l2: 'Ich danke Ihnen für die Einladung.', l1: 'Thank you for the invitation.', alt1: ['I thank you for the invitation.'], words: ['de.danken', 'de.sie-formal'], gap: 'Ihnen', gapHint: 'dative of Sie', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s07', l2: 'Gib mir bitte das Brot.', l1: 'Please give me the bread.', alt1: ['Pass me the bread, please.'], words: ['de.geben', 'de.mir', 'de.brot'], gap: 'Gib', gapHint: 'geben, imperative du' },
+      { id: 'de.a2.03.s08', l2: 'Er erklärt den Kindern das Spiel.', l1: 'He is explaining the game to the children.', alt1: ['He explains the game to the kids.'], words: ['de.erklaeren', 'de.kind'], gap: 'Kindern', gapHint: 'dative plural adds -n', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s09', l2: 'Zeigst du mir deine Wohnung?', l1: 'Will you show me your flat?', alt1: ['Will you show me your apartment?'], words: ['de.zeigen', 'de.mir', 'de.dein'], gap: 'mir', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s10', l2: 'Wir gratulieren dir zum Geburtstag! Herzlichen Glückwunsch!', l1: 'We congratulate you on your birthday! Many happy returns!', alt1: ['Happy birthday from us! Congratulations!'], words: ['de.gratulieren', 'de.dir', 'de.geburtstag', 'de.herzlichen-glueckwunsch'], gap: 'zum', gapHint: 'gratulieren zu + dem', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s11', l2: 'Sie hat mir nicht geantwortet.', l1: 'She did not answer me.', alt1: ["She hasn't replied to me."], words: ['de.antworten', 'de.mir'], gap: 'geantwortet', gapHint: 'Partizip II of antworten' },
+      { id: 'de.a2.03.s12', l2: 'Ich lade euch zu meiner Party ein.', l1: 'I am inviting you to my party.', alt1: ["I'm inviting you all to my party."], words: ['de.einladen', 'de.euch', 'de.party'], gap: 'ein', gapHint: 'separable prefix', grammar: 'de.g.trennbare-verben' },
+      { id: 'de.a2.03.s13', l2: 'Die Idee gefällt mir nicht.', l1: 'I do not like the idea.', alt1: ["I don't like that idea."], words: ['de.idee', 'de.gefallen', 'de.mir'], gap: 'mir', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s14', l2: 'Kannst du es ihr geben?', l1: 'Can you give it to her?', words: ['de.geben', 'de.koennen'], gap: 'ihr', gapHint: 'dative of sie (she); accusative pronoun first', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s15', l2: 'Er hat seiner Freundin ein Buch geschenkt.', l1: 'He gave his girlfriend a book.', alt1: ['He gave a book to his girlfriend as a present.'], words: ['de.schenken', 'de.freundin'], gap: 'seiner', gapHint: 'sein, dative feminine', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s16', l2: 'Hilfst du deinem Vater im Garten?', l1: 'Are you helping your father in the garden?', alt1: ['Do you help your dad in the garden?'], words: ['de.helfen', 'de.vater'], gap: 'Hilfst', gapHint: 'helfen, du: e → i', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s17', l2: 'Das Essen hat uns sehr gut geschmeckt.', l1: 'We really enjoyed the meal.', alt1: ['The food tasted very good to us.'], words: ['de.schmecken', 'de.uns', 'de.essen'], gap: 'uns', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.03.s18', l2: 'Wem gehört die Jacke? – Sie gehört der Frau dort.', l1: 'Whose jacket is this? – It belongs to the woman over there.', alt1: ['Who does the jacket belong to? – It belongs to that woman.'], words: ['de.wer', 'de.gehoeren', 'de.jacke', 'de.frau'], gap: 'Wem', gapHint: 'wer, dative', grammar: 'de.g.dativ-pronomen' },
+      { id: 'de.a2.03.s19', l2: 'Hast du eine Idee für ein Geschenk? – Ja, wir schenken ihm eine Uhr.', l1: 'Do you have an idea for a present? – Yes, we are giving him a watch.', words: ['de.idee', 'de.geschenk', 'de.schenken', 'de.uhr'], gap: 'ihm', gapHint: 'dative of er', grammar: 'de.g.dativ-pronomen' }
+    ],
+    dialogue: [
+      { who: 'Sarah', l2: 'Hast du schon ein Geschenk für Papa? Er hat am Samstag Geburtstag.', l1: 'Do you already have a present for Dad? His birthday is on Saturday.' },
+      { who: 'David', l2: 'Nein, noch nicht. Hast du eine Idee?', l1: 'No, not yet. Do you have an idea?' },
+      { who: 'Sarah', l2: 'Wir können ihm ein Buch über die Alpen schenken. Er wandert doch so gern.', l1: 'We could give him a book about the Alps. He loves hiking, after all.' },
+      { who: 'David', l2: 'Gute Idee! Das gefällt ihm bestimmt. Und Mama? Was schenken wir ihr?', l1: 'Good idea! He will definitely like that. And Mum? What are we giving her?' },
+      { who: 'Sarah', l2: 'Blumen und eine Einladung zum Essen. Wir laden sie ins Restaurant ein.', l1: 'Flowers and an invitation to dinner. We will take her out to a restaurant.' },
+      { who: 'David', l2: 'Hilfst du mir dann beim Kochen für die Party?', l1: 'Will you help me with the cooking for the party then?' },
+      { who: 'Sarah', l2: 'Natürlich helfe ich dir. Kannst du mir morgen das Rezept zeigen?', l1: 'Of course I will help you. Can you show me the recipe tomorrow?' }
+    ]
+  },
+  {
+    id: 'de.a2.04',
+    level: 'A2',
+    title: 'At home: two-way prepositions',
+    intro: 'Describe your home and where things are. Nine prepositions take the dative for a location (wo?) and the accusative for a movement towards (wohin?), and German pairs verbs for putting with verbs for being: stellen/stehen, legen/liegen, setzen/sitzen.',
+    grammar: [
+      {
+        id: 'de.g.wechselpraepositionen',
+        title: 'Two-way prepositions: wo? dative, wohin? accusative',
+        body: 'Nine prepositions (**Wechselpräpositionen**) take either case:\n\n**an** (at, on a vertical surface), **auf** (on top of), **hinter** (behind), **in** (in), **neben** (next to), **über** (above, over), **unter** (under), **vor** (in front of), **zwischen** (between).\n\n| | Wo? (location) → dative | Wohin? (movement) → accusative |\n|---|---|---|\n| in | Das Buch ist **im** Regal. | Ich stelle es **ins** Regal. |\n| auf | Es liegt **auf dem** Tisch. | Ich lege es **auf den** Tisch. |\n| an | Das Bild hängt **an der** Wand. | Ich hänge es **an die** Wand. |\n| unter | Die Katze sitzt **unter dem** Stuhl. | Sie läuft **unter den** Stuhl. |\n| vor | Er steht **vor der** Tür. | Er geht **vor die** Tür. |\n\nContractions: **in dem → im, in das → ins, an dem → am, an das → ans**.\n\nThe test is the verb: does it describe where something **is** (dative) or where it **goes** (accusative)? With time expressions these prepositions take the dative: **am Montag, im Sommer, vor einer Woche, in einer Stunde**.'
+      },
+      {
+        id: 'de.g.stellen-stehen',
+        title: 'Putting and being: stellen/stehen, legen/liegen, setzen/sitzen, hängen',
+        body: 'German distinguishes **putting** something somewhere (weak verb, accusative object, wohin? + accusative) from something **being** there (strong verb, no object, wo? + dative).\n\n| putting (weak, + accusative) | being (strong, + dative) |\n|---|---|\n| **stellen** (put upright): Ich stelle die Flasche auf den Tisch. | **stehen** (stand): Die Flasche steht auf dem Tisch. |\n| **legen** (lay flat): Ich lege das Buch auf den Tisch. | **liegen** (lie): Das Buch liegt auf dem Tisch. |\n| **setzen** (seat): Ich setze das Kind auf den Stuhl. | **sitzen** (sit): Das Kind sitzt auf dem Stuhl. |\n| **hängen** (hang up): Ich hänge das Bild an die Wand. | **hängen** (hang): Das Bild hängt an der Wand. |\n\nPast forms: stellte / gestellt, legte / gelegt, setzte / gesetzt, hängte / gehängt (weak) but **stand / gestanden, lag / gelegen, saß / gesessen, hing / gehangen** (strong).\n\nChoose stellen/stehen for things that are upright (bottles, lamps, furniture), legen/liegen for flat things (books, clothes) and for people lying down.'
+      }
+    ],
+    items: [
+      { id: 'de.zimmer', l2: 'das Zimmer', l1: 'the room', pos: 'n', gender: 'n', forms: { 'Plural': 'die Zimmer', 'Genitiv': 'des Zimmers' }, note: 'das Schlafzimmer (bedroom), das Wohnzimmer (living room), das Kinderzimmer, das Badezimmer. A flat is die Wohnung.' },
+      { id: 'de.kueche', l2: 'die Küche', l1: 'the kitchen', pos: 'n', gender: 'f', forms: { 'Plural': 'die Küchen' }, note: 'Pronounce the ü; der Kuchen (cake) has a long u.' },
+      { id: 'de.bad', l2: 'das Bad', l1: 'the bathroom; the bath', pos: 'n', gender: 'n', forms: { 'Plural': 'die Bäder', 'Genitiv': 'des Bades' }, note: 'Also das Badezimmer. The toilet is separate: die Toilette, das WC.' },
+      { id: 'de.bett', l2: 'das Bett', l1: 'the bed', pos: 'n', gender: 'n', forms: { 'Plural': 'die Betten', 'Genitiv': 'des Bettes' }, note: 'ins Bett gehen = to go to bed; im Bett liegen = to lie in bed.' },
+      { id: 'de.schrank', l2: 'der Schrank', l1: 'the cupboard; the wardrobe', pos: 'n', gender: 'm', forms: { 'Plural': 'die Schränke', 'Genitiv': 'des Schranks' }, note: 'der Kühlschrank = fridge, der Kleiderschrank = wardrobe. Austrian: der Kasten.' },
+      { id: 'de.regal', l2: 'das Regal', l1: 'the shelf; the shelving unit', pos: 'n', gender: 'n', forms: { 'Plural': 'die Regale', 'Genitiv': 'des Regals' }, note: 'Stress on the second syllable: reGAL. das Bücherregal = bookcase.' },
+      { id: 'de.fenster', l2: 'das Fenster', l1: 'the window', pos: 'n', gender: 'n', forms: { 'Plural': 'die Fenster', 'Genitiv': 'des Fensters' }, note: 'Plural is identical. am Fenster = at the window.' },
+      { id: 'de.tuer', l2: 'die Tür', l1: 'the door', pos: 'n', gender: 'f', forms: { 'Plural': 'die Türen' }, note: 'an der Tür = at the door; vor der Tür = outside the door.' },
+      { id: 'de.bild', l2: 'das Bild', l1: 'the picture; the painting; the image', pos: 'n', gender: 'n', forms: { 'Plural': 'die Bilder', 'Genitiv': 'des Bildes' }, note: 'A photo is das Foto.' },
+      { id: 'de.tisch', l2: 'der Tisch', l1: 'the table; the desk', pos: 'n', gender: 'm', forms: { 'Plural': 'die Tische', 'Genitiv': 'des Tisches' }, note: 'am Tisch sitzen = to sit at the table; der Schreibtisch = desk.' },
+      { id: 'de.stuhl', l2: 'der Stuhl', l1: 'the chair', pos: 'n', gender: 'm', forms: { 'Plural': 'die Stühle', 'Genitiv': 'des Stuhls' }, note: 'An armchair is der Sessel (in Austria Sessel is also a normal chair).' },
+      { id: 'de.stellen', l2: 'stellen', l1: 'to put (upright); to place', pos: 'v', forms: { 'ich': 'stelle', 'du': 'stellst', 'er/sie/es': 'stellt', 'Partizip II': 'gestellt', 'Präteritum': 'stellte' }, formsTitle: 'Formen (weak, wohin? + accusative)', note: 'Also eine Frage stellen = to ask a question.' },
+      { id: 'de.stehen', l2: 'stehen', l1: 'to stand; to be (upright)', pos: 'v', forms: { 'ich': 'stehe', 'du': 'stehst', 'er/sie/es': 'steht', 'Partizip II': 'gestanden', 'Präteritum': 'stand' }, formsTitle: 'Formen (strong, wo? + dative)', note: 'Also "is written": Was steht in der Zeitung?' },
+      { id: 'de.legen', l2: 'legen', l1: 'to lay; to put (flat)', pos: 'v', forms: { 'ich': 'lege', 'du': 'legst', 'er/sie/es': 'legt', 'Partizip II': 'gelegt', 'Präteritum': 'legte' }, formsTitle: 'Formen (weak, wohin? + accusative)' },
+      { id: 'de.liegen', l2: 'liegen', l1: 'to lie; to be (flat); to be situated', pos: 'v', forms: { 'ich': 'liege', 'du': 'liegst', 'er/sie/es': 'liegt', 'Partizip II': 'gelegen', 'Präteritum': 'lag' }, formsTitle: 'Formen (strong, wo? + dative)', note: 'Berlin liegt im Osten = Berlin is in the east.' },
+      { id: 'de.setzen', l2: 'setzen', l1: 'to set; to seat (someone)', pos: 'v', forms: { 'ich': 'setze', 'du': 'setzt', 'er/sie/es': 'setzt', 'Partizip II': 'gesetzt' }, formsTitle: 'Formen (weak, wohin? + accusative)', note: 'Reflexive sich setzen = to sit down (unit 8).' },
+      { id: 'de.sitzen', l2: 'sitzen', l1: 'to sit; to be sitting', pos: 'v', forms: { 'ich': 'sitze', 'du': 'sitzt', 'er/sie/es': 'sitzt', 'Partizip II': 'gesessen', 'Präteritum': 'saß' }, formsTitle: 'Formen (strong, wo? + dative)', note: 'Perfekt with haben in Germany (hat gesessen), with sein in Austria and Switzerland.' },
+      { id: 'de.haengen', l2: 'hängen', l1: 'to hang; to be hanging', pos: 'v', forms: { 'er/sie/es': 'hängt', 'Partizip II (put)': 'gehängt', 'Partizip II (be)': 'gehangen', 'Präteritum (put)': 'hängte', 'Präteritum (be)': 'hing' }, formsTitle: 'Formen', note: 'Weak when you hang something up (hängte, gehängt), strong when something is hanging (hing, gehangen).' },
+      { id: 'de.auf', l2: 'auf', l1: 'on (top of); onto', pos: 'prep', note: 'Two-way: auf dem Tisch (where), auf den Tisch (where to). auf Deutsch = in German.' },
+      { id: 'de.an', l2: 'an', l1: 'at; on (a vertical surface); to', pos: 'prep', note: 'Two-way: am Fenster, an die Wand. Also am Montag, am Abend.' },
+      { id: 'de.neben', l2: 'neben', l1: 'next to; beside', pos: 'prep', note: 'Two-way: neben dem Bett (where), neben das Bett (where to).' },
+      { id: 'de.unter', l2: 'unter', l1: 'under; below; among', pos: 'prep', note: 'Two-way. unter Freunden = among friends; unter der Woche = during the week.' }
+    ],
+    sentences: [
+      { id: 'de.a2.04.s01', l2: 'Das Buch liegt auf dem Tisch.', l1: 'The book is lying on the table.', alt1: ['The book is on the table.'], words: ['de.liegen', 'de.auf', 'de.tisch'], gap: 'dem', gapHint: 'location: dative', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s02', l2: 'Ich lege das Buch auf den Tisch.', l1: 'I am putting the book on the table.', alt1: ['I lay the book on the table.'], words: ['de.legen', 'de.auf', 'de.tisch'], gap: 'den', gapHint: 'movement: accusative', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s03', l2: 'Wo ist die Katze? – Sie sitzt unter dem Stuhl.', l1: 'Where is the cat? – It is sitting under the chair.', words: ['de.sitzen', 'de.unter', 'de.stuhl'], gap: 'unter', grammar: 'de.g.stellen-stehen' },
+      { id: 'de.a2.04.s04', l2: 'Stell die Lampe bitte neben das Bett.', l1: 'Please put the lamp next to the bed.', words: ['de.stellen', 'de.neben', 'de.bett'], gap: 'Stell', gapHint: 'stellen, imperative du', grammar: 'de.g.stellen-stehen' },
+      { id: 'de.a2.04.s05', l2: 'Das Bild hängt an der Wand über dem Regal.', l1: 'The picture hangs on the wall above the shelf.', alt1: ['The picture is hanging on the wall over the shelves.'], words: ['de.bild', 'de.haengen', 'de.an', 'de.regal'], gap: 'der', gapHint: 'die Wand, dative (location)', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s06', l2: 'Wir hängen das Bild an die Wand.', l1: 'We are hanging the picture on the wall.', words: ['de.haengen', 'de.bild', 'de.an'], gap: 'die', gapHint: 'die Wand, accusative (movement)', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s07', l2: 'Die Küche ist klein, aber das Bad ist groß.', l1: 'The kitchen is small, but the bathroom is big.', words: ['de.kueche', 'de.bad'], gap: 'Küche' },
+      { id: 'de.a2.04.s08', l2: 'Er setzt das Kind auf den Stuhl.', l1: 'He sits the child on the chair.', alt1: ['He puts the child on the chair.'], words: ['de.setzen', 'de.kind', 'de.stuhl'], gap: 'setzt', gapHint: 'setzen (put), not sitzen', grammar: 'de.g.stellen-stehen' },
+      { id: 'de.a2.04.s09', l2: 'Die Kinder sitzen am Tisch und essen.', l1: 'The children are sitting at the table eating.', words: ['de.sitzen', 'de.an', 'de.tisch', 'de.essen'], gap: 'am', gapHint: 'an + dem', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s10', l2: 'Mein Zimmer hat zwei Fenster und eine Tür.', l1: 'My room has two windows and one door.', words: ['de.zimmer', 'de.fenster', 'de.tuer'], gap: 'Fenster', gapHint: 'plural identical to singular' },
+      { id: 'de.a2.04.s11', l2: 'Die Schuhe stehen vor der Tür.', l1: 'The shoes are outside the door.', alt1: ['The shoes are standing in front of the door.'], words: ['de.stehen', 'de.vor', 'de.tuer', 'de.schuh'], gap: 'vor', grammar: 'de.g.stellen-stehen' },
+      { id: 'de.a2.04.s12', l2: 'Stehst du schon vor dem Kino? – Ja, ich warte hier.', l1: 'Are you already outside the cinema? – Yes, I am waiting here.', words: ['de.stehen', 'de.vor', 'de.kino', 'de.schon'], gap: 'Stehst', gapHint: 'stehen, du' },
+      { id: 'de.a2.04.s13', l2: 'Ich stelle die Flaschen in den Schrank.', l1: 'I am putting the bottles in the cupboard.', words: ['de.stellen', 'de.in', 'de.schrank'], gap: 'den', gapHint: 'movement: accusative', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s14', l2: 'Die Gläser stehen im Schrank, neben den Tellern.', l1: 'The glasses are in the cupboard, next to the plates.', words: ['de.stehen', 'de.schrank', 'de.neben'], gap: 'im', gapHint: 'in + dem', grammar: 'de.g.wechselpraepositionen' },
+      { id: 'de.a2.04.s15', l2: 'Zwischen dem Bett und dem Schrank steht ein kleiner Tisch.', l1: 'Between the bed and the wardrobe there is a small table.', alt1: ['A small table stands between the bed and the cupboard.'], words: ['de.bett', 'de.schrank', 'de.stehen', 'de.tisch'], gap: 'steht', gapHint: 'stehen for a table', grammar: 'de.g.stellen-stehen' },
+      { id: 'de.a2.04.s16', l2: 'Leg deine Jacke auf das Bett.', l1: 'Put your jacket on the bed.', alt1: ['Lay your jacket on the bed.'], words: ['de.legen', 'de.jacke', 'de.auf', 'de.bett'], gap: 'auf', grammar: 'de.g.stellen-stehen' },
+      { id: 'de.a2.04.s17', l2: 'Das Regal steht hinter der Tür.', l1: 'The shelf is behind the door.', alt1: ['The bookcase stands behind the door.'], words: ['de.regal', 'de.stehen', 'de.tuer'], gap: 'Regal' },
+      { id: 'de.a2.04.s18', l2: 'Ich sitze gern am Fenster und lese.', l1: 'I like sitting at the window and reading.', words: ['de.sitzen', 'de.fenster', 'de.lesen', 'de.gern'], gap: 'sitze', gapHint: 'sitzen, ich' },
+      { id: 'de.a2.04.s19', l2: 'Wohin hast du mein Handy gelegt? – Es liegt auf dem Bett.', l1: 'Where did you put my phone? – It is lying on the bed.', words: ['de.legen', 'de.liegen', 'de.bett'], gap: 'Wohin', gapHint: 'where to?', grammar: 'de.g.wechselpraepositionen' }
+    ],
+    dialogue: [
+      { who: 'Mia', l2: 'So, das ist unsere neue Wohnung. Hier ist die Küche und da das Bad.', l1: 'So, this is our new flat. Here is the kitchen and there the bathroom.' },
+      { who: 'Ben', l2: 'Schön! Und wohin stellen wir das Regal?', l1: 'Nice! And where do we put the shelf?' },
+      { who: 'Mia', l2: 'Ins Wohnzimmer, neben das Fenster. Und das Bett kommt ins kleine Zimmer.', l1: 'In the living room, next to the window. And the bed goes in the small room.' },
+      { who: 'Ben', l2: 'Wo ist eigentlich der Schrank?', l1: 'Where is the wardrobe, actually?' },
+      { who: 'Mia', l2: 'Der steht noch im Auto. Er ist zu groß für die Tür!', l1: 'It is still in the car. It is too big for the door!' },
+      { who: 'Ben', l2: 'Hm. Dann legen wir die Kleider erst mal auf das Bett.', l1: 'Hm. Then we will put the clothes on the bed for now.' },
+      { who: 'Mia', l2: 'Gut. Und das Bild hängen wir über den Tisch.', l1: 'Good. And we will hang the picture above the table.' },
+      { who: 'Ben', l2: 'Jetzt setzen wir uns erst einmal und trinken einen Kaffee!', l1: 'Now let us sit down first and have a coffee!' }
+    ]
+  },
+  {
+    id: 'de.a2.05',
+    level: 'A2',
+    title: 'Opinions and reasons: subordinate clauses',
+    intro: 'Say what you think and why. With dass, weil, wenn and ob you build subordinate clauses, and in German they send the verb to the very end. This is the second great word-order rule, and this unit drills it.',
+    grammar: [
+      {
+        id: 'de.g.nebensatz',
+        title: 'Subordinate clauses: the verb goes to the end',
+        body: 'A subordinating conjunction opens a **Nebensatz**. Inside it the conjugated verb moves to the **end**; a comma always separates it from the main clause.\n\n| main clause | conjunction | … | verb at the end |\n|---|---|---|---|\n| Ich glaube, | dass | er morgen | kommt. |\n| Ich bleibe zu Hause, | weil | ich krank | bin. |\n| Weißt du, | ob | der Zug pünktlich | ist? |\n| Ich weiß nicht, | warum | er nicht angerufen | hat. |\n\n- With a modal or in the Perfekt the conjugated part is last: **… weil ich arbeiten muss**, **… dass sie den Film gesehen hat**.\n- Separable verbs rejoin: **… wenn ich morgen aufstehe**.\n- All question words (**wer, was, wo, wann, warum, wie …**) can introduce an indirect question in the same way.\n\nIf the subordinate clause comes first, it occupies position 1 and the main verb follows immediately: **Wenn es regnet, bleiben wir zu Hause.** (verb – comma – verb).'
+      },
+      {
+        id: 'de.g.konjunktionen-1',
+        title: 'dass, weil, wenn, ob, denn and deshalb',
+        body: '| conjunction | meaning | verb position |\n|---|---|---|\n| **dass** | that | end |\n| **weil** | because | end |\n| **wenn** | if; when (whenever, in future) | end |\n| **ob** | whether, if (in indirect yes/no questions) | end |\n| **denn** | because, for | normal (second): **Ich bleibe, denn ich bin müde.** |\n| **deshalb / deswegen / darum** | therefore, that is why | adverb in position 1, then verb: **Ich bin müde, deshalb bleibe ich.** |\n| **und, aber, oder, sondern** | and, but, or, but rather | normal (position 0) |\n\n> **ob** vs **wenn**: *I do not know if he is coming* = **Ich weiß nicht, ob er kommt** (a yes/no question in disguise). **wenn** is conditional or temporal: **Wenn er kommt, essen wir.**\n\n**Meiner Meinung nach …** (in my opinion) and **Ich finde, dass …** / **Ich glaube, dass …** are the standard ways to give an opinion. After **glauben, denken, finden, hoffen, meinen** the **dass** may be dropped, and then the verb stays second: **Ich glaube, er kommt morgen.**'
+      }
+    ],
+    items: [
+      { id: 'de.dass', l2: 'dass', l1: 'that (conjunction)', pos: 'conj', note: 'Always with a comma before it and the verb at the end. Spelled dass (not daß) since 1996. Different from das (article / pronoun).' },
+      { id: 'de.weil', l2: 'weil', l1: 'because', pos: 'conj', note: 'Verb at the end: …, weil ich krank bin. Colloquially people often use main-clause order after weil; in writing never.' },
+      { id: 'de.wenn', l2: 'wenn', l1: 'if; when (whenever; in the future)', pos: 'conj', note: 'For a single past event use als (B1): Als ich jung war …' },
+      { id: 'de.ob', l2: 'ob', l1: 'whether; if (indirect yes/no question)', pos: 'conj', note: 'Ich weiß nicht, ob er kommt. Never use wenn here.' },
+      { id: 'de.denn', l2: 'denn', l1: 'because; for (coordinating)', pos: 'conj', note: 'Does not change word order: …, denn ich habe keine Zeit. Also a particle in questions: Was machst du denn hier?' },
+      { id: 'de.deshalb', l2: 'deshalb', l1: 'therefore; that is why', pos: 'adv', alt2: ['deswegen', 'darum'], note: 'Occupies position 1, so the verb follows: Deshalb bleibe ich zu Hause.' },
+      { id: 'de.glauben', l2: 'glauben', l1: 'to believe; to think (suppose)', pos: 'v', forms: { 'ich': 'glaube', 'du': 'glaubst', 'er/sie/es': 'glaubt', 'Partizip II': 'geglaubt' }, formsTitle: 'Formen', note: 'Ich glaube, dass … = I think that … A person believed is dative: Ich glaube dir. glauben an + A = to believe in.' },
+      { id: 'de.denken', l2: 'denken', l1: 'to think', pos: 'v', forms: { 'ich': 'denke', 'du': 'denkst', 'er/sie/es': 'denkt', 'Partizip II': 'gedacht', 'Präteritum': 'dachte' }, formsTitle: 'Formen (mixed)', note: 'Mixed verb: dachte, gedacht. denken an + A = to think of.' },
+      { id: 'de.meinen', l2: 'meinen', l1: 'to mean (intend to say); to think (be of the opinion)', pos: 'v', forms: { 'ich': 'meine', 'du': 'meinst', 'er/sie/es': 'meint', 'Partizip II': 'gemeint' }, formsTitle: 'Formen', note: 'Was meinst du? = What do you think? Wie meinst du das? = What do you mean by that? A word meaning something is bedeuten.' },
+      { id: 'de.hoffen', l2: 'hoffen', l1: 'to hope', pos: 'v', forms: { 'ich': 'hoffe', 'du': 'hoffst', 'er/sie/es': 'hofft', 'Partizip II': 'gehofft' }, formsTitle: 'Formen', note: 'Ich hoffe, dass … / Hoffentlich … = hopefully.' },
+      { id: 'de.meinung', l2: 'die Meinung', l1: 'the opinion', pos: 'n', gender: 'f', forms: { 'Plural': 'die Meinungen' }, note: 'meiner Meinung nach = in my opinion; Ich bin der Meinung, dass … = I am of the opinion that …' },
+      { id: 'de.wichtig', l2: 'wichtig', l1: 'important', pos: 'adj', forms: { 'Komparativ': 'wichtiger', 'Superlativ': 'am wichtigsten' } },
+      { id: 'de.richtig', l2: 'richtig', l1: 'right; correct', pos: 'adj', note: 'Also an intensifier: richtig gut = really good.' },
+      { id: 'de.falsch', l2: 'falsch', l1: 'wrong; false', pos: 'adj', note: 'Also "fake": falsche Freunde (false friends).' },
+      { id: 'de.vielleicht', l2: 'vielleicht', l1: 'perhaps; maybe', pos: 'adv', note: 'Pronounced fi-LEICHT.' },
+      { id: 'de.sicher', l2: 'sicher', l1: 'sure; certain; safe', pos: 'adj', note: 'Bist du sicher? = Are you sure? Also "surely, probably": Er kommt sicher.' },
+      { id: 'de.leider', l2: 'leider', l1: 'unfortunately', pos: 'adv', note: 'Leider nicht = I am afraid not. Related: Es tut mir leid = I am sorry.' },
+      { id: 'de.grund', l2: 'der Grund', l1: 'the reason; the ground', pos: 'n', gender: 'm', forms: { 'Plural': 'die Gründe', 'Genitiv': 'des Grundes' }, note: 'aus diesem Grund = for this reason. Not "ground" in the sense of floor (der Boden).' },
+      { id: 'de.verstehen', l2: 'verstehen', l1: 'to understand', pos: 'v', forms: { 'ich': 'verstehe', 'du': 'verstehst', 'er/sie/es': 'versteht', 'Partizip II': 'verstanden', 'Präteritum': 'verstand' }, formsTitle: 'Formen (inseparable, strong)', note: 'Ich verstehe nicht = I do not understand. Inseparable: no ge-.' },
+      { id: 'de.bedeuten', l2: 'bedeuten', l1: 'to mean (signify)', pos: 'v', forms: { 'es': 'bedeutet', 'Partizip II': 'bedeutet' }, formsTitle: 'Formen (inseparable)', note: 'Was bedeutet das Wort? = What does the word mean? For people meaning something, use meinen.' },
+      { id: 'de.problem', l2: 'das Problem', l1: 'the problem', pos: 'n', gender: 'n', forms: { 'Plural': 'die Probleme', 'Genitiv': 'des Problems' }, note: 'Kein Problem! = No problem!' },
+      { id: 'de.natuerlich', l2: 'natürlich', l1: 'of course; naturally; natural', pos: 'adv', note: 'As an adjective: natural (natürliche Zutaten).' }
+    ],
+    sentences: [
+      { id: 'de.a2.05.s01', l2: 'Ich glaube, dass er morgen kommt.', l1: 'I think that he is coming tomorrow.', alt1: ["I believe he'll come tomorrow."], words: ['de.glauben', 'de.dass', 'de.kommen'], gap: 'kommt', gapHint: 'verb at the end of the dass-clause', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s02', l2: 'Ich bleibe zu Hause, weil ich krank bin.', l1: 'I am staying at home because I am ill.', alt1: ["I'm staying home because I'm sick."], words: ['de.bleiben', 'de.weil', 'de.sein'], gap: 'bin', gapHint: 'verb at the end after weil', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s03', l2: 'Weißt du, ob der Zug pünktlich ist?', l1: 'Do you know whether the train is on time?', alt1: ['Do you know if the train is punctual?'], words: ['de.wissen', 'de.ob', 'de.zug'], gap: 'ob', gapHint: 'whether', grammar: 'de.g.konjunktionen-1' },
+      { id: 'de.a2.05.s04', l2: 'Wenn es regnet, fahren wir nicht ans Meer.', l1: 'If it rains, we will not go to the sea.', alt1: ["If it rains we won't go to the seaside."], words: ['de.wenn', 'de.regnen', 'de.fahren', 'de.meer'], gap: 'fahren', gapHint: 'main verb right after the comma', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s05', l2: 'Ich denke, dass das eine gute Idee ist.', l1: 'I think that is a good idea.', alt1: ["I think that's a good idea."], words: ['de.denken', 'de.dass', 'de.idee'], gap: 'ist', gapHint: 'verb at the end', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s06', l2: 'Wir kommen nicht, denn wir haben keine Zeit.', l1: 'We are not coming, because we have no time.', alt1: ["We're not coming, for we have no time."], words: ['de.denn', 'de.zeit', 'de.kommen'], gap: 'denn', gapHint: 'because, verb stays second', grammar: 'de.g.konjunktionen-1' },
+      { id: 'de.a2.05.s07', l2: 'Es ist kalt, deshalb nehme ich eine Jacke.', l1: 'It is cold, so I am taking a jacket.', alt1: ["It's cold, that's why I'm taking a jacket."], words: ['de.kalt', 'de.deshalb', 'de.nehmen', 'de.jacke'], gap: 'nehme', gapHint: 'verb right after deshalb', grammar: 'de.g.konjunktionen-1' },
+      { id: 'de.a2.05.s08', l2: 'Meiner Meinung nach ist das falsch.', l1: 'In my opinion that is wrong.', words: ['de.meinung', 'de.falsch'], gap: 'Meinung', grammar: 'de.g.konjunktionen-1' },
+      { id: 'de.a2.05.s09', l2: 'Ich hoffe, dass du bald wieder gesund bist.', l1: 'I hope that you are well again soon.', alt1: ["I hope you'll get better soon."], words: ['de.hoffen', 'de.dass'], gap: 'bist', gapHint: 'verb at the end', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s10', l2: 'Verstehst du, was das bedeutet?', l1: 'Do you understand what that means?', words: ['de.verstehen', 'de.was', 'de.bedeuten'], gap: 'bedeutet', gapHint: 'verb at the end of the indirect question', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s11', l2: 'Ich weiß nicht, warum er nicht angerufen hat.', l1: 'I do not know why he did not call.', alt1: ["I don't know why he hasn't called."], words: ['de.wissen', 'de.anrufen', 'de.nicht'], gap: 'hat', gapHint: 'auxiliary at the very end', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s12', l2: 'Vielleicht hat sie keine Zeit.', l1: 'Perhaps she has no time.', alt1: ["Maybe she doesn't have time."], words: ['de.vielleicht', 'de.zeit'], gap: 'Vielleicht' },
+      { id: 'de.a2.05.s13', l2: 'Das ist wichtig, weil wir morgen eine Prüfung haben.', l1: 'That is important because we have an exam tomorrow.', words: ['de.wichtig', 'de.weil', 'de.haben'], gap: 'haben', gapHint: 'verb at the end after weil', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s14', l2: 'Leider kann ich nicht kommen.', l1: 'Unfortunately I cannot come.', alt1: ["I'm afraid I can't come."], words: ['de.leider', 'de.koennen', 'de.kommen'], gap: 'Leider' },
+      { id: 'de.a2.05.s15', l2: 'Bist du sicher, dass das richtig ist?', l1: 'Are you sure that is right?', alt1: ["Are you sure that's correct?"], words: ['de.sicher', 'de.dass', 'de.richtig'], gap: 'dass', grammar: 'de.g.konjunktionen-1' },
+      { id: 'de.a2.05.s16', l2: 'Was meinst du? – Ich meine, dass wir zu Hause bleiben.', l1: 'What do you think? – I think we should stay at home.', alt1: ['What is your view? – My view is that we stay at home.'], words: ['de.meinen', 'de.dass', 'de.bleiben'], gap: 'bleiben', gapHint: 'verb at the end', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s17', l2: 'Der Grund ist, dass ich kein Geld habe.', l1: 'The reason is that I have no money.', alt1: ["The reason is I don't have any money."], words: ['de.grund', 'de.dass', 'de.kein'], gap: 'habe', gapHint: 'verb at the end' },
+      { id: 'de.a2.05.s18', l2: 'Natürlich helfe ich dir, wenn du Probleme hast.', l1: 'Of course I will help you if you have problems.', words: ['de.natuerlich', 'de.helfen', 'de.wenn', 'de.problem'], gap: 'hast', gapHint: 'verb at the end after wenn', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s19', l2: 'Weil es schon spät ist, gehe ich jetzt schlafen.', l1: 'Because it is already late, I am going to bed now.', alt1: ["Since it's late I'm going to sleep now."], words: ['de.weil', 'de.spaet', 'de.gehen', 'de.schlafen'], gap: 'gehe', gapHint: 'main verb straight after the comma', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.05.s20', l2: 'Ich finde, dass das Problem nicht so wichtig ist.', l1: 'I think the problem is not that important.', alt1: ["I don't find the problem that important."], words: ['de.finden', 'de.problem', 'de.wichtig'], gap: 'ist', gapHint: 'verb at the end', grammar: 'de.g.nebensatz' }
+    ],
+    dialogue: [
+      { who: 'Tom', l2: 'Kommst du morgen mit ins Konzert?', l1: 'Are you coming to the concert with us tomorrow?' },
+      { who: 'Lea', l2: 'Ich weiß noch nicht, ob ich Zeit habe. Ich glaube, dass ich arbeiten muss.', l1: 'I do not know yet whether I have time. I think I have to work.' },
+      { who: 'Tom', l2: 'Schade. Ich finde, dass du zu viel arbeitest.', l1: 'Pity. I think you work too much.' },
+      { who: 'Lea', l2: 'Vielleicht hast du recht. Aber ich brauche das Geld, weil ich im Sommer nach Portugal fahren will.', l1: 'Perhaps you are right. But I need the money because I want to go to Portugal in summer.' },
+      { who: 'Tom', l2: 'Das verstehe ich. Wenn du doch kommen kannst, ruf mich einfach an.', l1: 'I understand that. If you can come after all, just give me a call.' },
+      { who: 'Lea', l2: 'Mache ich. Ich hoffe, dass es klappt!', l1: 'Will do. I hope it works out!' }
+    ]
+  },
+  {
+    id: 'de.a2.06',
+    level: 'A2',
+    title: 'Health and comparison',
+    intro: 'Describe how you feel, name parts of the body and talk to a doctor. The grammar is the comparison of adjectives: comparative in -er, superlative with am -sten, and the irregular forms you cannot avoid.',
+    grammar: [
+      {
+        id: 'de.g.komparation',
+        title: 'Comparative and superlative',
+        body: 'Every adjective, however long, forms the comparative with **-er** and the superlative with **-st** (English *more / most* do not exist here).\n\n| | comparative | superlative (after a verb) |\n|---|---|---|\n| schnell | schnell**er** | am schnell**sten** |\n| klein | klein**er** | am klein**sten** |\n| interessant | interessant**er** | am interessant**esten** |\n| alt / jung / groß | **ä**lter / j**ü**nger / gr**ö**ßer | am ältesten / jüngsten / größten |\n| teuer / dunkel | teu**r**er / dunk**l**er | am teuersten / dunkelsten |\n\nMany one-syllable adjectives with a, o, u take an umlaut: **alt, arm, groß, hart, jung, kalt, krank, kurz, lang, stark, warm, oft** (öfter).\n\nIrregular:\n\n| gut | besser | am besten |\n|---|---|---|\n| viel | mehr | am meisten |\n| gern | lieber | am liebsten |\n| hoch | höher | am höchsten |\n| nah | näher | am nächsten |\n\n**mehr** and **weniger** never take endings.'
+      },
+      {
+        id: 'de.g.vergleich',
+        title: 'als and so … wie',
+        body: '- Comparative + **als** (than): **Mein Bruder ist größer als ich. Heute geht es mir besser als gestern.**\n- **so … wie** (as … as): **Ich bin so müde wie du. Er ist nicht so schnell wie sie.** Also **genauso … wie** (just as), **doppelt so … wie** (twice as).\n- **immer** + comparative = more and more: **Es wird immer kälter.**\n- **je … desto** (B2) = the … the.\n\n> Do not confuse: **als** after a comparative, **wie** after **so** and in questions (**Wie alt?**). Colloquially you will hear *größer wie*; it is considered wrong in the standard language.\n\nBefore a noun, comparatives and superlatives take adjective endings like any adjective: **der schnellere Zug, das beste Medikament, meine ältere Schwester** (B1).'
+      }
+    ],
+    items: [
+      { id: 'de.krank', l2: 'krank', l1: 'ill; sick', pos: 'adj', forms: { 'Komparativ': 'kränker', 'Superlativ': 'am kränksten' }, note: 'das Krankenhaus = hospital, die Krankenkasse = health insurance, krankgeschrieben = signed off sick.' },
+      { id: 'de.gesund', l2: 'gesund', l1: 'healthy; well', pos: 'adj', forms: { 'Komparativ': 'gesünder', 'Superlativ': 'am gesündesten' }, note: 'Gesundheit! is what you say when someone sneezes.' },
+      { id: 'de.arzt', l2: 'der Arzt', l1: 'the doctor (medical)', pos: 'n', gender: 'm', forms: { 'Plural': 'die Ärzte', 'Genitiv': 'des Arztes', 'feminine': 'die Ärztin, die Ärztinnen' }, note: 'zum Arzt gehen = to go to the doctor; beim Arzt = at the doctor\'s. A GP is der Hausarzt. Doktor is the title, Arzt the profession.' },
+      { id: 'de.kopf', l2: 'der Kopf', l1: 'the head', pos: 'n', gender: 'm', forms: { 'Plural': 'die Köpfe', 'Genitiv': 'des Kopfes' }, note: 'Kopfschmerzen = headache (always plural).' },
+      { id: 'de.bauch', l2: 'der Bauch', l1: 'the belly; the stomach (area)', pos: 'n', gender: 'm', forms: { 'Plural': 'die Bäuche' }, note: 'Bauchschmerzen = stomach ache. The organ is der Magen.' },
+      { id: 'de.hand', l2: 'die Hand', l1: 'the hand', pos: 'n', gender: 'f', forms: { 'Plural': 'die Hände' }, note: 'Umlaut plural. das Handy (mobile phone) is a pseudo-English word, pronounced "hendi".' },
+      { id: 'de.fuss', l2: 'der Fuß', l1: 'the foot', pos: 'n', gender: 'm', forms: { 'Plural': 'die Füße', 'Genitiv': 'des Fußes' }, note: 'zu Fuß = on foot.' },
+      { id: 'de.bein', l2: 'das Bein', l1: 'the leg', pos: 'n', gender: 'n', forms: { 'Plural': 'die Beine', 'Genitiv': 'des Beines' }, note: 'Hals- und Beinbruch! = Break a leg! (good luck).' },
+      { id: 'de.arm', l2: 'der Arm', l1: 'the arm', pos: 'n', gender: 'm', forms: { 'Plural': 'die Arme', 'Genitiv': 'des Armes' }, note: 'Same spelling as arm (poor), but a noun. Austria: Hals- und Beinbruch also used.' },
+      { id: 'de.schmerzen', l2: 'die Schmerzen', l1: 'the pain; the ache', pos: 'n', gender: 'pl', forms: { 'Singular': 'der Schmerz' }, note: 'Usually plural: Ich habe Schmerzen. Kopfschmerzen, Zahnschmerzen, Rückenschmerzen.' },
+      { id: 'de.wehtun', l2: 'wehtun', l1: 'to hurt', pos: 'v', forms: { 'es': 'tut weh', 'sie (pl)': 'tun weh', 'Partizip II': 'wehgetan', 'Präteritum': 'tat weh' }, formsTitle: 'Formen (separable, + dative)', note: 'Mir tut der Kopf weh = My head hurts (dative person, nominative body part). Hast du dir wehgetan? = Did you hurt yourself?' },
+      { id: 'de.apotheke', l2: 'die Apotheke', l1: 'the pharmacy; the chemist\'s', pos: 'n', gender: 'f', forms: { 'Plural': 'die Apotheken' }, note: 'Medicines are sold only in the Apotheke; a Drogerie sells toiletries.' },
+      { id: 'de.medikament', l2: 'das Medikament', l1: 'the medicine; the drug (medical)', pos: 'n', gender: 'n', forms: { 'Plural': 'die Medikamente', 'Genitiv': 'des Medikaments' }, note: 'A tablet is die Tablette; a prescription das Rezept (which also means recipe).' },
+      { id: 'de.termin', l2: 'der Termin', l1: 'the appointment; the deadline', pos: 'n', gender: 'm', forms: { 'Plural': 'die Termine', 'Genitiv': 'des Termins' }, note: 'einen Termin haben / machen / absagen. Also a date in the sense of a fixed day, never a romantic date (das Date).' },
+      { id: 'de.muede', l2: 'müde', l1: 'tired', pos: 'adj', forms: { 'Komparativ': 'müder', 'Superlativ': 'am müdesten' } },
+      { id: 'de.stark', l2: 'stark', l1: 'strong', pos: 'adj', forms: { 'Komparativ': 'stärker', 'Superlativ': 'am stärksten' }, note: 'Colloquially "great": Stark! Opposite: schwach (weak).' },
+      { id: 'de.schnell', l2: 'schnell', l1: 'fast; quick; quickly', pos: 'adj', forms: { 'Komparativ': 'schneller', 'Superlativ': 'am schnellsten' }, note: 'Adjectives double as adverbs: Er läuft schnell.' },
+      { id: 'de.langsam', l2: 'langsam', l1: 'slow; slowly', pos: 'adj', forms: { 'Komparativ': 'langsamer', 'Superlativ': 'am langsamsten' }, note: 'Langsam, bitte! = Slowly, please! Also "gradually": Es wird langsam kalt.' },
+      { id: 'de.viel', l2: 'viel', l1: 'much; a lot (of)', pos: 'det', forms: { 'Komparativ': 'mehr', 'Superlativ': 'am meisten' }, note: 'viel + singular (viel Zeit), viele + plural (viele Leute). Irregular: mehr, am meisten.' },
+      { id: 'de.als', l2: 'als', l1: 'than; as (in the role of); when (single past event)', pos: 'conj', note: 'größer als = bigger than. Ich arbeite als Lehrer = I work as a teacher. Als ich jung war = when I was young (B1).' },
+      { id: 'de.so-wie', l2: 'so … wie', l1: 'as … as', pos: 'phrase', note: 'so groß wie ich = as tall as me. genauso … wie = just as … as.' },
+      { id: 'de.besser', l2: 'besser', l1: 'better', pos: 'adj', note: 'Comparative of gut. Es geht mir besser = I feel better. am besten = best.' }
+    ],
+    sentences: [
+      { id: 'de.a2.06.s01', l2: 'Mir tut der Kopf weh.', l1: 'My head hurts.', alt1: ['I have a headache.'], words: ['de.wehtun', 'de.kopf', 'de.mir'], gap: 'weh', gapHint: 'wehtun, separable', grammar: 'de.g.dativ-verben' },
+      { id: 'de.a2.06.s02', l2: 'Ich habe Bauchschmerzen und bin sehr müde.', l1: 'I have a stomach ache and am very tired.', alt1: ["I've got stomach ache and I'm really tired."], words: ['de.bauch', 'de.schmerzen', 'de.muede'], gap: 'müde' },
+      { id: 'de.a2.06.s03', l2: 'Du musst zum Arzt gehen.', l1: 'You have to go to the doctor.', alt1: ['You must see a doctor.'], words: ['de.muessen', 'de.arzt', 'de.gehen'], gap: 'zum', gapHint: 'zu + dem' },
+      { id: 'de.a2.06.s04', l2: 'Ich habe morgen einen Termin bei der Ärztin.', l1: 'I have an appointment with the doctor tomorrow.', alt1: ["I've got a doctor's appointment tomorrow."], words: ['de.termin', 'de.arzt', 'de.morgen'], gap: 'Termin' },
+      { id: 'de.a2.06.s05', l2: 'Mein Bruder ist größer als ich.', l1: 'My brother is taller than me.', alt1: ['My brother is bigger than I am.'], words: ['de.bruder', 'de.als'], gap: 'größer', gapHint: 'groß, comparative with umlaut', grammar: 'de.g.komparation' },
+      { id: 'de.a2.06.s06', l2: 'Sie läuft schneller als er, aber er ist stärker.', l1: 'She runs faster than him, but he is stronger.', words: ['de.schnell', 'de.als', 'de.stark'], gap: 'schneller', gapHint: 'schnell, comparative', grammar: 'de.g.vergleich' },
+      { id: 'de.a2.06.s07', l2: 'Das ist das beste Medikament gegen Kopfschmerzen.', l1: 'That is the best medicine for headaches.', alt1: ["That's the best drug against headaches."], words: ['de.medikament', 'de.kopf', 'de.schmerzen', 'de.gut'], gap: 'beste', gapHint: 'gut, superlative before a noun', grammar: 'de.g.komparation' },
+      { id: 'de.a2.06.s08', l2: 'Gehst du zur Apotheke? Ich brauche Tabletten.', l1: 'Are you going to the pharmacy? I need tablets.', alt1: ["Are you going to the chemist's? I need some pills."], words: ['de.apotheke', 'de.brauchen', 'de.gehen'], gap: 'Apotheke' },
+      { id: 'de.a2.06.s09', l2: 'Heute geht es mir besser als gestern.', l1: 'Today I feel better than yesterday.', alt1: ["I'm feeling better today than yesterday."], words: ['de.besser', 'de.als', 'de.gestern', 'de.wie-gehts'], gap: 'besser', gapHint: 'gut, comparative', grammar: 'de.g.komparation' },
+      { id: 'de.a2.06.s10', l2: 'Ich bin so müde wie du.', l1: 'I am as tired as you.', alt1: ["I'm just as tired as you are."], words: ['de.so-wie', 'de.muede'], gap: 'wie', gapHint: 'so … wie', grammar: 'de.g.vergleich' },
+      { id: 'de.a2.06.s11', l2: 'Er war lange krank, aber jetzt ist er wieder gesund.', l1: 'He was ill for a long time, but now he is well again.', alt1: ['He was sick for ages, but now he has recovered.'], words: ['de.krank', 'de.gesund', 'de.lange'], gap: 'gesund' },
+      { id: 'de.a2.06.s12', l2: 'Mein Fuß tut weh, ich kann nicht schnell gehen.', l1: 'My foot hurts, I cannot walk fast.', alt1: ["My foot is sore, I can't walk quickly."], words: ['de.fuss', 'de.wehtun', 'de.schnell'], gap: 'tut', gapHint: 'wehtun, es' },
+      { id: 'de.a2.06.s13', l2: 'Der Zug ist schneller als der Bus, aber das Flugzeug ist am schnellsten.', l1: 'The train is faster than the bus, but the plane is the fastest.', words: ['de.zug', 'de.schnell', 'de.als', 'de.bus'], gap: 'schnellsten', gapHint: 'superlative after a verb: am …sten', grammar: 'de.g.komparation' },
+      { id: 'de.a2.06.s14', l2: 'Trink mehr Wasser und schlaf länger!', l1: 'Drink more water and sleep longer!', words: ['de.trinken', 'de.viel', 'de.wasser', 'de.schlafen'], gap: 'länger', gapHint: 'lang, comparative with umlaut', grammar: 'de.g.komparation' },
+      { id: 'de.a2.06.s15', l2: 'Welcher Arm tut weh, der linke oder der rechte?', l1: 'Which arm hurts, the left or the right?', words: ['de.arm', 'de.wehtun', 'de.links', 'de.rechts'], gap: 'Arm' },
+      { id: 'de.a2.06.s16', l2: 'Ich bin krank und bleibe heute im Bett.', l1: 'I am ill and am staying in bed today.', alt1: ["I'm sick and staying in bed today."], words: ['de.krank', 'de.bleiben', 'de.bett'], gap: 'krank' },
+      { id: 'de.a2.06.s17', l2: 'Im Winter sind mehr Menschen krank als im Sommer.', l1: 'In winter more people are ill than in summer.', words: ['de.winter', 'de.viel', 'de.krank', 'de.als', 'de.sommer'], gap: 'mehr', gapHint: 'viel, comparative', grammar: 'de.g.komparation' },
+      { id: 'de.a2.06.s18', l2: 'Meine Hände sind kalt, aber meine Beine sind warm.', l1: 'My hands are cold, but my legs are warm.', words: ['de.hand', 'de.kalt', 'de.bein', 'de.warm'], gap: 'Hände', gapHint: 'plural of Hand' },
+      { id: 'de.a2.06.s19', l2: 'Langsam, bitte! Nicht so schnell!', l1: 'Slowly, please! Not so fast!', words: ['de.langsam', 'de.schnell'], gap: 'Langsam' },
+      { id: 'de.a2.06.s20', l2: 'Ich esse lieber Obst als Kuchen, am liebsten Äpfel.', l1: 'I prefer fruit to cake; apples are what I like best.', alt1: ['I would rather eat fruit than cake, and apples most of all.'], words: ['de.gern', 'de.als', 'de.kuchen', 'de.apfel'], gap: 'lieber', gapHint: 'gern, comparative', grammar: 'de.g.komparation' }
+    ],
+    dialogue: [
+      { who: 'Ärztin', l2: 'Guten Tag, Herr Lang. Was fehlt Ihnen?', l1: 'Good day, Mr Lang. What is the matter?' },
+      { who: 'Herr Lang', l2: 'Ich habe seit drei Tagen Kopfschmerzen und bin immer müde.', l1: 'I have had a headache for three days and am always tired.' },
+      { who: 'Ärztin', l2: 'Haben Sie auch Fieber? Tut der Hals weh?', l1: 'Do you also have a temperature? Does your throat hurt?' },
+      { who: 'Herr Lang', l2: 'Der Hals nicht, aber gestern war das Fieber höher als heute.', l1: 'Not my throat, but yesterday the fever was higher than today.' },
+      { who: 'Ärztin', l2: 'Das ist eine Grippe. Sie müssen im Bett bleiben und viel trinken.', l1: 'It is flu. You must stay in bed and drink a lot.' },
+      { who: 'Herr Lang', l2: 'Brauche ich ein Medikament?', l1: 'Do I need medicine?' },
+      { who: 'Ärztin', l2: 'Ich schreibe Ihnen ein Rezept. Die Tabletten bekommen Sie in der Apotheke.', l1: 'I will write you a prescription. You get the tablets at the pharmacy.' },
+      { who: 'Herr Lang', l2: 'Danke. Hoffentlich geht es mir morgen besser.', l1: 'Thank you. I hope I will feel better tomorrow.' }
+    ]
+  },
+  {
+    id: 'de.a2.07',
+    level: 'A2',
+    title: 'Work and study: all the modal verbs',
+    intro: 'Talk about jobs, studies and rules. You complete the set of modal verbs with dürfen, sollen and mögen, learn their simple past (konnte, musste, wollte …), which is used even in speech, and meet werden for becoming and the future.',
+    grammar: [
+      {
+        id: 'de.g.modalverben-2',
+        title: 'dürfen, sollen, mögen and the full modal system',
+        body: '| | dürfen (may) | sollen (should, is supposed to) | mögen (to like) |\n|---|---|---|---|\n| ich | darf | soll | mag |\n| du | darfst | sollst | magst |\n| er / sie / es | darf | soll | mag |\n| wir | dürfen | sollen | mögen |\n| ihr | dürft | sollt | mögt |\n| sie / Sie | dürfen | sollen | mögen |\n\n- **dürfen** = permission: **Darf ich hier parken?** **nicht dürfen** = must not: **Hier darf man nicht rauchen.**\n- **sollen** = an instruction from someone else, advice, or a plan: **Der Arzt sagt, ich soll mehr schlafen. Soll ich dir helfen?** (Shall I help you?)\n- **mögen** = to like, used with a noun or person: **Ich mag Kaffee. Magst du ihn?** With a verb use **gern**: *Ich trinke gern Kaffee*. **möchten** is historically its Konjunktiv.\n- **müssen** = necessity, **können** = ability or possibility, **wollen** = intention.\n\n> **nicht müssen** (need not) and **nicht dürfen** (must not) are the pair English learners mix up: **Du musst nicht kommen** = you do not have to; **Du darfst nicht kommen** = you are not allowed to.'
+      },
+      {
+        id: 'de.g.modalverben-praeteritum',
+        title: 'The simple past of the modal verbs',
+        body: 'Like **war** and **hatte**, the modal verbs are used in the Präteritum even in conversation. They drop the umlaut and add **-te** endings.\n\n| | können | müssen | dürfen | sollen | wollen | mögen |\n|---|---|---|---|---|---|---|\n| ich / er | konnte | musste | durfte | sollte | wollte | mochte |\n| du | konntest | musstest | durftest | solltest | wolltest | mochtest |\n| wir / sie | konnten | mussten | durften | sollten | wollten | mochten |\n| ihr | konntet | musstet | durftet | solltet | wolltet | mochtet |\n\n**Ich konnte gestern nicht kommen. Früher musste ich um sechs aufstehen. Als Kind durfte ich nicht lange fernsehen. Ich wollte Arzt werden.**\n\n**werden** (to become) is irregular: **ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden**; Präteritum **wurde**, Partizip II **ist geworden**. **Ich werde Lehrer** = I am going to be a teacher. **werden** + infinitive is also the future tense: **Ich werde morgen anrufen** — though German mostly uses the present with a time word: *Ich rufe morgen an.*'
+      }
+    ],
+    items: [
+      { id: 'de.duerfen', l2: 'dürfen', l1: 'may; to be allowed to', pos: 'v', forms: { 'ich': 'darf', 'du': 'darfst', 'er/sie/es': 'darf', 'wir': 'dürfen', 'ihr': 'dürft', 'sie/Sie': 'dürfen', 'Präteritum': 'durfte' }, formsTitle: 'Präsens', note: 'nicht dürfen = must not. Darf ich? = May I? Was darf es sein? = What can I get you? (in shops).' },
+      { id: 'de.sollen', l2: 'sollen', l1: 'should; to be supposed to', pos: 'v', forms: { 'ich': 'soll', 'du': 'sollst', 'er/sie/es': 'soll', 'wir': 'sollen', 'ihr': 'sollt', 'sie/Sie': 'sollen', 'Präteritum': 'sollte' }, formsTitle: 'Präsens', note: 'Reports an instruction or asks for one: Soll ich das Fenster öffnen? sollte (Konjunktiv) = ought to, advice.' },
+      { id: 'de.moegen', l2: 'mögen', l1: 'to like (a person or thing)', pos: 'v', forms: { 'ich': 'mag', 'du': 'magst', 'er/sie/es': 'mag', 'wir': 'mögen', 'ihr': 'mögt', 'sie/Sie': 'mögen', 'Präteritum': 'mochte', 'Partizip II': 'gemocht' }, formsTitle: 'Präsens', note: 'Ich mag dich = I like you. With activities use gern + verb. möchten (would like) is its Konjunktiv II.' },
+      { id: 'de.beruf', l2: 'der Beruf', l1: 'the profession; the occupation', pos: 'n', gender: 'm', forms: { 'Plural': 'die Berufe', 'Genitiv': 'des Berufs' }, note: 'Was sind Sie von Beruf? = What do you do? Note: no article before the job: Ich bin Lehrerin.' },
+      { id: 'de.firma', l2: 'die Firma', l1: 'the company; the firm', pos: 'n', gender: 'f', forms: { 'Plural': 'die Firmen' }, note: 'Latin plural Firmen. Larger: das Unternehmen; der Betrieb = business, plant.' },
+      { id: 'de.chef', l2: 'der Chef', l1: 'the boss', pos: 'n', gender: 'm', forms: { 'Plural': 'die Chefs', 'feminine': 'die Chefin, die Chefinnen' }, note: 'False friend: not the cook (der Koch). Pronounced "scheff".' },
+      { id: 'de.kollege', l2: 'der Kollege', l1: 'the colleague (male)', pos: 'n', gender: 'm', forms: { 'Plural': 'die Kollegen', 'Akkusativ/Dativ/Genitiv': 'den/dem/des Kollegen' }, note: 'Weak (n-declension) noun: all forms except the nominative singular end in -n. In Austria also used for friends.' },
+      { id: 'de.kollegin', l2: 'die Kollegin', l1: 'the colleague (female)', pos: 'n', gender: 'f', forms: { 'Plural': 'die Kolleginnen' } },
+      { id: 'de.buero', l2: 'das Büro', l1: 'the office', pos: 'n', gender: 'n', forms: { 'Plural': 'die Büros' }, note: 'im Büro = at the office; ins Büro gehen. Stress on the last syllable.' },
+      { id: 'de.universitaet', l2: 'die Universität', l1: 'the university', pos: 'n', gender: 'f', forms: { 'Plural': 'die Universitäten' }, alt2: ['die Uni'], note: 'Usually shortened to die Uni: an der Uni studieren. A Fachhochschule is a university of applied sciences.' },
+      { id: 'de.student', l2: 'der Student', l1: 'the student (university, male)', pos: 'n', gender: 'm', forms: { 'Plural': 'die Studenten', 'Akkusativ/Dativ/Genitiv': 'den/dem/des Studenten', 'feminine': 'die Studentin, die Studentinnen' }, note: 'Weak noun (-en in all other cases). School pupils are Schüler, not Studenten.' },
+      { id: 'de.pruefung', l2: 'die Prüfung', l1: 'the exam; the test', pos: 'n', gender: 'f', forms: { 'Plural': 'die Prüfungen' }, note: 'eine Prüfung machen / bestehen / nicht bestehen (to take / pass / fail). Also die Klausur (written university exam).' },
+      { id: 'de.bestehen', l2: 'bestehen', l1: 'to pass (an exam); to exist; to consist (of)', pos: 'v', forms: { 'ich': 'bestehe', 'er/sie/es': 'besteht', 'Partizip II': 'bestanden', 'Präteritum': 'bestand' }, formsTitle: 'Formen (inseparable, strong)', note: 'die Prüfung bestehen = to pass; bestehen aus + D = to consist of; bestehen auf + D = to insist on.' },
+      { id: 'de.verdienen', l2: 'verdienen', l1: 'to earn; to deserve', pos: 'v', forms: { 'ich': 'verdiene', 'du': 'verdienst', 'er/sie/es': 'verdient', 'Partizip II': 'verdient' }, formsTitle: 'Formen (inseparable)', note: 'Geld verdienen = to earn money; Das hast du verdient = You deserved that.' },
+      { id: 'de.geld', l2: 'das Geld', l1: 'the money', pos: 'n', gender: 'n', forms: { 'Genitiv': 'des Geldes' }, note: 'No plural in the ordinary sense. Bargeld = cash; Germany is still a cash-loving country.' },
+      { id: 'de.stelle', l2: 'die Stelle', l1: 'the job; the position; the place (spot)', pos: 'n', gender: 'f', forms: { 'Plural': 'die Stellen' }, note: 'eine Stelle suchen / finden. an deiner Stelle = in your place, if I were you. Also der Job (colloquial), der Arbeitsplatz.' },
+      { id: 'de.lehrer', l2: 'der Lehrer', l1: 'the teacher (male)', pos: 'n', gender: 'm', forms: { 'Plural': 'die Lehrer', 'feminine': 'die Lehrerin, die Lehrerinnen' }, note: 'Nouns in -er for people do not change in the plural: der Lehrer, die Lehrer.' },
+      { id: 'de.frueher', l2: 'früher', l1: 'formerly; in the past; earlier', pos: 'adv', note: 'Früher war alles besser = Things used to be better. Also comparative of früh (early).' },
+      { id: 'de.werden', l2: 'werden', l1: 'to become; will (future auxiliary)', pos: 'v', forms: { 'ich': 'werde', 'du': 'wirst', 'er/sie/es': 'wird', 'wir': 'werden', 'ihr': 'werdet', 'sie/Sie': 'werden', 'Präteritum': 'wurde', 'Partizip II': 'ist geworden' }, formsTitle: 'Präsens', note: 'Irregular. Ich werde Arzt = I am going to be a doctor (no article). Also forms the future and the passive.' },
+      { id: 'de.schule', l2: 'die Schule', l1: 'the school', pos: 'n', gender: 'f', forms: { 'Plural': 'die Schulen' }, note: 'in die Schule gehen / zur Schule gehen. Types: Grundschule, Gymnasium, Realschule, Gesamtschule.' },
+      { id: 'de.kurs', l2: 'der Kurs', l1: 'the course (class); the exchange rate', pos: 'n', gender: 'm', forms: { 'Plural': 'die Kurse', 'Genitiv': 'des Kurses' }, note: 'ein Deutschkurs; einen Kurs machen / besuchen.' },
+      { id: 'de.ingenieur', l2: 'der Ingenieur', l1: 'the engineer', pos: 'n', gender: 'm', forms: { 'Plural': 'die Ingenieure', 'feminine': 'die Ingenieurin' }, note: 'French pronunciation: in-schen-JÖR. A mechanic or technician is der Mechaniker / der Techniker.' }
+    ],
+    sentences: [
+      { id: 'de.a2.07.s01', l2: 'Was bist du von Beruf? – Ich bin Lehrerin.', l1: 'What do you do for a living? – I am a teacher.', alt1: ["What's your job? – I'm a teacher."], words: ['de.beruf', 'de.lehrer'], gap: 'Beruf', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s02', l2: 'Darf ich hier rauchen? – Nein, hier dürfen Sie nicht rauchen.', l1: 'May I smoke here? – No, you are not allowed to smoke here.', alt1: ["Can I smoke here? – No, you mustn't smoke here."], words: ['de.duerfen', 'de.nicht'], gap: 'dürfen', gapHint: 'dürfen, Sie', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s03', l2: 'Du sollst deinen Chef anrufen.', l1: 'You are supposed to call your boss.', alt1: ["You're meant to phone your boss."], words: ['de.sollen', 'de.chef', 'de.anrufen'], gap: 'sollst', gapHint: 'sollen, du', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s04', l2: 'Ich mag meine Kollegen sehr.', l1: 'I like my colleagues very much.', alt1: ['I really like my co-workers.'], words: ['de.moegen', 'de.kollege'], gap: 'mag', gapHint: 'mögen, ich', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s05', l2: 'Früher musste ich jeden Tag um sechs aufstehen.', l1: 'I used to have to get up at six every day.', alt1: ['In the past I had to get up at six every day.'], words: ['de.frueher', 'de.muessen', 'de.aufstehen'], gap: 'musste', gapHint: 'müssen, Präteritum', grammar: 'de.g.modalverben-praeteritum' },
+      { id: 'de.a2.07.s06', l2: 'Ich wollte Arzt werden, aber ich habe Informatik studiert.', l1: 'I wanted to become a doctor, but I studied computer science.', words: ['de.wollen', 'de.arzt', 'de.werden', 'de.studieren'], gap: 'wollte', gapHint: 'wollen, Präteritum', grammar: 'de.g.modalverben-praeteritum' },
+      { id: 'de.a2.07.s07', l2: 'Sie konnte gestern nicht kommen, sie hatte einen Termin.', l1: 'She could not come yesterday, she had an appointment.', alt1: ["She couldn't come yesterday because she had an appointment."], words: ['de.koennen', 'de.termin', 'de.gestern'], gap: 'konnte', gapHint: 'können, Präteritum', grammar: 'de.g.modalverben-praeteritum' },
+      { id: 'de.a2.07.s08', l2: 'Er arbeitet in einer kleinen Firma in Stuttgart.', l1: 'He works in a small company in Stuttgart.', words: ['de.arbeiten', 'de.firma'], gap: 'Firma' },
+      { id: 'de.a2.07.s09', l2: 'Hast du die Prüfung bestanden? – Ja, mit einer Zwei.', l1: 'Did you pass the exam? – Yes, with a B.', alt1: ['Did you pass the test? – Yes, with a grade of two.'], words: ['de.pruefung', 'de.bestehen'], gap: 'bestanden', gapHint: 'bestehen, Partizip II' },
+      { id: 'de.a2.07.s10', l2: 'Wie viel verdient ein Ingenieur in der Schweiz?', l1: 'How much does an engineer earn in Switzerland?', words: ['de.wie-viel', 'de.verdienen', 'de.ingenieur', 'de.schweiz'], gap: 'verdient' },
+      { id: 'de.a2.07.s11', l2: 'Ich suche eine neue Stelle, mein Büro ist zu weit weg.', l1: 'I am looking for a new job, my office is too far away.', words: ['de.suchen', 'de.stelle', 'de.buero'], gap: 'Stelle' },
+      { id: 'de.a2.07.s12', l2: 'Die Studenten müssen vor der Prüfung viel lernen.', l1: 'The students have to study a lot before the exam.', words: ['de.student', 'de.muessen', 'de.pruefung', 'de.lernen'], gap: 'Studenten' },
+      { id: 'de.a2.07.s13', l2: 'Was möchtest du werden? – Ich werde Lehrer.', l1: 'What do you want to be? – I am going to be a teacher.', alt1: ["What would you like to become? – I'll be a teacher."], words: ['de.werden', 'de.moechten', 'de.lehrer'], gap: 'werde', gapHint: 'werden, ich', grammar: 'de.g.modalverben-praeteritum' },
+      { id: 'de.a2.07.s14', l2: 'Er studiert Medizin an der Universität Heidelberg.', l1: 'He is studying medicine at Heidelberg University.', words: ['de.studieren', 'de.universitaet'], gap: 'Universität' },
+      { id: 'de.a2.07.s15', l2: 'Als Kind durfte ich nicht lange fernsehen.', l1: 'As a child I was not allowed to watch TV for long.', words: ['de.duerfen', 'de.kind', 'de.fernsehen', 'de.lange'], gap: 'durfte', gapHint: 'dürfen, Präteritum', grammar: 'de.g.modalverben-praeteritum' },
+      { id: 'de.a2.07.s16', l2: 'Sollen wir den Deutschkurs zusammen machen?', l1: 'Shall we do the German course together?', words: ['de.sollen', 'de.kurs', 'de.machen'], gap: 'Sollen', gapHint: 'sollen, wir: shall we?', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s17', l2: 'Magst du deine Arbeit? – Ja, aber ich verdiene nicht viel Geld.', l1: 'Do you like your work? – Yes, but I do not earn much money.', words: ['de.moegen', 'de.arbeit', 'de.verdienen', 'de.geld'], gap: 'Magst', gapHint: 'mögen, du', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s18', l2: 'Die Chefin sagt, wir sollen morgen früher kommen.', l1: 'The boss says we are to come earlier tomorrow.', alt1: ['The boss says we should come in earlier tomorrow.'], words: ['de.chef', 'de.sagen', 'de.sollen', 'de.frueher'], gap: 'sollen', gapHint: 'instruction from someone else', grammar: 'de.g.modalverben-2' },
+      { id: 'de.a2.07.s19', l2: 'Meine Kollegin wollte nach der Schule nicht studieren, sie wollte Geld verdienen.', l1: 'My colleague did not want to go to university after school, she wanted to earn money.', words: ['de.kollegin', 'de.schule', 'de.wollen', 'de.geld'], gap: 'wollte', grammar: 'de.g.modalverben-praeteritum' },
+      { id: 'de.a2.07.s20', l2: 'Du musst nicht kommen, aber du darfst.', l1: 'You do not have to come, but you may.', alt1: ["You needn't come, but you're welcome to."], words: ['de.muessen', 'de.duerfen', 'de.kommen'], gap: 'darfst', gapHint: 'dürfen, du', grammar: 'de.g.modalverben-2' }
+    ],
+    dialogue: [
+      { who: 'Frau Vogel', l2: 'Herr Demir, Sie haben Ihre Prüfung bestanden. Herzlichen Glückwunsch!', l1: 'Mr Demir, you have passed your exam. Congratulations!' },
+      { who: 'Herr Demir', l2: 'Danke! Ich musste sehr viel lernen. Darf ich jetzt in der Firma anfangen?', l1: 'Thank you! I had to study a great deal. May I start at the company now?' },
+      { who: 'Frau Vogel', l2: 'Ja, ab Montag. Sie sollen zuerst zwei Wochen im Büro in Linz arbeiten.', l1: 'Yes, from Monday. You are to work in the office in Linz for the first two weeks.' },
+      { who: 'Herr Demir', l2: 'Gern. Und wie viel verdiene ich am Anfang?', l1: 'Gladly. And how much will I earn at the start?' },
+      { who: 'Frau Vogel', l2: 'Das steht im Vertrag. Als Ingenieur verdienen Sie bei uns gut.', l1: 'That is in the contract. As an engineer you earn well with us.' },
+      { who: 'Herr Demir', l2: 'Ich wollte eigentlich Lehrer werden, aber die Technik mag ich mehr.', l1: 'I actually wanted to become a teacher, but I like technology more.' },
+      { who: 'Frau Vogel', l2: 'Dann sind Sie bei uns richtig. Ihre Kollegen freuen sich schon.', l1: 'Then you are in the right place with us. Your colleagues are already looking forward to it.' }
+    ]
+  },
+  {
+    id: 'de.a2.08',
+    level: 'A2',
+    title: 'Feelings, reflexive verbs and the imperative',
+    intro: 'Say how you feel, arrange to meet and tell people what to do. Many everyday German verbs are reflexive (sich freuen, sich treffen), and the imperative has three forms, one for each word for you.',
+    grammar: [
+      {
+        id: 'de.g.reflexiv',
+        title: 'Reflexive verbs',
+        body: 'A reflexive verb carries a pronoun referring back to the subject. Many German reflexives are not reflexive in English: **sich freuen** (to be glad), **sich treffen** (to meet), **sich erinnern** (to remember), **sich beeilen** (to hurry).\n\n| | accusative | dative |\n|---|---|---|\n| ich | mich | mir |\n| du | dich | dir |\n| er / sie / es | sich | sich |\n| wir | uns | uns |\n| ihr | euch | euch |\n| sie / Sie | sich | sich |\n\nThe pronoun is **accusative** unless there is another direct object; then it is **dative**: **Ich wasche mich** but **Ich wasche mir die Hände**; **Ich ziehe mich an** but **Ich ziehe mir die Jacke an**. Only **mich/mir** and **dich/dir** differ.\n\nThe pronoun comes right after the verb (or after a pronoun subject in questions): **Freust du dich? Wir treffen uns um acht.** In the Perfekt all reflexives take **haben**: **Ich habe mich gefreut.**\n\nMany reflexives have a fixed preposition: **sich freuen auf** + A (look forward to), **sich freuen über** + A (be glad about), **sich interessieren für** + A, **sich erinnern an** + A, **sich ärgern über** + A, **sich kümmern um** + A, **Angst haben vor** + D.'
+      },
+      {
+        id: 'de.g.imperativ',
+        title: 'The imperative',
+        body: 'There is one imperative for each word for *you*.\n\n| | kommen | nehmen | fahren | sein | haben |\n|---|---|---|---|---|---|\n| du | Komm! | Nimm! | Fahr! | Sei! | Hab! |\n| ihr | Kommt! | Nehmt! | Fahrt! | Seid! | Habt! |\n| Sie | Kommen Sie! | Nehmen Sie! | Fahren Sie! | Seien Sie! | Haben Sie! |\n\n- **du**: the stem without -st and without a pronoun. Verbs with **e → i/ie** keep the change (**gib! iss! lies! sprich! hilf!**); verbs with **a → ä** do **not** (**fahr! schlaf!**). Stems in -t, -d, -ig add -e: **arbeite! warte! entschuldige!**\n- **ihr**: the normal ihr-form without the pronoun.\n- **Sie**: infinitive + **Sie**.\n- Separable prefixes go to the end: **Steh auf! Zieh dich an! Rufen Sie mich an!**\n- Reflexive pronouns follow: **Setz dich! Setzt euch! Setzen Sie sich!**\n\nSoften with **bitte, mal, doch**: **Komm doch mal vorbei!** Written notices use the infinitive: *Bitte nicht rauchen.*'
+      }
+    ],
+    items: [
+      { id: 'de.sich-freuen', l2: 'sich freuen', l1: 'to be glad; to be pleased', pos: 'v', forms: { 'ich': 'freue mich', 'du': 'freust dich', 'er/sie/es': 'freut sich', 'wir': 'freuen uns', 'ihr': 'freut euch', 'Partizip II': 'hat sich gefreut' }, formsTitle: 'Präsens (reflexive)', note: 'sich freuen auf + A = to look forward to; sich freuen über + A = to be pleased about. Freut mich! = Pleased to meet you.' },
+      { id: 'de.sich-interessieren', l2: 'sich interessieren', l1: 'to be interested', pos: 'v', forms: { 'ich': 'interessiere mich', 'du': 'interessierst dich', 'er/sie/es': 'interessiert sich', 'Partizip II': 'hat sich interessiert' }, formsTitle: 'Präsens (reflexive)', note: 'sich interessieren für + A: Ich interessiere mich für Geschichte.' },
+      { id: 'de.sich-treffen', l2: 'sich treffen', l1: 'to meet up (with each other)', pos: 'v', forms: { 'wir': 'treffen uns', 'ihr': 'trefft euch', 'sie': 'treffen sich', 'Partizip II': 'haben sich getroffen' }, formsTitle: 'Präsens (reflexive)', note: 'Wir treffen uns um acht. sich treffen mit + D = to meet with someone.' },
+      { id: 'de.sich-waschen', l2: 'sich waschen', l1: 'to wash (oneself)', pos: 'v', forms: { 'ich': 'wasche mich', 'du': 'wäschst dich', 'er/sie/es': 'wäscht sich', 'Imperativ du': 'wasch dich!', 'Partizip II': 'hat sich gewaschen' }, formsTitle: 'Präsens (reflexive, a → ä)', note: 'With a body part the pronoun becomes dative: Ich wasche mir die Hände.' },
+      { id: 'de.sich-anziehen', l2: 'sich anziehen', l1: 'to get dressed; to put on (clothes)', pos: 'v', forms: { 'ich': 'ziehe mich an', 'du': 'ziehst dich an', 'er/sie/es': 'zieht sich an', 'Imperativ du': 'zieh dich an!', 'Partizip II': 'hat sich angezogen' }, formsTitle: 'Präsens (reflexive, separable)', note: 'Ich ziehe mir eine Jacke an = I put on a jacket (dative). Opposite: sich ausziehen; sich umziehen = to change clothes.' },
+      { id: 'de.sich-erinnern', l2: 'sich erinnern', l1: 'to remember', pos: 'v', forms: { 'ich': 'erinnere mich', 'du': 'erinnerst dich', 'er/sie/es': 'erinnert sich', 'Partizip II': 'hat sich erinnert' }, formsTitle: 'Präsens (reflexive)', note: 'sich erinnern an + A: Erinnerst du dich an mich? Non-reflexive jemanden erinnern an = to remind someone of.' },
+      { id: 'de.sich-aergern', l2: 'sich ärgern', l1: 'to be annoyed; to get angry', pos: 'v', forms: { 'ich': 'ärgere mich', 'du': 'ärgerst dich', 'er/sie/es': 'ärgert sich', 'Imperativ du': 'ärgere dich nicht!', 'Partizip II': 'hat sich geärgert' }, formsTitle: 'Präsens (reflexive)', note: 'sich ärgern über + A. Non-reflexive: jemanden ärgern = to annoy someone.' },
+      { id: 'de.sich-beeilen', l2: 'sich beeilen', l1: 'to hurry (up)', pos: 'v', forms: { 'ich': 'beeile mich', 'du': 'beeilst dich', 'Imperativ du': 'beeil dich!', 'Imperativ Sie': 'beeilen Sie sich!', 'Partizip II': 'hat sich beeilt' }, formsTitle: 'Präsens (reflexive)', note: 'Always reflexive. Beeil dich! = Hurry up!' },
+      { id: 'de.sich-fuehlen', l2: 'sich fühlen', l1: 'to feel (well, ill, happy)', pos: 'v', forms: { 'ich': 'fühle mich', 'du': 'fühlst dich', 'er/sie/es': 'fühlt sich', 'Partizip II': 'hat sich gefühlt' }, formsTitle: 'Präsens (reflexive)', note: 'Wie fühlst du dich? = How do you feel? Ich fühle mich wohl / krank / müde.' },
+      { id: 'de.sich-setzen', l2: 'sich setzen', l1: 'to sit down', pos: 'v', forms: { 'ich': 'setze mich', 'du': 'setzt dich', 'Imperativ du': 'setz dich!', 'Imperativ Sie': 'setzen Sie sich!', 'Partizip II': 'hat sich gesetzt' }, formsTitle: 'Präsens (reflexive)', note: 'Movement: sich setzen auf/an + accusative (Ich setze mich auf den Stuhl); then sitzen + dative.' },
+      { id: 'de.sich-ausruhen', l2: 'sich ausruhen', l1: 'to rest; to have a rest', pos: 'v', forms: { 'ich': 'ruhe mich aus', 'du': 'ruhst dich aus', 'Imperativ du': 'ruh dich aus!', 'Partizip II': 'hat sich ausgeruht' }, formsTitle: 'Präsens (reflexive, separable)' },
+      { id: 'de.spass', l2: 'der Spaß', l1: 'the fun; the joke', pos: 'n', gender: 'm', forms: { 'Plural': 'die Späße', 'Genitiv': 'des Spaßes' }, note: 'Spaß machen = to be fun (Das macht Spaß); Viel Spaß! = Have fun! Austria: der Spass is also spelled with ß.' },
+      { id: 'de.lust', l2: 'die Lust', l1: 'the desire; the inclination', pos: 'n', gender: 'f', note: 'Lust haben auf + A / zu + infinitive = to feel like: Hast du Lust auf ein Eis? Ich habe keine Lust. Not sexual in this use.' },
+      { id: 'de.angst', l2: 'die Angst', l1: 'the fear; the anxiety', pos: 'n', gender: 'f', forms: { 'Plural': 'die Ängste' }, note: 'Angst haben vor + D = to be afraid of: Ich habe Angst vor Hunden. Keine Angst! = Don\'t worry!' },
+      { id: 'de.gefuehl', l2: 'das Gefühl', l1: 'the feeling', pos: 'n', gender: 'n', forms: { 'Plural': 'die Gefühle', 'Genitiv': 'des Gefühls' }, note: 'Ich habe das Gefühl, dass … = I have the feeling that …' },
+      { id: 'de.gluecklich', l2: 'glücklich', l1: 'happy', pos: 'adj', forms: { 'Komparativ': 'glücklicher', 'Superlativ': 'am glücklichsten' }, note: 'das Glück = luck, happiness; Viel Glück! = Good luck! zufrieden = content, satisfied.' },
+      { id: 'de.traurig', l2: 'traurig', l1: 'sad', pos: 'adj', forms: { 'Komparativ': 'trauriger', 'Superlativ': 'am traurigsten' } },
+      { id: 'de.nervoes', l2: 'nervös', l1: 'nervous', pos: 'adj', note: 'Stress on the second syllable: ner-VÖS. aufgeregt = excited, nervous (before an event).' },
+      { id: 'de.wuetend', l2: 'wütend', l1: 'furious; angry', pos: 'adj', note: 'Stronger than sauer (colloquial: annoyed, cross) and böse (angry, also "evil").' },
+      { id: 'de.ruhig', l2: 'ruhig', l1: 'calm; quiet', pos: 'adj', note: 'Also a particle meaning "go ahead": Du kannst ruhig kommen. die Ruhe = peace, quiet.' },
+      { id: 'de.warten', l2: 'warten', l1: 'to wait', pos: 'v', forms: { 'ich': 'warte', 'du': 'wartest', 'er/sie/es': 'wartet', 'Imperativ du': 'warte!', 'Partizip II': 'gewartet' }, formsTitle: 'Formen', note: 'warten auf + A = to wait for: Ich warte auf den Bus.' },
+      { id: 'de.bitten', l2: 'bitten', l1: 'to ask (for something); to request', pos: 'v', forms: { 'ich': 'bitte', 'du': 'bittest', 'er/sie/es': 'bittet', 'Partizip II': 'gebeten', 'Präteritum': 'bat' }, formsTitle: 'Formen (strong)', note: 'jemanden um etwas bitten (accusative person, um + A). Asking a question is fragen.' }
+    ],
+    sentences: [
+      { id: 'de.a2.08.s01', l2: 'Ich freue mich auf das Wochenende.', l1: 'I am looking forward to the weekend.', alt1: ["I can't wait for the weekend."], words: ['de.sich-freuen', 'de.wochenende', 'de.auf'], gap: 'mich', gapHint: 'reflexive pronoun, ich', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s02', l2: 'Interessierst du dich für Musik?', l1: 'Are you interested in music?', words: ['de.sich-interessieren', 'de.musik'], gap: 'dich', gapHint: 'reflexive pronoun, du', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s03', l2: 'Wir treffen uns um acht vor dem Kino.', l1: 'We are meeting at eight in front of the cinema.', alt1: ["We'll meet at eight outside the cinema."], words: ['de.sich-treffen', 'de.vor', 'de.kino'], gap: 'uns', gapHint: 'reflexive pronoun, wir', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s04', l2: 'Wasch dir bitte die Hände!', l1: 'Please wash your hands!', words: ['de.sich-waschen', 'de.hand'], gap: 'dir', gapHint: 'dative reflexive: there is a direct object', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s05', l2: 'Zieh dich warm an, es ist kalt.', l1: 'Dress warmly, it is cold.', alt1: ["Put on something warm, it's cold."], words: ['de.sich-anziehen', 'de.warm', 'de.kalt'], gap: 'an', gapHint: 'separable prefix at the end', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s06', l2: 'Erinnerst du dich an unseren Urlaub in Österreich?', l1: 'Do you remember our holiday in Austria?', words: ['de.sich-erinnern', 'de.urlaub', 'de.unser'], gap: 'Erinnerst', gapHint: 'sich erinnern, du', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s07', l2: 'Ärgere dich nicht, das ist nicht so wichtig.', l1: 'Do not get annoyed, it is not that important.', alt1: ["Don't be upset, it's not so important."], words: ['de.sich-aergern', 'de.wichtig'], gap: 'Ärgere', gapHint: 'imperative du, stem in -er adds -e', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s08', l2: 'Beeil dich, der Zug fährt in fünf Minuten!', l1: 'Hurry up, the train leaves in five minutes!', words: ['de.sich-beeilen', 'de.zug', 'de.fahren'], gap: 'Beeil', gapHint: 'imperative du', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s09', l2: 'Wie fühlst du dich? – Ich fühle mich heute viel besser.', l1: 'How do you feel? – I feel much better today.', alt1: ['How are you feeling? – Much better today.'], words: ['de.sich-fuehlen', 'de.besser', 'de.heute'], gap: 'fühle', gapHint: 'sich fühlen, ich', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s10', l2: 'Setzen Sie sich bitte!', l1: 'Please sit down!', alt1: ['Please take a seat!'], words: ['de.sich-setzen', 'de.bitte'], gap: 'Setzen', gapHint: 'imperative Sie', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s11', l2: 'Ich bin müde. Ich ruhe mich eine Stunde aus.', l1: 'I am tired. I am going to rest for an hour.', alt1: ["I'm tired. I'll have an hour's rest."], words: ['de.muede', 'de.sich-ausruhen'], gap: 'aus', gapHint: 'separable prefix', grammar: 'de.g.reflexiv' },
+      { id: 'de.a2.08.s12', l2: 'Hast du Lust auf ein Eis? – Ja, gern!', l1: 'Do you feel like an ice cream? – Yes, I would love one!', alt1: ['Fancy an ice cream? – Yes please!'], words: ['de.lust', 'de.haben', 'de.gern'], gap: 'Lust' },
+      { id: 'de.a2.08.s13', l2: 'Das Kind hat Angst vor dem Hund.', l1: 'The child is afraid of the dog.', alt1: ['The child is scared of the dog.'], words: ['de.angst', 'de.kind', 'de.vor'], gap: 'Angst' },
+      { id: 'de.a2.08.s14', l2: 'Wir hatten viel Spaß auf der Party.', l1: 'We had a lot of fun at the party.', words: ['de.spass', 'de.party', 'de.viel'], gap: 'Spaß' },
+      { id: 'de.a2.08.s15', l2: 'Sei nicht traurig, morgen ist alles besser.', l1: 'Do not be sad, tomorrow everything will be better.', alt1: ["Don't be sad, things will be better tomorrow."], words: ['de.sein', 'de.traurig', 'de.besser'], gap: 'Sei', gapHint: 'sein, imperative du', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s16', l2: 'Er ist nervös, weil er morgen eine Prüfung hat.', l1: 'He is nervous because he has an exam tomorrow.', words: ['de.nervoes', 'de.weil', 'de.pruefung'], gap: 'nervös', grammar: 'de.g.nebensatz' },
+      { id: 'de.a2.08.s17', l2: 'Warte bitte hier, ich komme gleich.', l1: 'Please wait here, I will be right back.', alt1: ["Wait here please, I'll be there in a moment."], words: ['de.warten', 'de.kommen'], gap: 'Warte', gapHint: 'imperative du, stem in -t adds -e', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s18', l2: 'Bleibt ruhig und wartet auf mich!', l1: 'Stay calm and wait for me!', words: ['de.bleiben', 'de.ruhig', 'de.warten'], gap: 'wartet', gapHint: 'imperative ihr', grammar: 'de.g.imperativ' },
+      { id: 'de.a2.08.s19', l2: 'Sie war wütend, aber jetzt ist sie wieder glücklich.', l1: 'She was furious, but now she is happy again.', words: ['de.wuetend', 'de.gluecklich', 'de.jetzt'], gap: 'glücklich' },
+      { id: 'de.a2.08.s20', l2: 'Ich habe ein gutes Gefühl. Darf ich dich um etwas bitten?', l1: 'I have a good feeling. May I ask you for something?', alt1: ['I have a good feeling about this. Can I ask you a favour?'], words: ['de.gefuehl', 'de.bitten', 'de.duerfen'], gap: 'bitten', gapHint: 'infinitive at the end' }
+    ],
+    dialogue: [
+      { who: 'Hanna', l2: 'Hey Jonas, hast du Lust, dich am Samstag mit uns zu treffen?', l1: 'Hey Jonas, do you feel like meeting up with us on Saturday?' },
+      { who: 'Jonas', l2: 'Gern! Ich freue mich schon. Wann und wo?', l1: 'Gladly! I am looking forward to it already. When and where?' },
+      { who: 'Hanna', l2: 'Um sieben vor dem Rathaus. Wir gehen zusammen essen.', l1: 'At seven in front of the town hall. We are going out to eat together.' },
+      { who: 'Jonas', l2: 'Super. Erinnerst du dich an das Restaurant am Fluss? Das war toll.', l1: 'Great. Do you remember the restaurant by the river? That was fantastic.' },
+      { who: 'Hanna', l2: 'Ja, genau dahin gehen wir. Aber beeil dich, wir warten nicht lange!', l1: 'Yes, that is exactly where we are going. But hurry, we will not wait long!' },
+      { who: 'Jonas', l2: 'Keine Angst, ich bin pünktlich. Zieh dich warm an, es wird kalt am Abend.', l1: 'Do not worry, I will be on time. Dress warmly, it gets cold in the evening.' },
+      { who: 'Hanna', l2: 'Mach ich. Bis Samstag!', l1: 'Will do. See you Saturday!' }
+    ]
+  }
+]);
