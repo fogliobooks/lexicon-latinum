@@ -1,7 +1,7 @@
 /* Sermo — app shell, views and the session runner. Vanilla JS, hash routing. */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-12-04.2';
+  const APP_BUILD = '2026-12-19.1';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = MD.esc;
@@ -103,7 +103,6 @@
     view.innerHTML = `<div class="wrap fade"><div class="mast">${BIRD}<div class="title">Sermo</div><div class="sub">Five languages, one quiet method.</div><div class="rulebar"></div></div>
       ${active ? `<p style="text-align:center;margin:14px 0 4px"><a class="btn primary" href="#/c/${active[0].code}" style="--acc:${dark ? active[0].accentDark : active[0].accent}">Continue ${esc(active[0].name)}</a></p>` : ''}
       <ul class="contents">${rows}</ul>
-      <p class="home-note">Short lessons you can run straight through. Every word scheduled by spaced repetition, real voices, honest progress. No points, no streaks to lose.</p>
       <p class="small muted" style="text-align:center;margin-top:18px"><a href="#/about">About, sources and credits</a> · <a href="#/settings">Settings</a></p></div>`;
   }
 
@@ -115,30 +114,25 @@
     const levels = C.levels.map(l => {
       const units = C.unitsByLevel[l.id] || []; if (!units.length) return '';
       const rows = units.map(u => {
-        const m = unitMastery(C, P, u); const pu = P.units[u.id] || {};
-        const due = u.items.filter(it => FSRS.isDue(P.cards[Gen.keyItem(it.id)])).length + u.sentences.filter(s => FSRS.isDue(P.cards[Gen.keySent(s.id)])).length;
-        const val = pu.completed ? `<span class="tick">✓</span>${due ? ' ' + due + ' due' : ''}` : pu.started ? (due ? `${due} due` : Math.round(m * 100) + '%') : `${u.items.length} words`;
-        return `<li><a href="#/c/${C.code}/u/${u.id}"><span class="num">${u.index + 1}</span><span class="ttl ${pu.completed ? 'done' : ''}">${esc(u.title)}</span><span class="lead"></span><span class="val ${due ? 'due' : ''}">${val}</span></a></li>`;
+        const pu = P.units[u.id] || {}; const cur = u.id === nu.id;
+        const state = pu.completed ? '<span class="tick">✓</span>' : cur && started ? '<span class="now">next</span>' : '';
+        return `<li class="${pu.completed ? 'done' : ''}${cur ? ' cur' : ''}"><a class="row" href="#/c/${C.code}/lesson/${u.id}"><span class="num">${u.index + 1}</span><span class="ttl">${esc(u.title)}</span><span class="val">${state}</span></a><a class="info" href="#/c/${C.code}/u/${u.id}" aria-label="About this unit">i</a></li>`;
       }).join('');
-      const lm = units.reduce((a, u) => a + unitMastery(C, P, u), 0) / units.length;
-      return `<div class="levelhead"><h2>${esc(l.id)} · ${esc(l.title)}</h2><span class="blurb">${esc(l.blurb || '')}</span><span class="pct">${Math.round(lm * 100)}%</span></div><ol class="toc">${rows}</ol>`;
+      return `<div class="levelhead"><h2>${esc(l.id)} · ${esc(l.title)}</h2></div><ol class="toc">${rows}</ol>`;
     }).join('');
-    const head = `<div class="chead"><span class="mono big">${esc(r.emblem)}</span><div class="grow"><div class="cname">${esc(C.meta.name)}</div><div class="cnative l2">${esc(r.nativeName)}</div></div></div>${r.motto ? `<p class="epigraph l2">${esc(r.motto[0])}<span class="tr">${esc(r.motto[1])}</span></p>` : ''}`;
-    const start = !started ? `<div class="card boxed" style="margin-top:18px"><div class="caps acc">Where to begin</div><p style="margin:.4em 0 .8em">${esc(C.meta.about || '')}</p><div class="btnrow" style="margin-bottom:4px"><a class="btn primary" href="#/c/${C.code}/placement">Placement test</a><a class="btn" href="#/c/${C.code}/lesson/${C.units[0].id}">Start from the beginning</a>${C.scriptPack ? `<a class="btn ghost" href="#/c/${C.code}/script">Learn the ${esc(C.scriptPack.name)}</a>` : ''}</div></div>` : '';
-    const next = started ? `<a class="nextbox" href="#/c/${C.code}/lesson/${nu.id}" style="color:inherit;text-decoration:none"><div class="grow"><div class="caps acc">${pnu.started ? 'Continue' : 'Next lesson'} · ${esc(nu.level)}</div><div class="ttl">${esc(nu.title)}</div><div class="meta">${plural(nu.items.length, 'word')} · ${plural(nu.sentences.length, 'sentence')}</div></div><span class="btn primary">Begin</span></a>` : '';
-    view.innerHTML = `<div class="wrap fade">${head}${start}${next}
-      <div class="actions">
-        <a class="${st.due ? '' : 'off'}" href="#/c/${C.code}/review"><span class="k">Review</span><span class="v">${st.due ? plural(st.due, 'card') + ' due' : 'nothing due'}</span></a>
-        <a class="${weakN ? '' : 'off'}" href="#/c/${C.code}/weak"><span class="k">Weak words</span><span class="v">${weakN ? weakN + ' to shore up' : 'none yet'}</span></a>
-        <a href="#/c/${C.code}/stats"><span class="k">Progress</span><span class="v">${st.known} known · ${st.learning} learning</span></a>
-        ${C.code !== 'la' ? `<a href="#/c/${C.code}/listen"><span class="k">Listen</span><span class="v">${(P.listen && Object.keys(P.listen.done).length) ? Object.keys(P.listen.done).length + ' native sentences done' : 'native speakers'}</span></a>` : ''}
-        <a href="#/c/${C.code}/words"><span class="k">Words</span><span class="v">${plural(st.total, 'entry', 'entries')}</span></a>
-        <a href="#/c/${C.code}/grammar"><span class="k">Grammar</span><span class="v">${plural(Object.keys(C.grammar).length, 'note')}</span></a>
-        ${C.scriptPack ? `<a href="#/c/${C.code}/script"><span class="k">${esc(C.scriptPack.name)}</span><span class="v">letters and sounds</span></a>` : ''}
-      </div>
-      <div class="stack" title="known / learning / not yet seen"><i class="known" style="width:${100 * st.known / st.total}%"></i><i class="learning" style="width:${100 * st.learning / st.total}%"></i></div>
-      <p class="statline">${st.known} of ${plural(st.total, 'word')} known · ${plural(daysActive(P, 30), 'day')} active in the last thirty</p>
-      ${levels}</div>`;
+    const head = `<div class="chead"><span class="mono big">${esc(r.emblem)}</span><div class="grow"><div class="cname">${esc(C.meta.name)}</div><div class="cnative l2">${esc(r.nativeName)}</div></div></div>`;
+    const first = C.units[0];
+    const main = started
+      ? `<a class="btn primary wide big" href="#/c/${C.code}/lesson/${nu.id}"><span class="k">${pnu.started ? 'Continue' : 'Next lesson'}</span><span class="t">${esc(nu.title)}</span></a>${st.due ? `<a class="btn wide" href="#/c/${C.code}/review">Review · ${plural(st.due, 'card')} due</a>` : ''}`
+      : `<a class="btn primary wide big" href="#/c/${C.code}/lesson/${first.id}"><span class="k">Start</span><span class="t">${esc(first.title)}</span></a><p class="small muted" style="text-align:center;margin-top:12px">Already know some ${esc(C.meta.name)}? <a href="#/c/${C.code}/placement">Take the placement test</a>${C.scriptPack ? `<br>New to the letters? <a href="#/c/${C.code}/script">Learn the ${esc(C.scriptPack.name)}</a>` : ''}</p>`;
+    const links = [
+      weakN ? `<a href="#/c/${C.code}/weak">Weak words <b>${weakN}</b></a>` : '',
+      `<a href="#/c/${C.code}/words">Words</a>`,
+      `<a href="#/c/${C.code}/grammar">Grammar</a>`,
+      C.code !== 'la' ? `<a href="#/c/${C.code}/listen">Listen</a>` : '',
+      C.scriptPack && started ? `<a href="#/c/${C.code}/script">${esc(C.scriptPack.name)}</a>` : '',
+      `<a href="#/c/${C.code}/stats">Progress</a>`].filter(Boolean).join('');
+    view.innerHTML = `<div class="wrap fade">${head}${main}<nav class="quick">${links}</nav>${levels}</div>`;
   }
 
   function renderForms(it) { if (!it.forms) return ''; const rows = Object.entries(it.forms).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)} ${spkBtn(C.code, v, 'small', 'style="width:28px;height:28px"')}</td></tr>`).join(''); return `<div class="tblwrap forms"><table class="gram">${it.formsTitle ? `<caption class="muted small" style="text-align:left">${esc(it.formsTitle)}</caption>` : ''}<tbody>${rows}</tbody></table></div>`; }
@@ -151,14 +145,14 @@
     const pu = P.units[u.id] || {}; const m = unitMastery(C, P, u);
     const gram = (u.grammar || []).map((g, i) => `<details class="gnote" ${i === 0 ? 'open' : ''} id="${esc(g.id)}"><summary>${esc(g.title)}</summary>${MD.render(g.body)}</details>`).join('');
     const dial = u.dialogue && u.dialogue.length ? `<h3>Dialogue</h3><div class="dialog">${u.dialogue.map(d => `<div class="dline">${spkBtn(C.code, d.l2)}<div class="grow">${d.who ? `<span class="who">${esc(d.who)}</span> ` : ''}<span class="txt">${esc(C.disp(d))}</span><div class="tr">${esc(d.l1)}</div></div></div>`).join('')}</div>` : '';
-    view.innerHTML = `<div class="wrap fade"><div class="unitcap">${esc(u.level)} · Unit ${u.index + 1} of ${C.units.length}</div><h1>${esc(u.title)}</h1><p class="intro">${esc(u.intro || '')}</p>
-      <div class="row"><span class="bar grow"><i style="width:${Math.round(m * 100)}%"></i></span><span class="muted small">${Math.round(m * 100)}%${pu.completed ? ' · completed' : ''}</span></div>
-      <div class="btnrow"><a class="btn primary" href="#/c/${C.code}/lesson/${u.id}">${pu.started ? 'Continue lesson' : 'Start lesson'}</a><a class="btn" href="#/c/${C.code}/practice/${u.id}">Practise</a><button class="btn ghost" id="markknown">I know this unit</button></div>
-      <h3>Grammar</h3><div>${gram || '<p class="muted">No notes.</p>'}</div>
+    view.innerHTML = `<div class="wrap fade"><div class="unitcap">${esc(u.level)} · Unit ${u.index + 1} of ${C.units.length}${pu.completed ? ' · completed' : ''}</div><h1>${esc(u.title)}</h1><p class="intro">${esc(u.intro || '')}</p>
+      <a class="btn primary wide" style="margin-top:8px" href="#/c/${C.code}/lesson/${u.id}">${pu.completed ? 'Do the lesson again' : pu.started ? 'Continue lesson' : 'Start lesson'}</a>
+      <p class="small muted" style="text-align:center;margin:12px 0 0"><a href="#/c/${C.code}/practice/${u.id}">Practise this unit</a> · <a href="#" id="markknown">I already know this</a></p>
+      ${gram ? `<h3>Grammar</h3><div>${gram}</div>` : ''}
       <h3>Vocabulary · ${u.items.length}</h3><ul class="list">${u.items.map(itemRow).join('')}</ul>
       <details class="gnote"><summary>Sentences · ${u.sentences.length}</summary><ul class="list">${u.sentences.map(s => `<li>${spkBtn(C.code, s.l2)}<span class="grow"><div class="l2" style="font-size:1.15rem">${esc(C.disp(s))}</div><div class="muted small">${esc(s.l1)}</div></span></li>`).join('')}</ul></details>
       ${dial}</div>`;
-    $('#markknown').onclick = () => confirmSheet(`Mark “${esc(u.title)}” as known?`, 'Every word and sentence of this unit is scheduled as already known. They will still come up for review in a few weeks to check, and you can always practise the unit on purpose.', 'Mark as known', () => { markUnitKnown(u); route(); });
+    $('#markknown').onclick = e => { e.preventDefault(); confirmSheet(`Mark “${esc(u.title)}” as known?`, 'Every word and sentence of this unit is scheduled as already known. They will still come up for review in a few weeks to check, and you can always practise the unit on purpose.', 'Mark as known', () => { markUnitKnown(u); route(); }); };
     view.querySelectorAll('[data-item]').forEach(a => a.onclick = e => { e.preventDefault(); itemSheet(a.dataset.item); });
   }
   function markUnitKnown(u) { const now = Date.now(); for (const it of u.items) { const k = Gen.keyItem(it.id); if (!P.cards[k] || P.cards[k].state === 0) P.cards[k] = FSRS.knownCard(now, 21); } for (const s of u.sentences) { const k = Gen.keySent(s.id); if (!P.cards[k] || P.cards[k].state === 0) P.cards[k] = FSRS.knownCard(now, 28); } P.units[u.id] = Object.assign({}, P.units[u.id], { started: now, completed: now, known: true }); Store.saveProgress(C.code, true); toast('Marked as known'); }
@@ -297,7 +291,7 @@
     const back = '#/c/' + C.code;
     let steps = [], title = '';
     const unit = arg ? C.unitById[arg] : null;
-    if (mode === 'lesson') { if (!unit) return courseHome(); title = unit.title; steps = Gen.lesson(C, P, S, unit, Gen.dueKeys(C, P).filter(k => { const kind = k[0], id = k.slice(2); return kind === 's' ? C.sentUnit[id] !== unit.id : C.itemUnit[id] !== unit.id; })); P.units[unit.id] = Object.assign({}, P.units[unit.id], { started: (P.units[unit.id] || {}).started || Date.now() }); }
+    if (mode === 'lesson') { if (!unit) return courseHome(); title = unit.title; steps = Gen.lesson(C, P, S, unit, Gen.dueKeys(C, P).filter(k => { const kind = k[0], id = k.slice(2); return kind === 's' ? C.sentUnit[id] !== unit.id : C.itemUnit[id] !== unit.id; })); if (!(P.units[unit.id] || {}).started && unit.grammar && unit.grammar.length && steps.length) { const L = steps.length, n = unit.grammar.length; unit.grammar.forEach((g, i) => steps.splice(Math.min(steps.length, Math.round((i + 1) * L / (n + 1)) + i), 0, { type: 'note', grammar: g })); } P.units[unit.id] = Object.assign({}, P.units[unit.id], { started: (P.units[unit.id] || {}).started || Date.now() }); }
     else if (mode === 'practice') { if (!unit) return courseHome(); title = 'Practice · ' + unit.title; steps = Gen.practice(C, P, S, unit); }
     else if (mode === 'review') { title = 'Review'; steps = Gen.review(C, P, S); if (!steps.length) { setTitle(title, back); view.innerHTML = `<div class="wrap fade summary"><h1>Nothing is due</h1><p class="muted">The next cards come back ${nextDueText()}.</p><div class="btnrow" style="justify-content:center"><a class="btn primary" href="#/c/${C.code}/lesson/${nextUnit(C, P).id}">Lesson instead</a><a class="btn" href="#/c/${C.code}/weak">Weak words</a><a class="btn ghost" href="${back}">Back</a></div></div>`; return; } }
     else if (mode === 'weak') { title = 'Weak words'; steps = Gen.weak(C, P, S); if (!steps.length) { setTitle(title, back); view.innerHTML = `<div class="wrap fade summary"><h1>No weak words yet</h1><p class="muted">Words you miss more than once will collect here.</p><p><a class="btn" href="${back}">Back</a></p></div>`; return; } }
@@ -312,20 +306,21 @@
 
   class Session {
     constructor(mode, steps, unit) { this.mode = mode; this.steps = steps; this.unit = unit; this.i = 0; this.done = []; this.t0 = Date.now(); this.exT0 = 0; this.requeued = new Set(); this.newMet = new Set(); this.answered = false; this.hintUsed = false; this.endless = S.lessonLength >= 999; this.correct = 0; this.total = 0; this.onKey = this.onKey.bind(this); document.addEventListener('keydown', this.onKey); }
-    abandon() { document.removeEventListener('keydown', this.onKey); AudioKit.stop(); Store.saveProgress(C.code, true); }
+    abandon() { document.removeEventListener('keydown', this.onKey); document.body.classList.remove('insession'); AudioKit.stop(); Store.saveProgress(C.code, true); }
     get ex() { return this.steps[this.i]; }
     render() {
       const ex = this.ex; if (!ex) return this.finish();
       this.answered = false; this.hintUsed = false; this.exT0 = Date.now(); this.sel = null;
       const total = this.endless ? Math.max(this.steps.length, this.i + 1) : this.steps.length;
       const pct = Math.round(100 * this.i / total);
-      view.innerHTML = `<div class="session"><div class="sbar"><a class="iconbtn" href="#/c/${C.code}${this.unit ? '/u/' + this.unit.id : ''}" aria-label="Close">×</a><div class="bar"><i style="width:${pct}%"></i></div><span class="count">${this.i + 1}${this.endless ? '' : ' / ' + total}</span></div><div class="sbody fade" id="sbody"></div><div class="sfoot" id="sfoot"></div></div>`;
+      document.body.classList.add('insession');
+      view.innerHTML = `<div class="session"><div class="sbar"><a class="iconbtn" href="#/c/${C.code}" aria-label="Close">×</a><div class="bar"><i style="width:${pct}%"></i></div></div><div class="sbody fade" id="sbody"></div><div class="sfoot" id="sfoot"></div></div>`;
       this.body = $('#sbody'); this.foot = $('#sfoot');
       const r = this['r_' + ex.type]; if (r) r.call(this, ex); else { this.body.innerHTML = '<p>Unknown exercise</p>'; this.footer('Continue', () => this.next()); }
       // preload audio for the next step
       const nx = this.steps[this.i + 1]; if (nx) { const t = nx.tts || nx.answerTts || (nx.item && nx.item.l2) || (nx.sentence && nx.sentence.l2); if (t) AudioKit.preload(nx.lang || C.code, t); }
     }
-    footer(label, fn, extra) { this.foot.innerHTML = `${extra || ''}<button class="btn primary grow" id="go">${label}</button>`; $('#go').onclick = fn; this.go = fn; }
+    footer(label, fn, extra, cls) { this.foot.innerHTML = `${extra || ''}<button class="btn ${cls || 'primary'} grow" id="go">${label}</button>`; $('#go').onclick = fn; this.go = fn; }
     autoplay(text, lang) { if (S.autoplay && text) setTimeout(() => say(lang || C.code, text), 60); }
     audioBlock(text, lang, big) { return `<div class="row">${spkBtn(lang || C.code, text, big ? 'big' : '')}<button type="button" class="spk" data-say="${esc(text)}" data-lang="${esc(lang || C.code)}" data-slow="1" aria-label="Slow">${SLOW}</button></div>`; }
     taskLabel(t) { return `<div class="task">${t}</div>`; }
@@ -343,9 +338,14 @@
     /* ---- renderers ---- */
     r_meet(ex) {
       const it = ex.item; this.newMet.add(it.id);
-      this.body.innerHTML = `${this.taskLabel('New word')}<div class="meet"><div class="row" style="align-items:center;gap:18px"><div class="word l2">${esc(C.disp(it))}</div>${spkBtn(C.code, it.l2, 'big')}</div><div><span class="badge">${esc(posLabel(it))}</span>${it.ipa ? `<span class="muted">/${esc(it.ipa)}/</span>` : ''}</div><div class="mean">${esc(it.l1)}</div>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}${it.forms ? `<details class="gnote" style="border:0;padding:0"><summary class="small">Forms</summary>${renderForms(it)}</details>` : ''}<p class="small muted">${esc(AudioKit.voiceLabel(C.code, it.l2, C.meta.locale))}</p></div>`;
+      this.body.innerHTML = `${this.taskLabel('New word')}<div class="meet"><div class="row" style="align-items:center;gap:18px"><div class="word l2">${esc(C.disp(it))}</div>${spkBtn(C.code, it.l2, 'big')}</div>${it.gender ? `<div class="muted small">${esc(posLabel(it))}</div>` : ''}<div class="mean">${esc(it.l1)}</div>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}</div>`;
       this.autoplay(it.l2);
       this.footer('Continue', () => { this.touch(ex.key, 3, true); this.next(); }, '<span class="kbhint">Enter ↵</span>');
+    }
+    r_note(ex) {
+      const g = ex.grammar;
+      this.body.innerHTML = `${this.taskLabel('Grammar')}<h2 style="margin:0">${esc(g.title)}</h2><div class="gbody">${MD.render(g.body)}</div>`;
+      this.footer('Continue', () => this.next(), '<span class="kbhint">Enter ↵</span>');
     }
     r_mc(ex) {
       const lang = ex.lang || C.code;
@@ -353,7 +353,7 @@
       this.body.innerHTML = head + `<div class="choices">${ex.choices.map((c, i) => `<button class="choice ${ex.dir === 'l2' && !ex.script ? 'l2' : ''}" data-i="${i}"><span class="n">${i + 1}</span><span class="grow">${esc(c.text)}</span></button>`).join('')}</div>`;
       if (ex.tts && (ex.dir === 'l1' || ex.listenOnly)) this.autoplay(ex.tts, lang);
       this.body.querySelectorAll('.choice').forEach(b => b.onclick = () => this.pickChoice(ex, +b.dataset.i));
-      this.footer("Don't know", () => this.pickChoice(ex, -1), '<span class="kbhint">1–4</span>');
+      this.footer('Skip', () => this.pickChoice(ex, -1), '<span class="kbhint">1–4</span>', 'ghost');
     }
     pickChoice(ex, i) {
       if (this.answered) return; this.answered = true;
@@ -369,7 +369,7 @@
       this.body.innerHTML = `${this.taskLabel(label)}<div class="row"><div class="prompt ${ex.dir === 'l1' || ex.script ? '' : 'en'} grow">${esc(ex.prompt)}</div>${ex.tts && ex.dir === 'l1' ? spkBtn(lang, ex.tts) : ''}${ex.script && ex.tts ? spkBtn(lang, ex.tts) : ''}</div>${ex.sub ? `<div class="sub">${esc(ex.sub)}</div>` : ''}${ex.form && ex.l1 ? `<div class="sub muted">${esc(ex.l1)}</div>` : ''}${this.inputEl(ex)}${this.charsRow(ex)}`;
       if (ex.tts && ex.dir === 'l1') this.autoplay(ex.tts, lang);
       const a = $('#ans'); this.bindChars(a); setTimeout(() => a.focus(), 30);
-      this.footer('Check', () => this.checkTyped(ex), '<button class="btn ghost" id="dk">Don\'t know</button>');
+      this.footer('Check', () => this.checkTyped(ex), '<button class="btn ghost" id="dk">Skip</button>');
       $('#dk').onclick = () => { if (!this.answered) { this.answered = true; a.classList.add('wrong'); this.resolve(ex, 'wrong', ex.accepted[0]); } };
     }
     checkTyped(ex) {
@@ -392,20 +392,20 @@
       this.autoplay(ex.tts);
       const a = $('#ans'); this.bindChars(a); setTimeout(() => a.focus(), 30);
       $('#reveal').onclick = () => { this.hintUsed = true; $('#revealbox').innerHTML = `<span class="l2" style="font-size:1.3rem">${esc(ex.reveal)}</span>`; a.focus(); };
-      this.footer('Check', () => this.checkTyped(ex), '<button class="btn ghost" id="dk">Don\'t know</button>');
+      this.footer('Check', () => this.checkTyped(ex), '<button class="btn ghost" id="dk">Skip</button>');
       $('#dk').onclick = () => { if (!this.answered) { this.answered = true; a.classList.add('wrong'); this.resolve(ex, 'wrong', ex.reveal, ex.l1); } };
     }
     r_cloze(ex) {
       this.body.innerHTML = `${this.taskLabel('Fill the gap')}<div class="prompt">${esc(ex.prompt).replace('____', '<span class="gap" id="gapspan">&nbsp;</span>')}</div><div class="sub">${esc(ex.l1)}${ex.hint ? ` <span class="muted">· ${esc(ex.hint)}</span>` : ''}</div>${this.inputEl(ex)}${this.charsRow(ex)}`;
       const a = $('#ans'); this.bindChars(a); setTimeout(() => a.focus(), 30);
       a.oninput = () => { $('#gapspan').textContent = a.value || ' '; };
-      this.footer('Check', () => this.checkTyped(ex), '<button class="btn ghost" id="dk">Don\'t know</button>');
+      this.footer('Check', () => this.checkTyped(ex), '<button class="btn ghost" id="dk">Skip</button>');
       $('#dk').onclick = () => { if (!this.answered) { this.answered = true; a.classList.add('wrong'); $('#gapspan').textContent = ex.gap; this.resolve(ex, 'wrong', ex.full, ex.l1); } };
     }
     r_clozemc(ex) {
       this.body.innerHTML = `${this.taskLabel('Choose the right form')}<div class="prompt">${esc(ex.prompt).replace('____', '<span class="gap">&nbsp;</span>')}</div><div class="sub">${esc(ex.l1)}${ex.hint ? ` <span class="muted">· ${esc(ex.hint)}</span>` : ''}</div><div class="choices">${ex.choices.map((c, i) => `<button class="choice l2" data-i="${i}"><span class="n">${i + 1}</span><span class="grow">${esc(c.text)}</span></button>`).join('')}</div>`;
       this.body.querySelectorAll('.choice').forEach(b => b.onclick = () => { if (this.answered) return; this.answered = true; const ok = ex.choices[+b.dataset.i].ok; this.body.querySelectorAll('.choice').forEach((bb, j) => { if (ex.choices[j].ok) bb.classList.add('right'); else if (bb === b) bb.classList.add('wrong'); else bb.classList.add('dim'); }); if (S.autoplay) say(C.code, ex.answerTts); this.resolve(ex, ok ? 'right' : 'wrong', ex.full); });
-      this.footer("Don't know", () => { if (this.answered) return; this.answered = true; this.body.querySelectorAll('.choice').forEach((bb, j) => { if (ex.choices[j].ok) bb.classList.add('right'); else bb.classList.add('dim'); }); this.resolve(ex, 'wrong', ex.full); }, '<span class="kbhint">1–4</span>');
+      this.footer("Don't know", () => { if (this.answered) return; this.answered = true; this.body.querySelectorAll('.choice').forEach((bb, j) => { if (ex.choices[j].ok) bb.classList.add('right'); else bb.classList.add('dim'); }); this.resolve(ex, 'wrong', ex.full); }, '<span class="kbhint">1–4</span>', 'ghost');
     }
     r_build(ex) {
       this.picked = [];
@@ -413,7 +413,7 @@
       const bank = $('#bank'), abox = $('#abox');
       const redraw = () => { abox.innerHTML = this.picked.map(i => `<button class="tile2" data-p="${i}">${esc(ex.tiles[i])}</button>`).join(''); bank.querySelectorAll('.tile2').forEach(b => b.classList.toggle('used', this.picked.includes(+b.dataset.i))); abox.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { this.picked = this.picked.filter(x => x !== +b.dataset.p); redraw(); }); };
       bank.querySelectorAll('.tile2').forEach(b => b.onclick = () => { if (this.answered) return; const i = +b.dataset.i; if (!this.picked.includes(i)) { this.picked.push(i); redraw(); } });
-      this.footer('Check', () => { if (this.answered) return; if (!this.picked.length) return; this.answered = true; const v = this.picked.map(i => ex.tiles[i]).join(' '); const res = Check.compare(v, ex.accepted, Object.assign({}, C.compare, { typoTolerance: false })); if (S.autoplay) say(C.code, ex.answerTts); this.resolve(ex, res.verdict === 'wrong' ? 'wrong' : 'right', res.expected, null, v); }, '<button class="btn ghost" id="dk">Don\'t know</button>');
+      this.footer('Check', () => { if (this.answered) return; if (!this.picked.length) return; this.answered = true; const v = this.picked.map(i => ex.tiles[i]).join(' '); const res = Check.compare(v, ex.accepted, Object.assign({}, C.compare, { typoTolerance: false })); if (S.autoplay) say(C.code, ex.answerTts); this.resolve(ex, res.verdict === 'wrong' ? 'wrong' : 'right', res.expected, null, v); }, '<button class="btn ghost" id="dk">Skip</button>');
       $('#dk').onclick = () => { if (!this.answered) { this.answered = true; this.resolve(ex, 'wrong', ex.accepted[0]); } };
     }
     r_match(ex) {
@@ -426,7 +426,7 @@
         if (lid === b.dataset.r) { this.matchLeft.classList.add('done', 'right'); b.classList.add('done', 'right'); this.matchLeft = null; sel(null); remaining--; if (!remaining) { for (const p of ex.pairs) this.touch(Gen.keyItem(p.id), this.matchWrong.has(p.id) ? 1 : 3, false); this.total += ex.pairs.length; this.correct += ex.pairs.length - this.matchWrong.size; this.answered = true; this.feedbackBar('right', `${ex.pairs.length - this.matchWrong.size} of ${ex.pairs.length} on the first try`, null, null, ex); } }
         else { this.matchWrong.add(lid); b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 500); }
       });
-      this.footer('Skip', () => this.next(), '<span class="kbhint">Tap a word, then its meaning</span>');
+      this.footer('Skip', () => this.next(), '', 'ghost');
     }
     r_read(ex) {
       this.body.innerHTML = `${this.taskLabel('Read')}<h2 style="margin:0">${esc(ex.title)}</h2><div class="read"><div class="dialog lines">${ex.lines.map((d, i) => `<div class="dline">${spkBtn(C.code, d.l2)}<div class="grow">${d.who ? `<span class="who">${esc(d.who)}</span> ` : ''}<span class="txt">${esc(C.disp(d))}</span><div class="tr" hidden>${esc(d.l1)}</div></div></div>`).join('')}</div></div><div class="btnrow"><button class="btn small" id="playall">Play all</button><button class="btn small ghost" id="showtr">Show translation</button></div>`;
@@ -469,13 +469,9 @@
       const credit = ex.tatoeba ? `<div class='small muted'>Recorded by ${esc(ex.by || 'a Tatoeba contributor')} · ${esc(ex.lic || '')}</div>` : '';
       const l1 = (ex.sentence && (verdict !== 'right' || ex.type === 'listen') && ex.dir !== 'l1') ? `<div class="en">${esc(ex.sentence.l1)}</div>` : (ex.item && verdict !== 'right' && ex.dir !== 'l1' && !ex.form ? `<div class="en">${esc(ex.item.l1)}</div>` : '');
       const headline = verdict === 'right' ? pick(['Correct', 'Yes', 'Right', 'Good']) : verdict === 'almost' ? (note === 'Accents' ? 'Right, mind the accents' : note === 'Check the article' || note === 'Articles' ? 'Right, mind the article' : note === 'Romanised' ? 'Right (romanised)' : 'Nearly, check the spelling') : 'Not quite';
-      const tools = ex.key && ex.key[0] !== 't' ? `<a href="#" data-known="${esc(ex.key)}">I know this well</a><a href="#" data-susp="${esc(ex.key)}">Don't ask again</a>` : '';
-      this.foot.innerHTML = `<div class="grow"><div class="feedback ${verdict}"><div class="head">${headline}</div>${big}${sub}${l1}${credit}<div class="links">${why}${ex.item ? `<a href="#" data-detail="${esc(ex.item.id)}">Details</a>` : ''}${tools}</div></div><div class="row" style="margin-top:10px"><button class="btn primary grow" id="go">Continue</button><span class="kbhint">Enter ↵</span></div></div>`;
+      this.foot.innerHTML = `<div class="grow"><div class="feedback ${verdict}"><div class="head">${headline}</div>${big}${sub}${l1}${credit}${why ? `<div class="links">${why}</div>` : ''}</div><div class="row" style="margin-top:10px"><button class="btn primary grow" id="go">Continue</button><span class="kbhint">Enter ↵</span></div></div>`;
       this.go = () => this.next(); $('#go').onclick = this.go;
       this.foot.querySelectorAll('[data-why]').forEach(a => a.onclick = e => { e.preventDefault(); const g = C.grammar[a.dataset.why]; sheet(`<h2>${esc(g.title)}</h2>${MD.render(g.body)}`); });
-      this.foot.querySelectorAll('[data-detail]').forEach(a => a.onclick = e => { e.preventDefault(); itemSheet(a.dataset.detail); });
-      this.foot.querySelectorAll('[data-known]').forEach(a => a.onclick = e => { e.preventDefault(); P.cards[a.dataset.known] = FSRS.knownCard(Date.now(), 21); Store.saveProgress(C.code); toast('Scheduled as known'); this.next(); });
-      this.foot.querySelectorAll('[data-susp]').forEach(a => a.onclick = e => { e.preventDefault(); const c = P.cards[a.dataset.susp] || (P.cards[a.dataset.susp] = FSRS.newCard()); c.suspended = true; if (c.state === 0) c.state = 2; Store.saveProgress(C.code); toast('Suspended; resume it from the word list'); this.next(); });
       if (ok && S.autoAdvance > 0) { const delay = ex.type === 'listen' ? S.autoAdvance + 500 : S.autoAdvance; this.advT = setTimeout(() => { if (this.answered && this.go) this.go(); }, delay); }
     }
     next() { clearTimeout(this.advT); AudioKit.stop(); this.i++; Store.saveProgress(C.code); if (this.i >= this.steps.length) { if (this.endless) this.extend(); if (this.i >= this.steps.length) return this.finish(); } this.render(); }
@@ -487,7 +483,7 @@
       if (e.key === ' ' && this.body) { const b = this.body.querySelector('.spk'); if (b) { e.preventDefault(); b.click(); } }
     }
     finish() {
-      document.removeEventListener('keydown', this.onKey); session = null; AudioKit.stop();
+      document.removeEventListener('keydown', this.onKey); document.body.classList.remove('insession'); session = null; AudioKit.stop();
       const secs = Math.round((Date.now() - this.t0) / 1000);
       // unit completion
       let completedNow = null, levelDone = null;
@@ -501,12 +497,10 @@
       if (completedNow) lines.push(`Unit “${esc(completedNow.title)}” is complete.`);
       if (levelDone) lines.push(`That finishes level ${esc(levelDone)}.`);
       if (milestone) lines.push(esc(milestone));
-      if (this.newMet.size) lines.push(`${plural(this.newMet.size, 'new word')} met.`);
-      if (st.dueTomorrow) lines.push(`${plural(st.dueTomorrow, 'card')} come due tomorrow.`); else if (st.due) lines.push(`${plural(st.due, 'card')} still due now.`);
       const wrong = this.done.filter(d => d.verdict === 'wrong').map(d => d.key).filter(Boolean);
       const missed = Array.from(new Set(wrong)).map(k => k[0] === 'i' ? C.items[k.slice(2)] : k[0] === 'f' ? C.items[k.slice(2)] : null).filter(Boolean).slice(0, 8);
       const nu = nextUnit(C, P); const enc = encouragement(acc, this.total, st);
-      setTitle('Done', '#/c/' + C.code);
+      setTitle('Done', '#/c/' + C.code); view.scrollTop = 0;
       const what = this.mode === 'lesson' && this.unit ? esc(this.unit.title) : this.mode === 'practice' ? 'Practice' : this.mode === 'review' ? 'Review' : this.mode === 'weak' ? 'Weak words' : this.mode === 'listen' ? 'Listening' : this.mode === 'script' ? 'Script' : 'Session';
       view.innerHTML = `<div class="wrap fade summary"><div class="cap">${what}</div><div class="num">${acc}<span style="font-size:.5em;color:var(--muted)">%</span></div><p class="muted">${plural(this.total, 'answer')} · ${fmtMin(secs) === '0 min' ? secs + ' s' : fmtMin(secs)}</p><p class="enc">${enc}</p><p class="lines">${lines.join(' ')}</p>
         ${missed.length ? `<div class="lookagain"><h3>Worth another look</h3>${missed.map(it => `<div class="leech">${spkBtn(C.code, it.l2)}<span class="grow"><span class="l2">${esc(C.disp(it))}</span> <span class="muted">${esc(Gen.glossList(it.l1)[0])}</span></span></div>`).join('')}</div>` : ''}
