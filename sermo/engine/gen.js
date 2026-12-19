@@ -64,7 +64,9 @@
     const ex = { type: 'cloze', key: keySent(s.id), sentence: s, dir: 'l2', prompt: masked, l1: s.l1, hint: s.gapHint || null, gap, accepted: [gap], answerTts: s.l2, full: disp };
     if (mc) {
       const it = (s.words || []).map(w => C.items[w]).find(it => it && it.forms && Object.values(it.forms).some(f => stripMarks(f).toLowerCase() === stripMarks(gap).toLowerCase()));
-      if (it) { const others = uniq(Object.values(it.forms).flatMap(f => tokens(f)).filter(f => stripMarks(f).toLowerCase() !== stripMarks(gap).toLowerCase())); if (others.length >= 3) { ex.type = 'clozemc'; ex.choices = shuffle([gap].concat(shuffle(others).slice(0, 3))).map(t => ({ text: t, ok: t === gap })); } }
+      let others = it ? uniq(Object.values(it.forms).flatMap(f => tokens(f)).filter(f => stripMarks(f).toLowerCase() !== stripMarks(gap).toLowerCase())) : [];
+      if (others.length < 3) others = uniq(others.concat(tokenDistractors(C, s, 8))).filter(f => stripMarks(f).toLowerCase() !== stripMarks(gap).toLowerCase());
+      if (others.length >= 3) { ex.type = 'clozemc'; ex.choices = shuffle([gap].concat(shuffle(others).slice(0, 3))).map(t => ({ text: t, ok: t === gap })); }
     }
     return ex;
   }
@@ -84,17 +86,18 @@
       const r = Math.random();
       if (r < 0.45) return bank ? exMcL1L2(C, it) : exTypeL2(C, it);
       if (r < 0.65) return bank ? exListenMc(C, it) : exListenType(C, it, false);
-      if (r < 0.8) return exTypeL1(C, it);
+      if (r < 0.8) return bank ? exMcL2L1(C, it) : exTypeL1(C, it);
       if (r < 0.9 && it.forms && !bank) return exForm(C, it);
       return exMcL2L1(C, it);
     }
     if (kind === 's') {
       const s = C.sentences[id]; if (!s) return null; const len = tokens(s.l2).length;
       if (opts.easier) return exBuild(C, s);
-      if (n === 0) return exTranslateL1(C, s);
+      if (n === 0) return firstSight(C, S, s);
       if (n === 1) return bank ? exBuild(C, s) : (Math.random() < 0.5 ? exBuild(C, s) : exCloze(C, s, true));
       const r = Math.random();
-      if (r < 0.4) return bank ? exBuild(C, s) : exTranslateL2(C, s);
+      if (bank) { if (r < 0.5) return exBuild(C, s); if (r < 0.75) return exCloze(C, s, true); if (r < 0.9) return exCloze(C, s, false); return exTranslateL1(C, s); }
+      if (r < 0.4) return exTranslateL2(C, s);
       if (r < 0.7) return exCloze(C, s, Math.random() < 0.35);
       if (r < 0.85 && len <= 12) return exListenType(C, s, true);
       return exTranslateL1(C, s);
@@ -102,6 +105,9 @@
     if (kind === 'f') { const it = C.items[id]; return it ? exForm(C, it) : null; }
     return null;
   }
+
+  /* first meeting with a sentence: read it and give the English (typing) or fill its gap from choices (tapping) */
+  function firstSight(C, S, s) { return S.inputMode === 'bank' ? exCloze(C, s, true) : exTranslateL1(C, s); }
 
   /* ---- lesson for a unit ----
      Sentence-driven: walk the unit's sentences in order; before a sentence, introduce the unit's new
@@ -122,7 +128,7 @@
       later.push(...batch); batch = [];
     };
     const flushLater = () => { for (const it of shuffle(later)) steps.push(produce(it)); later.length = 0; };
-    const sentenceStep = s => { const n = reps(P, keySent(s.id)); return n === 0 ? exTranslateL1(C, s) : forCard(C, P, S, keySent(s.id)); };
+    const sentenceStep = s => { const n = reps(P, keySent(s.id)); return n === 0 ? firstSight(C, S, s) : forCard(C, P, S, keySent(s.id)); };
     const usedSent = new Set();
     for (const s of unit.sentences) {
       if (steps.length >= L && pending.length === 0) break;
@@ -188,7 +194,7 @@
     for (const k of ks) {
       const it = C.items[k.slice(2)]; steps.push(forCard(C, P, S, k));
       const sents = (C.sentencesByItem[it.id] || []).map(id => C.sentences[id]);
-      if (sents.length) { const s = pick(sents); steps.push(reps(P, keySent(s.id)) === 0 ? exTranslateL1(C, s) : exCloze(C, s, Math.random() < 0.3)); }
+      if (sents.length) { const s = pick(sents); steps.push(reps(P, keySent(s.id)) === 0 ? firstSight(C, S, s) : exCloze(C, s, S.inputMode === 'bank' || Math.random() < 0.3)); }
     }
     return spread(steps.filter(Boolean)).slice(0, L);
   }
@@ -200,7 +206,7 @@
     let a = 0, b = 0;
     while (steps.length < L && (a < items.length || b < sents.length)) {
       if (a < items.length) { const it = items[a++]; steps.push(metSet.has(it.id) ? forCard(C, P, S, keyItem(it.id)) : exMcL2L1(C, it)); }
-      if (b < sents.length && steps.length < L) { const s = sents[b++]; steps.push(reps(P, keySent(s.id)) === 0 ? exTranslateL1(C, s) : forCard(C, P, S, keySent(s.id))); }
+      if (b < sents.length && steps.length < L) { const s = sents[b++]; steps.push(reps(P, keySent(s.id)) === 0 ? firstSight(C, S, s) : forCard(C, P, S, keySent(s.id))); }
     }
     if (items.length >= 5) steps.splice(Math.min(steps.length, 5), 0, exMatch(C, items.slice(0, 5)));
     return withSpeaking(steps.filter(Boolean), C, S);

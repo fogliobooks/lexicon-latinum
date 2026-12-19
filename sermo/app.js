@@ -1,11 +1,13 @@
 /* Sermo — app shell, views and the session runner. Vanilla JS, hash routing. */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-12-19.2';
+  const APP_BUILD = '2026-12-19.3';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = MD.esc;
   const S = Store.S.settings;
+  // one-time move to the calmer defaults: wait for Continue, answer by tapping
+  if (!S.v2) { S.autoAdvance = 0; S.inputMode = 'bank'; S.v2 = true; Store.saveSettings(); }
   const DAY = FSRS.DAY;
   const SPK = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
   const SLOW = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -268,8 +270,8 @@
       </div>
       <h3>Lessons</h3><div class="card">
         <div class="setting"><label>Session length<span class="desc">Exercises per lesson or review. “Endless” keeps going until you stop.</span></label>${opt('lessonLength', [12, 20, 30, 50, 999], ['12', '20', '30', '50', 'Endless'])}</div>
-        <div class="setting"><label>After a correct answer<span class="desc">Move on automatically after a short pause, or wait for Enter.</span></label>${opt('autoAdvance', [0, 400, 700, 1200], ['Wait', 'Quick', 'Normal', 'Slow'])}</div>
-        <div class="setting"><label>Answer mode<span class="desc">Typing builds recall; the word bank is easier and faster on a phone.</span></label>${opt('inputMode', ['type', 'bank'], ['Type', 'Word bank'])}</div>
+        <div class="setting"><label>After a correct answer<span class="desc">Wait for Continue (recommended), or move on by itself after a pause.</span></label>${opt('autoAdvance', [0, 400, 700, 1200], ['Wait', 'Quick', 'Normal', 'Slow'])}</div>
+        <div class="setting"><label>Answer mode<span class="desc">Tapping uses word tiles and choices, with the odd single word to fill in. Typing builds stronger recall but is slower on a phone.</span></label>${opt('inputMode', ['bank', 'type'], ['Tap', 'Type'])}</div>
         <div class="setting"><label>New words<span class="desc">Show each new word on a card first, or meet it directly in a multiple-choice question.</span></label>${opt('introStyle', ['card', 'inline'], ['Card', 'Inline'])}</div>
         <div class="setting"><label>Reviews inside lessons<span class="desc">Share of a lesson given to due cards from other units.</span></label>${opt('reviewMix', [0, 0.3, 0.5], ['None', 'Some', 'Half'])}</div>
         ${sw('speaking', 'Speaking practice', 'Record yourself after some sentences and compare with the recording (needs a microphone).')}
@@ -327,12 +329,13 @@
   function nextDueText() { const now = Date.now(); const next = Object.values(P.cards).filter(c => c.state !== 0 && !c.suspended && c.due > now).sort((a, b) => a.due - b.due)[0]; if (!next) return 'when you learn more'; const d = (next.due - now) / DAY; return d < 1 ? 'later today' : d < 2 ? 'tomorrow' : 'in ' + Math.round(d) + ' days'; }
 
   class Session {
-    constructor(mode, steps, unit) { this.mode = mode; this.steps = steps; this.unit = unit; this.i = 0; this.done = []; this.t0 = Date.now(); this.exT0 = 0; this.requeued = new Set(); this.newMet = new Set(); this.answered = false; this.hintUsed = false; this.endless = S.lessonLength >= 999; this.correct = 0; this.total = 0; this.onKey = this.onKey.bind(this); document.addEventListener('keydown', this.onKey); }
+    constructor(mode, steps, unit) { this.mode = mode; this.steps = steps; this.unit = unit; this.i = 0; this.done = []; this.t0 = Date.now(); this.exT0 = 0; this.requeued = new Set(); this.newMet = new Set(); this.answered = false; this.hintUsed = false; this.endless = S.lessonLength >= 999; this.correct = 0; this.total = 0; this.lockUntil = 0; this.onKey = this.onKey.bind(this); document.addEventListener('keydown', this.onKey); }
     abandon() { document.removeEventListener('keydown', this.onKey); document.body.classList.remove('insession'); AudioKit.stop(); Store.saveProgress(C.code, true); }
     get ex() { return this.steps[this.i]; }
     render() {
       const ex = this.ex; if (!ex) return this.finish();
       this.answered = false; this.hintUsed = false; this.exT0 = Date.now(); this.sel = null;
+      this.lockUntil = Date.now() + 650;   // a fresh screen ignores taps for a moment, so a late tap for Continue cannot answer the next question
       const total = this.endless ? Math.max(this.steps.length, this.i + 1) : this.steps.length;
       const pct = Math.round(100 * this.i / total);
       document.body.classList.add('insession');
@@ -492,13 +495,14 @@
       const l1 = (ex.sentence && (verdict !== 'right' || ex.type === 'listen') && ex.dir !== 'l1') ? `<div class="en">${esc(ex.sentence.l1)}</div>` : (ex.item && verdict !== 'right' && ex.dir !== 'l1' && !ex.form ? `<div class="en">${esc(ex.item.l1)}</div>` : '');
       const headline = verdict === 'right' ? pick(['Correct', 'Yes', 'Right', 'Good']) : verdict === 'almost' ? (note === 'Accents' ? 'Right, mind the accents' : note === 'Check the article' || note === 'Articles' ? 'Right, mind the article' : note === 'Romanised' ? 'Right (romanised)' : 'Nearly, check the spelling') : 'Not quite';
       this.foot.innerHTML = `<div class="grow"><div class="feedback ${verdict}"><div class="head">${headline}</div>${big}${sub}${l1}${credit}${why ? `<div class="links">${why}</div>` : ''}</div><div class="row" style="margin-top:10px"><button class="btn ${ok ? 'good' : verdict === 'almost' ? 'primary' : 'again'} grow" id="go">Continue</button><span class="kbhint">Enter ↵</span></div></div>`;
-      this.go = () => this.next(); $('#go').onclick = this.go;
+      this.go = () => this.next(); const goBtn = $('#go'); goBtn.onclick = this.go; goBtn.disabled = true; this.lockUntil = Date.now() + 500; setTimeout(() => { goBtn.disabled = false; }, 500);
       this.foot.querySelectorAll('[data-why]').forEach(a => a.onclick = e => { e.preventDefault(); const g = C.grammar[a.dataset.why]; sheet(`<h2>${esc(g.title)}</h2>${MD.render(g.body)}`); });
       if (ok && S.autoAdvance > 0) { const delay = ex.type === 'listen' ? S.autoAdvance + 500 : S.autoAdvance; this.advT = setTimeout(() => { if (this.answered && this.go) this.go(); }, delay); }
     }
     next() { clearTimeout(this.advT); AudioKit.stop(); this.i++; Store.saveProgress(C.code); if (this.i >= this.steps.length) { if (this.endless) this.extend(); if (this.i >= this.steps.length) return this.finish(); } this.render(); }
     onKey(e) {
       if (e.target && (e.target.tagName === 'TEXTAREA') && e.key === 'Enter' && e.shiftKey) return;
+      if (Date.now() < this.lockUntil && (e.key === 'Enter' || /^[1-9]$/.test(e.key))) { e.preventDefault(); return; }
       if (e.key === 'Enter') { e.preventDefault(); if (this.go) this.go(); return; }
       if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
       if (/^[1-9]$/.test(e.key) && !this.answered) { const b = this.body.querySelectorAll('.choice')[+e.key - 1]; if (b && !b.dataset.l && !b.dataset.r) b.click(); }
@@ -529,6 +533,8 @@
         <div class="btnrow" style="justify-content:center">${this.mode === 'lesson' || this.mode === 'practice' ? `<a class="btn primary" href="#/c/${C.code}/lesson/${nu.id}">${nu.id === (this.unit || {}).id ? 'Continue this unit' : 'Next: ' + esc(nu.title)}</a>` : `<a class="btn primary" href="#/c/${C.code}/lesson/${nu.id}">Lesson: ${esc(nu.title)}</a>`}${st.due ? `<a class="btn" href="#/c/${C.code}/review">Review ${st.due} due</a>` : ''}${this.mode === 'script' ? `<a class="btn" href="#/c/${C.code}/script/learn">Again</a>` : ''}${this.mode === 'listen' ? `<a class="btn" href="#/c/${C.code}/listen/go">Keep listening</a>` : ''}<a class="btn ghost" href="#/c/${C.code}">Done</a></div></div>`;
     }
   }
+  // taps that arrive during a session's lockout never reach the exercise
+  view.addEventListener('click', e => { if (session && Date.now() < session.lockUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   function encouragement(acc, n, st) {
     if (n === 0) return 'Nothing answered this time.';
