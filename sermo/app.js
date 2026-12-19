@@ -1,7 +1,7 @@
 /* Sermo — app shell, views and the session runner. Vanilla JS, hash routing. */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-12-19.1';
+  const APP_BUILD = '2026-12-19.2';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = MD.esc;
@@ -12,13 +12,20 @@
   let C = null;        // current course (built)
   let P = null;        // progress for C
   let session = null;  // active session
-  const BIRD = '<svg class="bird" width="72" height="69" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 50">  <path d="M9 50 Q20.5 45 32 50 Q43.5 45 55 50 L55 54.5 Q43.5 49.5 32 54.5 Q20.5 49.5 9 54.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>  <path d="M32 50 V54.5" stroke="currentColor" stroke-width="1.4"/>  <path d="M14 51.6 Q23 48.6 30 51.4 M34 51.4 Q41 48.6 50 51.6" stroke="currentColor" stroke-width=".8" fill="none" opacity=".5"/>  <path d="M18 32.5 L28 36 L25.5 41.5 Z" fill="currentColor"/>  <ellipse cx="33" cy="37" rx="11.5" ry="8.8" fill="currentColor"/>  <path d="M23 40 Q33 48.5 44.5 38.5 Q40.5 46 33 46 Q26.5 46 23 40 Z" fill="var(--acc,#b1512d)"/>  <path d="M25.5 36.5 Q31 31.5 38.5 34.5" stroke="var(--paper,#f2ebdd)" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".55"/>  <circle cx="42" cy="28.5" r="6.6" fill="currentColor"/>  <circle cx="44.2" cy="27.2" r="1.3" fill="var(--paper,#f2ebdd)"/>  <path d="M47.6 26.6 L55.5 24 L48.6 30.6 Z" fill="var(--acc,#b1512d)"/>  <path d="M30 45.5 l-1.6 4 M34.2 45.8 l0 4.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>  <path d="M50.5 19.5 l3.2 -3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>  <path d="M42.5 13 h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>  <circle cx="33.5" cy="9.5" r="1.25" fill="currentColor"/><circle cx="37.5" cy="9.5" r="1.25" fill="currentColor"/></svg>';
+  const BIRD = '<svg class="bird" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6 5 52 48">  <path d="M10 46 Q21 41 32 46 Q43 41 54 46 L54 51.5 Q43 46.5 32 51.5 Q21 46.5 10 51.5 Z" fill="#FFFDF7" stroke="#2B2B2B" stroke-width="1.3" stroke-linejoin="round"/>  <path d="M32 46 V51.5" stroke="#2B2B2B" stroke-width="1.1" stroke-linecap="round"/>  <path d="M15 47.8 Q23 44.8 30 47.6 M34 47.6 Q41 44.8 49 47.8" stroke="#2B2B2B" stroke-width=".8" fill="none" opacity=".45" stroke-linecap="round"/>  <path d="M19 31 L28 34.5 L26 39.5 Z" fill="#4FC3F7" stroke="#2B2B2B" stroke-width="1.1" stroke-linejoin="round"/>  <ellipse cx="33" cy="35.5" rx="11.5" ry="8.8" fill="#4FC3F7" stroke="#2B2B2B" stroke-width="1.15"/>  <path d="M25 37.5 Q33 45 43.5 36.5 Q40 43.5 33 43.6 Q27.5 43.6 25 37.5 Z" fill="#FFFDF7"/>  <path d="M27 32.5 Q33 29.5 40 33.2 Q36 38 29.5 36.2 Z" fill="#F48FB1" opacity=".9"/>  <circle cx="42" cy="27" r="6.6" fill="#4FC3F7" stroke="#2B2B2B" stroke-width="1.15"/>  <circle cx="45.2" cy="29.2" r="1.9" fill="#F48FB1" opacity=".7"/>  <circle cx="44" cy="25.8" r="1.35" fill="#2B2B2B"/><circle cx="44.5" cy="25.3" r=".45" fill="#FFFFFF"/>  <path d="M47.8 25.4 L55 23.4 L48.6 29 Z" fill="#212635" stroke="#2B2B2B" stroke-width=".8" stroke-linejoin="round"/>  <path d="M30 44 l-1.5 3.2 M34.5 44.2 l0 3.4" stroke="#2B2B2B" stroke-width="1.2" stroke-linecap="round"/>  <path d="M50.5 17.5 l3.2 -3.4" stroke="#212635" stroke-width="1.9" stroke-linecap="round"/>  <path d="M42.5 11.5 h5.2" stroke="#212635" stroke-width="1.9" stroke-linecap="round"/>  <circle cx="34" cy="8.5" r="1.3" fill="#212635"/><circle cx="38" cy="8.5" r="1.3" fill="#212635"/></svg>';
+  const ICON = {
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.7l-5.6 3.1 1.3-6.2L3 9.3l6.3-.7z"/></svg>',
+    cloud: '<svg viewBox="0 0 64 40" fill="currentColor" aria-hidden="true"><ellipse cx="22" cy="26" rx="14" ry="9"/><ellipse cx="36" cy="20" rx="15" ry="12"/><ellipse cx="48" cy="27" rx="12" ry="8"/><rect x="8" y="26" width="52" height="10" rx="5"/></svg>',
+    bush: '<svg viewBox="0 0 64 40" fill="currentColor" aria-hidden="true"><ellipse cx="18" cy="30" rx="16" ry="10"/><ellipse cx="38" cy="26" rx="18" ry="13"/><ellipse cx="52" cy="31" rx="12" ry="8"/></svg>',
+    hills: '<svg viewBox="0 0 140 50" fill="currentColor" aria-hidden="true"><ellipse cx="40" cy="52" rx="50" ry="24"/><ellipse cx="105" cy="54" rx="45" ry="20" opacity=".7"/></svg>'
+  };
   const KNOWN_MILESTONES = [25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000];
 
   /* ---------- helpers ---------- */
   function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, ms || 1800); }
   const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function applyTheme() { const t = S.theme || 'auto'; const dark = t === 'dark' || (t === 'auto' && darkMQ && darkMQ.matches); document.documentElement.dataset.theme = t; document.documentElement.classList.toggle('dark', !!dark); document.querySelector('meta[name=theme-color]').content = dark ? '#171411' : '#f2ebdd'; document.documentElement.style.setProperty('--fs', (S.fontSize || 18) + 'px'); document.documentElement.dataset.anim = S.animations === false ? 'off' : 'on'; }
+  function applyTheme() { const t = S.theme || 'auto'; const dark = t === 'dark' || (t === 'auto' && darkMQ && darkMQ.matches); document.documentElement.dataset.theme = t; document.documentElement.classList.toggle('dark', !!dark); document.querySelector('meta[name=theme-color]').content = dark ? '#212635' : '#FAF8F2'; document.documentElement.style.setProperty('--fs', (S.fontSize || 18) + 'px'); document.documentElement.dataset.anim = S.animations === false ? 'off' : 'on'; }
   if (darkMQ) darkMQ.addEventListener('change', applyTheme);
   function setTitle(t, back) { $('#title').textContent = t || 'Sermo'; const b = $('#back'); b.hidden = !back; if (back) b.href = back; document.title = t && t !== 'Sermo' ? t + ' · Sermo' : 'Sermo'; }
   function nav(h) { location.hash = h; }
@@ -97,11 +104,11 @@
       const known = Object.entries(p.cards).filter(([k, c]) => k[0] === 'i' && c.state !== 0 && !c.suspended && FSRS.status(c) === 'known').length;
       const due = Object.values(p.cards).filter(c => c.state !== 0 && !c.suspended && c.due <= Date.now()).length;
       const state = n ? `<b>${plural(known, 'word')} known</b>${due ? plural(due, 'review') + ' due' : 'nothing due'}` : 'not started';
-      return `<li style="--acc:${dark ? r.accentDark : r.accent};--acc-soft:${dark ? '#2a2420' : r.accentSoft}"><a href="#/c/${r.code}"><span class="mono">${esc(r.emblem)}</span><span class="grow"><div class="native l2">${esc(r.nativeName)}</div><div class="name">${esc(r.name)}</div></span><span class="state">${state}</span></a></li>`;
+      return `<li style="--acc:${r.accent};--acc-deep:${dark ? r.accent : r.accentDeep};--acc-soft:${dark ? '#343B50' : r.accentSoft}"><a href="#/c/${r.code}"><span class="mono">${esc(r.emblem)}</span><span class="grow"><div class="native l2">${esc(r.nativeName)}</div><div class="name">${esc(r.name)}</div></span><span class="state">${state}</span></a></li>`;
     }).join('');
     const active = SERMO.registry.map(r => [r, Store.progress(r.code)]).filter(x => x[1].meta.lastAt).sort((a, b) => b[1].meta.lastAt - a[1].meta.lastAt)[0];
-    view.innerHTML = `<div class="wrap fade"><div class="mast">${BIRD}<div class="title">Sermo</div><div class="sub">Five languages, one quiet method.</div><div class="rulebar"></div></div>
-      ${active ? `<p style="text-align:center;margin:14px 0 4px"><a class="btn primary" href="#/c/${active[0].code}" style="--acc:${dark ? active[0].accentDark : active[0].accent}">Continue ${esc(active[0].name)}</a></p>` : ''}
+    view.innerHTML = `<div class="wrap fade"><div class="mast">${BIRD}<div class="title">Sermo</div><div class="sub">Five languages, one quiet method.</div></div>
+      ${active ? `<p style="text-align:center;margin:14px 0 4px"><a class="btn primary" href="#/c/${active[0].code}">Continue ${esc(active[0].name)}</a></p>` : ''}
       <ul class="contents">${rows}</ul>
       <p class="small muted" style="text-align:center;margin-top:18px"><a href="#/about">About, sources and credits</a> · <a href="#/settings">Settings</a></p></div>`;
   }
@@ -111,15 +118,20 @@
     const r = SERMO.entry(C.code);
     const st = courseStats(C, P); const started = Object.keys(P.cards).length > 0; const nu = nextUnit(C, P); const pnu = P.units[nu.id] || {};
     const weakN = Gen.weakKeys(C, P, 50).filter(k => FSRS.weakness(P.cards[k]) > 1.6).length;
+    let idx = 0;
     const levels = C.levels.map(l => {
       const units = C.unitsByLevel[l.id] || []; if (!units.length) return '';
-      const rows = units.map(u => {
-        const pu = P.units[u.id] || {}; const cur = u.id === nu.id;
-        const state = pu.completed ? '<span class="tick">✓</span>' : cur && started ? '<span class="now">next</span>' : '';
-        return `<li class="${pu.completed ? 'done' : ''}${cur ? ' cur' : ''}"><a class="row" href="#/c/${C.code}/lesson/${u.id}"><span class="num">${u.index + 1}</span><span class="ttl">${esc(u.title)}</span><span class="val">${state}</span></a><a class="info" href="#/c/${C.code}/u/${u.id}" aria-label="About this unit">i</a></li>`;
+      const stops = units.map(u => {
+        const pu = P.units[u.id] || {}; const cur = u.id === nu.id && started; const i = idx++;
+        const x = 0.5 + 0.42 * Math.sin(i * 1.05); const left = x < 0.5;
+        const cls = pu.completed ? 'done' : cur ? 'cur' : 'todo';
+        const face = pu.completed ? ICON.check : cur ? ICON.star : String(u.index + 1);
+        const deco = i % 5 === 2 ? `<span class="deco" style="top:14px;${left ? 'right:8%' : 'left:6%'}">${ICON.cloud}</span>` : i % 7 === 4 ? `<span class="deco bush" style="top:40px;${left ? 'right:10%' : 'left:8%'}">${ICON.bush}</span>` : '';
+        return `<div class="stop ${cls}${left ? ' left' : ''}" style="--x:${x.toFixed(3)}">${deco}<a class="pin" href="#/c/${C.code}/lesson/${u.id}" aria-label="${esc(u.title)}">${face}</a><a class="label" href="#/c/${C.code}/lesson/${u.id}">${esc(u.title)}</a><a class="info" href="#/c/${C.code}/u/${u.id}" aria-label="About this unit">i</a></div>`;
       }).join('');
-      return `<div class="levelhead"><h2>${esc(l.id)} · ${esc(l.title)}</h2></div><ol class="toc">${rows}</ol>`;
+      return `<div class="landmark"><span>${ICON.cloud}${esc(l.id)} <small>· ${esc(l.title)}</small></span></div>${stops}`;
     }).join('');
+    const map = `<div class="map" id="map"><svg class="path" aria-hidden="true"></svg>${levels}<div class="end">${ICON.hills}That is the whole path, for now.</div></div>`;
     const head = `<div class="chead"><span class="mono big">${esc(r.emblem)}</span><div class="grow"><div class="cname">${esc(C.meta.name)}</div><div class="cnative l2">${esc(r.nativeName)}</div></div></div>`;
     const first = C.units[0];
     const main = started
@@ -132,7 +144,17 @@
       C.code !== 'la' ? `<a href="#/c/${C.code}/listen">Listen</a>` : '',
       C.scriptPack && started ? `<a href="#/c/${C.code}/script">${esc(C.scriptPack.name)}</a>` : '',
       `<a href="#/c/${C.code}/stats">Progress</a>`].filter(Boolean).join('');
-    view.innerHTML = `<div class="wrap fade">${head}${main}<nav class="quick">${links}</nav>${levels}</div>`;
+    view.innerHTML = `<div class="wrap fade">${head}${main}<nav class="quick">${links}</nav>${map}</div>`;
+    drawPath(); window.onresize = drawPath;
+  }
+  function drawPath() {
+    const map = $('#map'); if (!map) { window.onresize = null; return; }
+    const svg = map.querySelector('svg.path'); const W = map.clientWidth, H = map.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const pts = Array.from(map.querySelectorAll('.stop')).map(st => ({ x: (0.14 + parseFloat(st.style.getPropertyValue('--x')) * 0.72) * W, y: st.offsetTop + 37, done: st.classList.contains('done') }));
+    const segs = [];
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; const my = (a.y + b.y) / 2; segs.push(`<path class="${a.done ? 'done' : 'todo'}" d="M${a.x.toFixed(1)} ${a.y} C${a.x.toFixed(1)} ${my}, ${b.x.toFixed(1)} ${my}, ${b.x.toFixed(1)} ${b.y}"/>`); }
+    svg.innerHTML = segs.join('');
   }
 
   function renderForms(it) { if (!it.forms) return ''; const rows = Object.entries(it.forms).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)} ${spkBtn(C.code, v, 'small', 'style="width:28px;height:28px"')}</td></tr>`).join(''); return `<div class="tblwrap forms"><table class="gram">${it.formsTitle ? `<caption class="muted small" style="text-align:left">${esc(it.formsTitle)}</caption>` : ''}<tbody>${rows}</tbody></table></div>`; }
@@ -469,7 +491,7 @@
       const credit = ex.tatoeba ? `<div class='small muted'>Recorded by ${esc(ex.by || 'a Tatoeba contributor')} · ${esc(ex.lic || '')}</div>` : '';
       const l1 = (ex.sentence && (verdict !== 'right' || ex.type === 'listen') && ex.dir !== 'l1') ? `<div class="en">${esc(ex.sentence.l1)}</div>` : (ex.item && verdict !== 'right' && ex.dir !== 'l1' && !ex.form ? `<div class="en">${esc(ex.item.l1)}</div>` : '');
       const headline = verdict === 'right' ? pick(['Correct', 'Yes', 'Right', 'Good']) : verdict === 'almost' ? (note === 'Accents' ? 'Right, mind the accents' : note === 'Check the article' || note === 'Articles' ? 'Right, mind the article' : note === 'Romanised' ? 'Right (romanised)' : 'Nearly, check the spelling') : 'Not quite';
-      this.foot.innerHTML = `<div class="grow"><div class="feedback ${verdict}"><div class="head">${headline}</div>${big}${sub}${l1}${credit}${why ? `<div class="links">${why}</div>` : ''}</div><div class="row" style="margin-top:10px"><button class="btn primary grow" id="go">Continue</button><span class="kbhint">Enter ↵</span></div></div>`;
+      this.foot.innerHTML = `<div class="grow"><div class="feedback ${verdict}"><div class="head">${headline}</div>${big}${sub}${l1}${credit}${why ? `<div class="links">${why}</div>` : ''}</div><div class="row" style="margin-top:10px"><button class="btn ${ok ? 'good' : verdict === 'almost' ? 'primary' : 'again'} grow" id="go">Continue</button><span class="kbhint">Enter ↵</span></div></div>`;
       this.go = () => this.next(); $('#go').onclick = this.go;
       this.foot.querySelectorAll('[data-why]').forEach(a => a.onclick = e => { e.preventDefault(); const g = C.grammar[a.dataset.why]; sheet(`<h2>${esc(g.title)}</h2>${MD.render(g.body)}`); });
       if (ok && S.autoAdvance > 0) { const delay = ex.type === 'listen' ? S.autoAdvance + 500 : S.autoAdvance; this.advT = setTimeout(() => { if (this.answered && this.go) this.go(); }, delay); }
