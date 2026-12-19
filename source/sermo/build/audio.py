@@ -192,7 +192,9 @@ def vowel_groups(low):
         else: i += 1
     return groups
 def respell_word(w):
-    low = w.lower(); g = vowel_groups(low)
+    low = w.lower()
+    if len(low) <= 1: return w                                     # abbreviations like 'H. S. E.': let the voice spell the letter
+    g = vowel_groups(low)
     stress = None
     if len(g) >= 3: stress = len(g) - 2 if g[-2][2] else len(g) - 3
     elif len(g) == 2: stress = 0
@@ -209,6 +211,7 @@ def respell_word(w):
     acc = {'a': 'à', 'e': 'è', 'i': 'ì', 'o': 'ò', 'u': 'ù'}
     t = re.sub(r'([aeiou])\*', lambda m: acc[m.group(1)], t)
     t = t.replace('*', '')
+    if not t: return w
     if w[0].isupper(): t = t[0].upper() + t[1:]
     return t
 
