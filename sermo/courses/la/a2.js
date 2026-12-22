@@ -9,12 +9,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.decl-4-5',
         title: 'The fourth and fifth declensions',
-        body: 'The fourth declension has stems in **-u**; its nouns are mostly masculine (**exercitus, frūctus**), but **manus** and **domus** are feminine. The fifth has stems in **-ē** and is mostly feminine; **diēs** is masculine.\n\n| | 4th manus (f) | 5th diēs (m) | 5th rēs (f) |\n|---|---|---|---|\n| nom. sg. | man**us** | di**ēs** | r**ēs** |\n| acc. sg. | man**um** | di**em** | r**em** |\n| gen. sg. | man**ūs** | di**ēī** | r**eī** |\n| dat. sg. | man**uī** | di**ēī** | r**eī** |\n| abl. sg. | man**ū** | di**ē** | r**ē** |\n| nom./acc. pl. | man**ūs** | di**ēs** | r**ēs** |\n| gen. pl. | man**uum** | di**ērum** | r**ērum** |\n| dat./abl. pl. | man**ibus** | di**ēbus** | r**ēbus** |\n\n**domus** "house, home" mixes the 4th and 2nd declensions and has three special forms: **domī** at home, **domum** (to) home, **domō** from home, used without a preposition.'
+        body: 'The last two declensions: the fourth (**-us**, gen. **-ūs**) and the fifth (**-ēs**, gen. **-ēī**).\n\n- **Manūs lavā!** Wash your hands!\n- **Diēs longus est.** The day is long.\n\n| | manus (f) | diēs (m) |\n|---|---|---|\n| nom. | manus / manūs | diēs / diēs |\n| acc. | manum / manūs | diem / diēs |\n| gen. | manūs / manuum | diēī / diērum |\n| dat. | manuī / manibus | diēī / diēbus |\n| abl. | manū / manibus | diē / diēbus |\n\nMost fourth-declension nouns are masculine; **manus** and **domus** are feminine. **rēs** goes like **diēs** (gen. **reī**). **domus** alone: **domī** at home, **domum** home, **domō** from home.',
+        checks: [
+          { q: 'Which is the genitive singular of "manus"?', options: ['manūs', 'manuī', 'manum'], answer: 0, why: 'The fourth-declension genitive singular ends in -ūs.' },
+          { q: 'Pick the ablative of "diēs".', options: ['diem', 'diē', 'diēī'], answer: 1, why: 'The fifth-declension ablative singular is -ē.' },
+          { q: 'What does "domī" mean?', options: ['from home', 'home (to)', 'at home'], answer: 2, why: 'domī at home, domum home(wards), domō from home.' }
+        ]
       },
       {
         id: 'la.g.time-expressions',
         title: 'Saying when and how long',
-        body: 'The time **at which** something happens is in the ablative, without a preposition: **hōrā sextā** at the sixth hour, **nocte** at night, **eō diē** on that day, **annō** in the year.\n\nThe time **during which** (duration) is in the accusative: **trēs hōrās** for three hours, **multōs annōs** for many years.\n\n- **Mane puerī ad lūdum eunt; nocte dormiunt.** In the morning the boys go to school; at night they sleep.\n- **Via longa est: multās hōrās ambulāmus.** The road is long: we walk for many hours.\n\n> The Roman day from sunrise to sunset was divided into twelve hours, **hōra prīma** to **hōra duodecima**, so an hour was longer in summer than in winter. **Quandō?** asks "when?".'
+        body: 'Time **when** goes in the ablative, time **how long** in the accusative, both without a preposition.\n\n- **Hōrā sextā cēnāmus.** We dine at the sixth hour.\n- **Nocte dormiunt.** They sleep at night.\n- **Multās hōrās ambulāmus.** We walk for many hours.\n- **Multōs annōs ibi habitāvit.** He lived there for many years.\n\n> **Quandō?** asks "when?"; **quam diū?** asks "how long?".',
+        checks: [
+          { q: '"We dine at the sixth hour." Which form?', options: ['Hōrā sextā', 'Hōram sextam'], answer: 0, why: 'Time when goes in the ablative.' },
+          { q: 'Which says "for many years"?', options: ['multīs annīs', 'multōs annōs', 'multōrum annōrum'], answer: 1, why: 'Time how long goes in the accusative.' },
+          { q: 'Which asks "how long?"', options: ['Quandō?', 'Quam diū?'], answer: 1, why: 'quandō asks when; quam diū asks how long.' }
+        ]
       }
     ],
     items: [
@@ -86,12 +96,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.adj-3',
         title: 'Adjectives of the third declension',
-        body: 'Adjectives such as **fortis** "brave", **omnis** "every, all", **brevis** "short" follow the third declension, with **-ī** in the ablative singular, **-ium** in the genitive plural and **-ia** in the neuter plural. Most have one form for masculine and feminine and another for the neuter nominative/accusative.\n\n| | m/f sg. | n sg. | m/f pl. | n pl. |\n|---|---|---|---|---|\n| nom. | fortis | forte | fortēs | fortia |\n| acc. | fortem | forte | fortēs | fortia |\n| gen. | fortis | fortis | fortium | fortium |\n| dat. | fortī | fortī | fortibus | fortibus |\n| abl. | fortī | fortī | fortibus | fortibus |\n\nSome have a single nominative for all genders: **ingēns** (gen. **ingentis**) "huge", **fēlīx** (**fēlīcis**) "happy, lucky". A few have three: **celer, celeris, celere** "swift". Remember that the adjective and its noun need not share a declension: **puer fortis, puella fortis, oppidum forte, servus fēlīx, rēs omnēs**.'
+        body: 'Adjectives like **fortis** brave, **omnis** all and **brevis** short take third-declension endings: ablative **-ī**, genitive plural **-ium**, neuter plural **-ia**.\n\n- **Puer fortis est.** The boy is brave.\n- **Omnēs puellae cantant.** All the girls sing.\n\n| | m/f | n |\n|---|---|---|\n| nom. | fortis / fortēs | forte / fortia |\n| acc. | fortem / fortēs | forte / fortia |\n| gen. | fortis / fortium | fortis / fortium |\n| dat. | fortī / fortibus | fortī / fortibus |\n| abl. | fortī / fortibus | fortī / fortibus |\n\n**ingēns, ingentis** huge and **fēlīx, fēlīcis** happy have one nominative for all genders.',
+        checks: [
+          { q: 'Pick the ablative singular of "fortis".', options: ['forte', 'fortī', 'fortem'], answer: 1, why: 'Third-declension adjectives have ablative -ī.' },
+          { q: 'Which is the neuter plural of "omnis"?', options: ['omnēs', 'omnium', 'omnia'], answer: 2, why: 'Neuter plural nominative and accusative end in -ia.' },
+          { q: '"Brave girls" in the nominative?', options: ['puellae fortēs', 'puellae fortia', 'puellae fortis'], answer: 0, why: 'Feminine plural nominative of fortis is fortēs; -ia is neuter.' }
+        ]
       },
       {
         id: 'la.g.decl-3-neuter-istem',
         title: 'Third-declension neuters and i-stems',
-        body: 'Neuters have the same form in the nominative and accusative; the plural ends in **-a**: **corpus, corporis** (pl. **corpora**), **caput, capitis** (pl. **capita**), **cor, cordis** (pl. **corda**), **ōs, ōris** "mouth" (pl. **ōra**).\n\nNeuter i-stems end in **-e, -al, -ar** and have **-ī** in the ablative singular, **-ia** in the plural and **-ium** in the genitive plural, exactly like the adjectives above: **mare, maris**, abl. **marī**, pl. **maria**, gen. pl. **marium**.\n\n> **dolet** "hurts" is used with the dative of the person: **Caput mihi dolet.** My head aches (literally "the head hurts to me"). **Quid tibi dolet?** What is hurting you?'
+        body: 'Third-declension neuters have the same form for nominative and accusative; the plural ends in **-a**. Neuters in **-e, -al, -ar** have ablative **-ī** and plural **-ia**.\n\n- **Corpora mīlitum fortia sunt.** The bodies of the soldiers are strong. (**corpus, corporis**)\n- **In marī nāvigāmus.** We sail on the sea. (**mare, maris**, pl. **maria**)\n- **Caput mihi dolet.** My head aches, literally "hurts to me". (**caput, capitis**)\n\n> **dolet** takes the dative of the person: **Quid tibi dolet?** What is hurting you?',
+        checks: [
+          { q: 'Which is the plural of "corpus"?', options: ['corporēs', 'corpora', 'corporia'], answer: 1, why: 'Third-declension neuters have plural -a.' },
+          { q: '"On the sea" is ...', options: ['in mare', 'in maris', 'in marī'], answer: 2, why: 'Neuters in -e take ablative -ī.' },
+          { q: '"My head aches." Which form?', options: ['Caput mihi dolet.', 'Caput mē dolet.'], answer: 0, why: 'dolet takes the dative of the person.' }
+        ]
       }
     ],
     items: [
@@ -160,12 +180,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.imperfect',
         title: 'The imperfect tense',
-        body: 'The imperfect describes a past state, a repeated action, or an action in progress: **habitābat** "lived, used to live, was living". It is formed with **-bā-** (shortened before **-m, -t, -nt**) plus the personal endings; the third and fourth conjugations insert **-ē-**.\n\n| | amāre | monēre | dīcere | capere | audīre | esse |\n|---|---|---|---|---|---|---|\n| ego | amā**bam** | monē**bam** | dīcē**bam** | capiē**bam** | audiē**bam** | eram |\n| tū | amā**bās** | monē**bās** | dīcē**bās** | capiē**bās** | audiē**bās** | erās |\n| is | amā**bat** | monē**bat** | dīcē**bat** | capiē**bat** | audiē**bat** | erat |\n| nōs | amā**bāmus** | monē**bāmus** | dīcē**bāmus** | capiē**bāmus** | audiē**bāmus** | erāmus |\n| vōs | amā**bātis** | monē**bātis** | dīcē**bātis** | capiē**bātis** | audiē**bātis** | erātis |\n| eī | amā**bant** | monē**bant** | dīcē**bant** | capiē**bant** | audiē**bant** | erant |\n\n**eō** has **ībam, ībās, ībat ...** The imperfect sets the scene; the perfect (next unit) reports the events.'
+        body: 'The imperfect says what was happening or used to happen: **habitābat** he was living. Sign **-bā-**; the third and fourth conjugations add **-ē-** before it.\n\n- **Puerī lūdēbant.** The boys were playing.\n- **Rēgēs Rōmam regēbant.** Kings ruled Rome.\n\n| | amāre | dīcere | audīre | esse |\n|---|---|---|---|---|\n| ego | amā**bam** | dīcē**bam** | audiē**bam** | eram |\n| tū | amā**bās** | dīcē**bās** | audiē**bās** | erās |\n| is | amā**bat** | dīcē**bat** | audiē**bat** | erat |\n| nōs | amā**bāmus** | dīcē**bāmus** | audiē**bāmus** | erāmus |\n| vōs | amā**bātis** | dīcē**bātis** | audiē**bātis** | erātis |\n| eī | amā**bant** | dīcē**bant** | audiē**bant** | erant |\n\nAlso **monēbam, capiēbam, ībam.**',
+        checks: [
+          { q: 'Which form is imperfect?', options: ['amat', 'amābat', 'amāvit'], answer: 1, why: 'The sign -bā- marks the imperfect.' },
+          { q: '"They were saying" is ...', options: ['dīcēbant', 'dīcunt', 'dīcēbat'], answer: 0, why: 'Third conjugation adds -ē- before -bā-; -nt is "they".' },
+          { q: 'Imperfect of "sum": "we were"?', options: ['sumus', 'erant', 'erāmus'], answer: 2, why: 'eram, erās, erat, erāmus: -mus is "we".' }
+        ]
       },
       {
         id: 'la.g.future',
         title: 'The future tense',
-        body: 'The first and second conjugations use **-b-**: **amābō, amābis, amābit, amābimus, amābitis, amābunt; monēbō ...** The third and fourth use **-a-** in the first person and **-ē-** elsewhere.\n\n| | amāre | monēre | dīcere | capere | audīre | esse | īre |\n|---|---|---|---|---|---|---|---|\n| ego | amā**bō** | monē**bō** | dīc**am** | capi**am** | audi**am** | erō | ībō |\n| tū | amā**bis** | monē**bis** | dīc**ēs** | capi**ēs** | audi**ēs** | eris | ībis |\n| is | amā**bit** | monē**bit** | dīc**et** | capi**et** | audi**et** | erit | ībit |\n| nōs | amā**bimus** | monē**bimus** | dīc**ēmus** | capi**ēmus** | audi**ēmus** | erimus | ībimus |\n| vōs | amā**bitis** | monē**bitis** | dīc**ētis** | capi**ētis** | audi**ētis** | eritis | ībitis |\n| eī | amā**bunt** | monē**bunt** | dīc**ent** | capi**ent** | audi**ent** | erunt | ībunt |\n\n> Beware: **dīcet** is future ("he will say"), **dīcit** is present. **Erit** "there will be", **erat** "there was".'
+        body: 'First and second conjugations add **-b-** (**amābō, monēbō**); third and fourth use **-a-** then **-ē-** (**dīcam, dīcēs**).\n\n- **Crās Rōmam ībimus.** Tomorrow we shall go to Rome.\n\n| | amāre | dīcere | audīre | esse |\n|---|---|---|---|---|\n| ego | amā**bō** | dīc**am** | audi**am** | erō |\n| tū | amā**bis** | dīc**ēs** | audi**ēs** | eris |\n| is | amā**bit** | dīc**et** | audi**et** | erit |\n| nōs | amā**bimus** | dīc**ēmus** | audi**ēmus** | erimus |\n| vōs | amā**bitis** | dīc**ētis** | audi**ētis** | eritis |\n| eī | amā**bunt** | dīc**ent** | audi**ent** | erunt |\n\n> **dīcet** will say, **dīcit** says. Also **capiam, ībō**.',
+        checks: [
+          { q: 'Which means "he will say"?', options: ['dīcit', 'dīcet', 'dīcēbat'], answer: 1, why: 'Third-conjugation future: dīcam, dīcēs, dīcet.' },
+          { q: '"We shall love" is ...', options: ['amāmus', 'amābāmus', 'amābimus'], answer: 2, why: 'First-conjugation future adds -b-: amābimus.' },
+          { q: 'Future of "sum": "they will be"?', options: ['erunt', 'erant', 'sunt'], answer: 0, why: 'erō, eris, erit ... erunt; erant is imperfect.' }
+        ]
       }
     ],
     items: [
@@ -232,12 +262,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.perfect',
         title: 'The perfect tense',
-        body: 'The perfect reports a completed action: **vēnit** "he came, he has come". It is built on the **perfect stem**, which is the third principal part minus **-ī**, and has its own set of endings, the same for every verb.\n\n| | endings | amāre: amāv- | venīre: vēn- | esse: fu- |\n|---|---|---|---|---|\n| ego | **-ī** | amāvī | vēnī | fuī |\n| tū | **-istī** | amāvistī | vēnistī | fuistī |\n| is | **-it** | amāvit | vēnit | fuit |\n| nōs | **-imus** | amāvimus | vēnimus | fuimus |\n| vōs | **-istis** | amāvistis | vēnistis | fuistis |\n| eī | **-ērunt** | amāvērunt | vēnērunt | fuērunt |\n\nThe perfect stem is formed in several ways, so it must be learnt: **-v-** (amāvī, audīvī), **-u-** (habuī, monuī), **-s-** (scrīpsī, dīxī, mīsī), lengthened vowel (vēnī, vīdī, lēgī, cēpī), reduplication (dedī, stetī, cucurrī), or unchanged (bibī, vertī). In the plural the ending **-ēre** is sometimes found for **-ērunt** in poetry.'
+        body: 'The perfect reports a finished action: **vēnit** he came, he has come. Perfect stem (third principal part minus **-ī**) plus endings that are the same for every verb.\n\n- **Rōmulus Rōmam condidit.** Romulus founded Rome.\n- **Quid fēcistī?** What have you done?\n\n| | amāre | venīre | esse |\n|---|---|---|---|\n| ego | amāv**ī** | vēn**ī** | fu**ī** |\n| tū | amāv**istī** | vēn**istī** | fu**istī** |\n| is | amāv**it** | vēn**it** | fu**it** |\n| nōs | amāv**imus** | vēn**imus** | fu**imus** |\n| vōs | amāv**istis** | vēn**istis** | fu**istis** |\n| eī | amāv**ērunt** | vēn**ērunt** | fu**ērunt** |\n\nThe perfect stem must be learnt with each verb: **habuī, dīxī, vīdī, dedī**.',
+        checks: [
+          { q: 'Which form is perfect?', options: ['veniet', 'vēnit', 'veniēbat'], answer: 1, why: 'vēnit uses the perfect stem vēn- and the ending -it.' },
+          { q: '"You (sg.) have loved" is ...', options: ['amāvistī', 'amāvistis', 'amāvit'], answer: 0, why: '-istī is the second person singular perfect ending.' },
+          { q: 'Which is "they were" in the perfect?', options: ['erant', 'fuit', 'fuērunt'], answer: 2, why: 'The perfect stem of sum is fu-; -ērunt is "they".' }
+        ]
       },
       {
         id: 'la.g.perfect-vs-imperfect',
         title: 'Perfect or imperfect?',
-        body: 'The imperfect paints the background (what was going on, what used to be); the perfect states the events that moved the story on.\n\n- **Puerī in hortō lūdēbant. Subitō canis vēnit.** The boys were playing in the garden. Suddenly a dog came.\n- **Rōmulus Rōmam condidit.** Romulus founded Rome. (a single completed act)\n- **Rēgēs Rōmam multōs annōs rēxērunt.** Kings ruled Rome for many years. (a period viewed as a closed whole)\n\nIn conversation the perfect also translates the English present perfect: **Quid fēcistī?** What have you done? / What did you do? **Vīdī.** I have seen it.\n\n> Principal parts: **mittō, mittere, mīsī, missum**. The fourth part (the supine) will be needed for the passive and the participles.'
+        body: 'The imperfect paints the background; the perfect states the events that move the story on.\n\n- **Puerī lūdēbant. Subitō canis vēnit.** The boys were playing. Suddenly a dog came.\n- **Rēgēs Rōmam multōs annōs rēxērunt.** Kings ruled Rome for many years. (a closed period, so perfect)\n- **Quid fēcistī? Vīdī.** What did you do? / What have you done? I saw it.\n\n> Learn verbs with all four principal parts: **mittō, mittere, mīsī, missum**. The fourth is needed later for the passive.',
+        checks: [
+          { q: '"The boys were playing" (background):', options: ['Puerī lūsērunt.', 'Puerī lūdēbant.'], answer: 1, why: 'Background action takes the imperfect.' },
+          { q: '"Suddenly a dog came." Which tense?', options: ['canis vēnit', 'canis veniēbat'], answer: 0, why: 'An event that moves the story on is perfect.' },
+          { q: 'Which is the fourth principal part of "mittō"?', options: ['mittere', 'mīsī', 'missum'], answer: 2, why: 'The fourth part, missum, is needed for the passive.' }
+        ]
       }
     ],
     items: [
@@ -305,12 +345,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.demonstratives',
         title: 'hic, ille, is',
-        body: '**hic, haec, hoc** "this" points to what is near the speaker; **ille, illa, illud** "that" to what is far or well known; **is, ea, id** is the weak "he, she, it; that" used to refer back. All are used both as pronouns and as adjectives (**hic puer, illa puella**).\n\n| | hic | haec | hoc | ille | illa | illud | is | ea | id |\n|---|---|---|---|---|---|---|---|---|---|\n| nom. | hic | haec | hoc | ille | illa | illud | is | ea | id |\n| acc. | hunc | hanc | hoc | illum | illam | illud | eum | eam | id |\n| gen. | huius | huius | huius | illīus | illīus | illīus | eius | eius | eius |\n| dat. | huic | huic | huic | illī | illī | illī | eī | eī | eī |\n| abl. | hōc | hāc | hōc | illō | illā | illō | eō | eā | eō |\n| nom. pl. | hī | hae | haec | illī | illae | illa | eī | eae | ea |\n| acc. pl. | hōs | hās | haec | illōs | illās | illa | eōs | eās | ea |\n| gen. pl. | hōrum | hārum | hōrum | illōrum | illārum | illōrum | eōrum | eārum | eōrum |\n| dat./abl. pl. | hīs | hīs | hīs | illīs | illīs | illīs | eīs | eīs | eīs |\n\n**iste, ista, istud** "that (of yours)" declines like **ille** and is often contemptuous: **iste servus!** that slave of yours! **īdem, eadem, idem** "the same" is **is** + **-dem**. **ipse, ipsa, ipsum** "himself, herself, itself; the very" declines like **ille** (gen. **ipsīus**).'
+        body: '**hic** this (near me), **ille** that (far away), **is** he, she, it, used alone or with a noun.\n\n- **Hic liber meus est.** This book is mine.\n- **Eam amō.** I love her.\n\n| | hic | ille | is |\n|---|---|---|---|\n| nom. | hic haec hoc | ille illa illud | is ea id |\n| acc. | hunc hanc hoc | illum illam illud | eum eam id |\n| gen. | huius | illīus | eius |\n| dat. | huic | illī | eī |\n| abl. | hōc hāc hōc | illō illā illō | eō eā eō |\n\nPlurals go like **bonī, -ae, -a**: **hī, hae, haec; illī, -ae, -a; eī, eae, ea**.',
+        checks: [
+          { q: 'Which means "this book" (near me)?', options: ['hic liber', 'ille liber', 'is liber'], answer: 0, why: 'hic means this, near the speaker; ille that, far away.' },
+          { q: '"I love her" is ...', options: ['Eum amō.', 'Eam amō.', 'Eius amō.'], answer: 1, why: 'eam is the feminine accusative of is, ea, id.' },
+          { q: 'Pick the genitive of "ille".', options: ['illī', 'illīus', 'illō'], answer: 1, why: 'Genitive singular of ille is illīus for all genders.' }
+        ]
       },
       {
         id: 'la.g.reflexive-possessives',
         title: 'The reflexive se and suus; eius; noster and vester',
-        body: 'The reflexive pronoun refers back to the subject of its clause: acc./abl. **sē**, gen. **suī**, dat. **sibi**, the same in singular and plural. **Mārcus sē videt** Marcus sees himself. **Puerī sibi cibum capiunt** the boys take food for themselves.\n\nThe possessive **suus, -a, -um** "his/her/their own" also refers to the subject: **Iūlius uxōrem suam amat** Iulius loves his (own) wife. For "his/her/its" referring to someone else use the genitive of **is**: **eius** (one owner), **eōrum / eārum** (several owners): **Uxor eius Aemilia est** His wife is Aemilia.\n\n**noster, nostra, nostrum** "our" and **vester, vestra, vestrum** "your (pl.)" decline like **pulcher**.\n\n- **Haec est domus nostra; illa domus vestra est.**\n- **Nēmō in vīllā est; nihil audiō.** Nobody is at the villa; I hear nothing. (**nēmō**, acc. **nēminem**; **nihil** indeclinable)'
+        body: '**sē** and **suus** point back to the subject of their own sentence; for someone else\'s "his, her, their" use **eius / eōrum**.\n\n- **Mārcus sē videt.** Marcus sees himself.\n- **Iūlius uxōrem suam amat.** Iulius loves his own wife.\n- **Uxor eius Aemilia est.** His wife is Aemilia.\n\n**sē** (acc./abl.), **sibi** (dat.), **suī** (gen.) are the same for singular and plural.\n\n**noster, nostra, nostrum** our and **vester, vestra, vestrum** your (plural) decline like **pulcher**: **Haec est domus nostra.** This is our house.',
+        checks: [
+          { q: '"Iulius loves his own wife":', options: ['uxōrem suam', 'uxōrem eius'], answer: 0, why: 'suus points back to the subject, Iulius.' },
+          { q: '"His wife is Aemilia" (someone else\'s wife):', options: ['Uxor sua', 'Uxor eius'], answer: 1, why: 'For someone other than the subject use eius.' },
+          { q: 'Which means "our house"?', options: ['domus vestra', 'domus sua', 'domus nostra'], answer: 2, why: 'noster is our; vester is your (plural).' }
+        ]
       }
     ],
     items: [
@@ -377,7 +427,12 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.relative',
         title: 'The relative pronoun',
-        body: 'The relative pronoun **quī, quae, quod** "who, which, that" introduces a clause that describes a noun (its antecedent). It takes its **gender and number** from the antecedent, but its **case** from its role in its own clause.\n\n| | m | f | n | m pl. | f pl. | n pl. |\n|---|---|---|---|---|---|---|\n| nom. | quī | quae | quod | quī | quae | quae |\n| acc. | quem | quam | quod | quōs | quās | quae |\n| gen. | cuius | cuius | cuius | quōrum | quārum | quōrum |\n| dat. | cui | cui | cui | quibus | quibus | quibus |\n| abl. | quō | quā | quō | quibus | quibus | quibus |\n\n- **Vir, quī vīnum vendit, mercātor est.** The man who sells wine is a merchant. (quī: subject of vendit)\n- **Puella, quam vidēs, soror mea est.** The girl whom you see is my sister. (quam: object of vidēs)\n- **Fēmina, cui rosās dedī, māter mea est.** The woman to whom I gave roses is my mother.\n- **Thermae sunt aedificia in quibus Rōmānī sē lavant.** Baths are buildings in which the Romans wash.\n\nThe same forms serve as the interrogative adjective: **Quem librum legis?** Which book are you reading? (The pronoun "who? what?" is **quis? quid?**.)'
+        body: '**quī, quae, quod** who, which, that describes a noun; gender and number come from that noun, case from its job in its own clause.\n\n- **Vir quī vīnum vendit mercātor est.** The man who sells wine is a merchant. (subject)\n- **Puella quam vidēs soror mea est.** The girl you see is my sister. (object)\n\n| | m | f | n |\n|---|---|---|---|\n| nom. | quī | quae | quod |\n| acc. | quem | quam | quod |\n| gen. | cuius | cuius | cuius |\n| dat. | cui | cui | cui |\n| abl. | quō | quā | quō |\n\nPlural: **quī, quae, quae; quōs, quās, quae; quōrum, quārum, quōrum; quibus**.',
+        checks: [
+          { q: '"The girl whom you see":', options: ['Puella quae vidēs', 'Puella quam vidēs', 'Puella cui vidēs'], answer: 1, why: 'quam is accusative: the girl is the object of vidēs.' },
+          { q: '"The man who sells wine":', options: ['Vir quem', 'Vir cuius', 'Vir quī'], answer: 2, why: 'quī is masculine nominative: the man is the subject of vendit.' },
+          { q: 'Which is the genitive of "quī"?', options: ['cuius', 'cui', 'quō'], answer: 0, why: 'cuius is genitive, cui dative, quō ablative.' }
+        ]
       }
     ],
     items: [
@@ -443,12 +498,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.comparison',
         title: 'Comparative and superlative',
-        body: 'The comparative adds **-ior** (m/f) / **-ius** (n) to the stem and declines like a third-declension consonant stem (gen. **-iōris**, abl. **-iōre**, n pl. **-iōra**). The superlative adds **-issimus, -a, -um**.\n\n| | positive | comparative | superlative |\n|---|---|---|---|\n| long | longus | longior, longius | longissimus |\n| brave | fortis | fortior, fortius | fortissimus |\n| beautiful | pulcher | pulchrior | pulch**errimus** |\n| easy | facilis | facilior | fac**illimus** |\n\nAdjectives in **-er** form the superlative in **-errimus**; **facilis, difficilis, similis** in **-illimus**. The most common adjectives are irregular:\n\n| bonus | melior | optimus |\n|---|---|---|\n| malus | peior | pessimus |\n| magnus | maior | maximus |\n| parvus | minor | minimus |\n| multus | plūs (n, + gen.) | plūrimus |\n\n"Than" is **quam** with the same case on both sides (**Rōma maior est quam Capua**), or the ablative alone (**Mārcus fortior est frātre**). **quam** + superlative = "as ... as possible": **quam celerrimē**, as quickly as possible. The superlative also means "very": **vir fortissimus**, a very brave man.'
+        body: 'Comparative: stem + **-ior** (neuter **-ius**), "more, -er". Superlative: stem + **-issimus, -a, -um**, "most, -est, very".\n\n- **Rōma maior est quam Capua.** Rome is bigger than Capua.\n- **Mārcus fortior est frātre.** Marcus is braver than his brother.\n\n| | comparative | superlative |\n|---|---|---|\n| longus | longior | longissimus |\n| pulcher | pulchrior | pulcherrimus |\n| facilis | facilior | facillimus |\n| bonus | melior | optimus |\n| malus | peior | pessimus |\n| magnus | maior | maximus |\n| parvus | minor | minimus |\n\n"Than" is **quam** (same case on both sides) or the ablative alone. The comparative declines like a third-declension noun: gen. **longiōris**, neuter pl. **longiōra**.',
+        checks: [
+          { q: 'Which means "braver"?', options: ['fortis', 'fortior', 'fortissimus'], answer: 1, why: 'Stem + -ior gives the comparative, "more, -er".' },
+          { q: 'Superlative of "bonus"?', options: ['melior', 'maximus', 'optimus'], answer: 2, why: 'bonus, melior, optimus; maximus belongs to magnus.' },
+          { q: '"Rome is bigger than Capua":', options: ['maior quam Capua', 'maior quam Capuam'], answer: 0, why: 'quam keeps the same case on both sides: Rōma ... Capua.' }
+        ]
       },
       {
         id: 'la.g.adverbs',
         title: 'Adverbs and their comparison',
-        body: 'Adverbs are formed from first/second-declension adjectives with **-ē** (**longē, pulchrē, miserē**) and from third-declension adjectives with **-iter** (**fortiter, celeriter, breviter**). A few are irregular: **bene** well, **male** badly, **facile** easily, **multum** much.\n\nThe comparative adverb is the neuter singular of the comparative adjective (**longius, fortius, celerius, melius, peius, magis, minus, plūs**); the superlative adverb ends in **-ē** (**longissimē, fortissimē, celerrimē, optimē, pessimē, maximē, minimē**).\n\n- **Celerius curre!** Run faster!\n- **Optimē respondistī.** You answered excellently.\n\n**tam ... quam** = as ... as; **etiam** = even, also, still (with comparatives: **etiam maior**, even bigger).'
+        body: 'Adverbs come from adjectives: **-ē** for the first/second declension (**longē, pulchrē**), **-iter** for the third (**fortiter, celeriter**). Irregular: **bene** well, **male** badly, **facile** easily, **multum** much.\n\nThe comparative adverb is the neuter comparative (**longius, fortius, melius, peius**); the superlative adverb ends in **-ē** (**longissimē, celerrimē, optimē**).\n\n- **Celerius curre!** Run faster!\n- **Optimē respondistī.** You answered excellently.\n\n**tam ... quam** as ... as; **quam** + superlative: **quam celerrimē** as quickly as possible.',
+        checks: [
+          { q: 'Adverb from "fortis"?', options: ['fortiter', 'fortē'], answer: 0, why: 'Third-declension adjectives make adverbs in -iter.' },
+          { q: '"Run faster!"', options: ['Celeriter curre!', 'Celerius curre!', 'Celerrimē curre!'], answer: 1, why: 'The comparative adverb is the neuter comparative: celerius.' },
+          { q: 'What does "quam celerrimē" mean?', options: ['rather quickly', 'more quickly', 'as quickly as possible'], answer: 2, why: 'quam + superlative means "as ... as possible".' }
+        ]
       }
     ],
     items: [
@@ -518,12 +583,21 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.passive-present-system',
         title: 'The passive: present, imperfect, future',
-        body: 'The passive has its own personal endings, which replace the active ones on the same stems: **-r, -ris, -tur, -mur, -minī, -ntur**.\n\n| | present | imperfect | future |\n|---|---|---|---|\n| ego | amo**r** | amāba**r** | amābo**r** |\n| tū | amā**ris** | amābā**ris** | amābe**ris** |\n| is | amā**tur** | amābā**tur** | amābi**tur** |\n| nōs | amā**mur** | amābā**mur** | amābi**mur** |\n| vōs | amā**minī** | amābā**minī** | amābi**minī** |\n| eī | ama**ntur** | amāba**ntur** | amābu**ntur** |\n\nOther conjugations: **monēris, monētur; dīceris, dīcitur, dīcuntur; caperis, capitur, capiuntur; audīris, audītur, audiuntur**. Future of the 3rd/4th: **dīcar, dīcēris, dīcētur ...; audiar, audiēris, audiētur ...** Note the second person **-ris** forms: present **dīceris** (short e) but future **dīcēris** (long ē).\n\nThe passive infinitive ends in **-rī** (**amārī, monērī, audīrī**) but in the third conjugation in **-ī** alone: **dīcī, capī**. **Verba magistrī audīrī dēbent.** The words of the teacher must be heard.'
+        body: 'The passive uses the same stems with its own endings: **-r, -ris, -tur, -mur, -minī, -ntur**.\n\n- **Ager ab agricolā arātur.** The field is ploughed by the farmer.\n- **Ā magistrō laudābāris.** You were being praised by the teacher.\n\n| | present | imperfect | future |\n|---|---|---|---|\n| ego | amo**r** | amāba**r** | amābo**r** |\n| tū | amā**ris** | amābā**ris** | amābe**ris** |\n| is | amā**tur** | amābā**tur** | amābi**tur** |\n| nōs | amā**mur** | amābā**mur** | amābi**mur** |\n| vōs | amā**minī** | amābā**minī** | amābi**minī** |\n| eī | ama**ntur** | amāba**ntur** | amābu**ntur** |\n\nOther conjugations: **monētur; dīcitur, dīcuntur** (future **dīcētur**); **capitur; audītur**. Passive infinitive: **amārī, monērī, audīrī**, but **dīcī, capī**.',
+        checks: [
+          { q: '"The field is ploughed":', options: ['Ager arat.', 'Ager arātur.', 'Ager arābātur.'], answer: 1, why: '-tur is the third person singular passive; present stem arā-.' },
+          { q: 'Which means "you were being praised"?', options: ['laudāris', 'laudāberis', 'laudābāris'], answer: 2, why: 'The imperfect passive adds -bā- and then -ris.' },
+          { q: 'Passive infinitive of "dīcere"?', options: ['dīcī', 'dīcerī'], answer: 0, why: 'Third-conjugation passive infinitives end in a bare -ī: dīcī.' }
+        ]
       },
       {
         id: 'la.g.agent-means',
         title: 'Agent and means',
-        body: 'The **person** by whom the action is done stands in the ablative with **ā/ab**: **Ager ab agricolā arātur.** The field is ploughed by the farmer.\n\nThe **thing** with which it is done stands in the ablative alone, without any preposition: **Mīles gladiō vulnerātur.** The soldier is wounded with a sword. **Oculīs vidēmus.** We see with our eyes.\n\n- **Laudor ā magistrō.** I am praised by the teacher. (agent)\n- **Hostēs ferrō vincuntur, nōn verbīs.** Enemies are defeated by steel, not by words. (means)\n\nThe same ablative of means is used with active verbs: **Agricola bovibus arat.** The farmer ploughs with oxen.'
+        body: 'The person **by whom** something is done takes **ā/ab** + ablative; the thing **with which** takes the plain ablative, no preposition.\n\n- **Laudor ā magistrō.** I am praised by the teacher.\n- **Mīles gladiō vulnerātur.** The soldier is wounded with a sword.\n- **Agricola bōbus arat.** The farmer ploughs with oxen. (means, with an active verb too)',
+        checks: [
+          { q: '"I am praised by the teacher":', options: ['Laudor magistrō.', 'Laudor ā magistrō.'], answer: 1, why: 'The person by whom takes ā/ab + ablative.' },
+          { q: '"Wounded with a sword":', options: ['gladiō vulnerātur', 'ā gladiō vulnerātur'], answer: 0, why: 'A thing used as means takes the plain ablative.' }
+        ]
       }
     ],
     items: [

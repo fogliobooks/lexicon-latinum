@@ -9,12 +9,21 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.ablative-uses',
         title: 'The uses of the ablative',
-        body: 'Without a preposition the ablative expresses:\n\n- **means / instrument**: **armīs et tēlīs oppugnāvērunt** they attacked with arms and missiles\n- **manner** (with an adjective, or **cum**): **magnā celeritāte** with great speed; **cum cūrā** carefully\n- **respect**: **linguā differunt** they differ in language\n- **degree of difference** with comparatives: **multō fortiōrēs** much braver; **paulō post** a little later\n- **description** (quality, with adjective): **vir magnā virtūte** a man of great courage\n- **comparison**: **omnibus bellīs peius** worse than all wars\n- **time when / within which**: **tribus diēbus** within three days\n- **separation** with verbs of freeing, lacking, departing: **castrīs discēdere**, **metū līberāre**\n- **cause**: **metū fūgērunt** they fled out of fear\n- **absolute**: **urbe captā**\n\nWith a preposition: **ā / ab** agent, from; **ex / ē** out of; **dē** down from, about; **cum** with; **sine** without; **in** in, on; **prō** for, in front of; **sub** under. **procul / longē ā** far from.'
+        body: 'Without a preposition the ablative answers *by what? how? in what respect? by how much? when?*\n\n- **Armīs et tēlīs oppugnāvērunt.** They attacked with arms and missiles. (means)\n- **Magnā celeritāte vēnit.** He came with great speed. (manner)\n- **Tribus diēbus pervēnit.** He arrived within three days. (time)\n\n| use | example | |\n|---|---|---|\n| respect | **linguā differunt** | they differ in language |\n| degree of difference | **multō fortiōrēs** | much braver |\n| description | **vir magnā virtūte** | a man of great courage |\n| comparison | **omnibus bellīs peius** | worse than all wars |\n| separation | **castrīs discēdere** | to leave the camp |\n| cause | **metū fūgērunt** | they fled out of fear |',
+        checks: [
+          { q: 'Which ablative use is "magnā celeritāte vēnit"?', options: ['means', 'manner', 'cause'], answer: 1, why: '"With great speed" tells how he came: ablative of manner.' },
+          { q: 'Pick "much braver".', options: ['multīs fortiōrēs', 'multō fortiōrēs'], answer: 1, why: 'Degree of difference takes the ablative singular multō.' },
+          { q: 'Which says "worse than all wars"?', options: ['omnibus bellīs peius', 'omnia bella peius', 'omnium bellōrum peius'], answer: 0, why: 'Comparison without quam puts the thing compared in the ablative.' }
+        ]
       },
       {
         id: 'la.g.caesar-style',
         title: 'Reading Caesar',
-        body: 'Caesar writes of himself in the third person (**Caesar ... contendit**), uses the historical present for vividness, and builds long periods from ablative absolutes and **cum** clauses that lead up to a short main verb. Some conventions:\n\n- **propterea quod** "for the reason that, because" (quod causal + indicative)\n- **quam** + superlative: **quam maximīs itineribus** by the longest possible marches\n- **quibuscum** = **cum quibus** (cum follows a relative or personal pronoun)\n- **-que** often joins the last of a series: **Belgae, Aquītānī Celtaeque**\n- **obsidēs imperāre** + dative: to demand hostages from\n- **sē dēdere** + dative: to surrender to\n\n> **Hī omnēs linguā, īnstitūtīs, lēgibus inter sē differunt.** Three ablatives of respect, no "and" (asyndeton): a favourite rhythm.'
+        body: '- Caesar calls himself **Caesar**, never *I*: **Caesar in Galliam contendit.** Caesar hurried into Gaul.\n- Long sentences pile ablative absolutes and **cum** clauses before a short main verb: find the verb first, then unwind.\n- **proptereā quod** = because; **quam** + superlative = as ... as possible: **quam maximīs itineribus** by the longest possible marches.\n- **cum** follows a pronoun: **quibuscum** = with whom. **-que** joins the last item of a list: **Belgae, Aquītānī Celtaeque**.\n- Military idioms take the dative: **obsidēs imperāre** demand hostages from, **sē dēdere** surrender to.',
+        checks: [
+          { q: 'What does "quam maximīs itineribus" mean?', options: ['how long the marches were', 'by longer marches than', 'by the longest possible marches'], answer: 2, why: 'quam + superlative = as ... as possible.' },
+          { q: 'In "Belgae, Aquītānī Celtaeque", what is -que?', options: ['a question marker', '"and", joining the list'], answer: 1, why: '-que attaches to the last item of a list and means "and".' }
+        ]
       }
     ],
     items: [
@@ -79,12 +88,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.genitive-uses',
         title: 'The uses of the genitive',
-        body: '- **possessive**: **ōrātiō Cicerōnis** Cicero\'s speech\n- **subjective / objective**: **memoria amīcōrum** the memory of friends (we remember them); **metus mortis** fear of death\n- **partitive** (of the whole): **plūs virtūtis** more courage; **nihil novī** nothing new; **quid cōnsiliī?** what plan?\n- **description** (with adjective): **vir magnae virtūtis** a man of great courage\n- **characteristic** with **est**: **cuiusvīs hominis est errāre** it is (the mark) of any man to err\n- with adjectives of desire, fullness, memory: **cupidus glōriae, plēnus īrae, memor officiī**\n- with verbs of remembering, forgetting, accusing: **meminī tuī; accūsō tē furtī**\n- **value / price**: **magnī aestimāre** to value highly; **quantī cōnstat?** how much does it cost?\n- **causā / grātiā** after the genitive: **honōris causā** for the sake of honour\n\n> **nūllīus** (gen. of nūllus) supplies the genitive of **nēmō**: **nūllīus nisi īnsipientis est** it is (the mark) of no one but a fool.'
+        body: 'The genitive ties one noun to another, usually translated *of*; a few adjectives and verbs take it too.\n\n- **ōrātiō Cicerōnis** Cicero’s speech (possessive)\n- **metus mortis** fear of death (objective)\n- **nihil novī** nothing new (partitive)\n\n| use | example | |\n|---|---|---|\n| description | **vir magnae virtūtis** | a man of great courage |\n| characteristic | **cuiusvīs hominis est errāre** | anyone can make a mistake |\n| with adjectives | **cupidus glōriae, memor officiī** | eager for glory, mindful of duty |\n| with verbs | **meminī tuī** | I remember you |\n| causā | **honōris causā** | for the sake of honour |\n\n> **nūllīus** serves as the genitive of **nēmō**: **nūllīus est** it is no one’s.',
+        checks: [
+          { q: 'Which genitive is "metus mortis"?', options: ['possessive', 'objective', 'partitive'], answer: 1, why: 'Death is the object of the fear: objective genitive.' },
+          { q: 'Pick "mindful of duty".', options: ['memor officiī', 'memor officiō', 'memor officium'], answer: 0, why: 'memor takes the genitive: officiī.' },
+          { q: 'What does "honōris causā" mean?', options: ['with honour', 'in the case of honour', 'for the sake of honour'], answer: 2, why: 'causā after a genitive = for the sake of.' }
+        ]
       },
       {
         id: 'la.g.dative-uses',
         title: 'The uses of the dative',
-        body: '- **indirect object**: **librum tibi dō**\n- **possession** with **sum**: **sunt mihi multī amīcī** I have many friends\n- **purpose** and **double dative**: **auxiliō cīvibus vēnit** he came as a help to the citizens (purpose + person concerned)\n- **reference / advantage**: **patriae vīvere** to live for one\'s country; **mihi vidētur** it seems to me\n- **agent** with the gerundive: **hoc mihi faciendum est**\n- with adjectives: **cārus, grātus, similis, ūtilis, proximus, amīcus** + dat.: **virtūs omnibus cāra est**\n- with compound verbs (ad-, in-, ob-, prae-, sub-): **praestō, praesum, adsum, obstō, succurrō**\n- with intransitive verbs: **crēdō, faveō, noceō, pāreō, parcō, placeō, persuādeō, serviō, studeō, nūbō, imperō, ignōscō, invideō**\n\n**Est mihi nōmen Mārcus / Mārcō.** My name is Marcus (dative of possession, with the name in nominative or dative).'
+        body: 'The dative marks the person to or for whom something is done.\n\n- **Librum tibi dō.** I give you the book. (indirect object)\n- **Sunt mihi multī amīcī.** I have many friends. (possession)\n- **Hoc mihi faciendum est.** I must do this. (agent with the gerundive)\n\n| use | example | |\n|---|---|---|\n| purpose + person | **auxiliō cīvibus vēnit** | he came to help the citizens |\n| reference | **mihi vidētur** | it seems to me |\n| adjectives | **virtūs omnibus cāra est** | virtue is dear to all |\n| compound verbs | **praesum, adsum, obstō** | be in charge of, stand by, block |\n| intransitive verbs | **crēdō, faveō, noceō, pāreō, parcō, placeō** | trust, favour, harm, obey, spare, please |',
+        checks: [
+          { q: 'What does "Sunt mihi multī amīcī" mean?', options: ['I befriend many', 'I have many friends'], answer: 1, why: 'Dative of possession: "there are to me" = I have.' },
+          { q: '"Hoc mihi faciendum est." Who must act?', options: ['I must', 'someone else, for me'], answer: 0, why: 'With the gerundive the dative marks the agent: I must do this.' },
+          { q: 'Which verb takes the dative?', options: ['videō', 'pāreō', 'amō'], answer: 1, why: 'pāreō (obey) is one of the intransitive verbs with the dative.' }
+        ]
       }
     ],
     items: [
@@ -151,12 +170,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.impersonal-verbs',
         title: 'Impersonal verbs',
-        body: 'Some verbs are used only in the third person singular with an infinitive or a clause as their logical subject.\n\n| verb | meaning | construction |\n|---|---|---|\n| **licet** | it is allowed | + dat. + inf.: **mihi īre licet** I may go |\n| **oportet** | it is right, one ought | + acc. + inf.: **tē īre oportet** you ought to go |\n| **decet** | it is fitting | + acc.: **tē decet** it suits you |\n| **placet** | it pleases, one decides | + dat.: **mihi placet** I like it |\n| **necesse est** | it is necessary | + dat. or acc. + inf. |\n| **paenitet, pudet, taedet, miseret** | one regrets, is ashamed, is tired, pities | acc. of person + gen. of cause: **mē paenitet factī** |\n| **interest, rēfert** | it matters | gen. of person (**meā, tuā** for pronouns) |\n| **accidit, ēvenit, fit** | it happens | + ut + subjunctive |\n| **pluit, ningit, tonat** | it rains, snows, thunders | — |\n\n**Licetne?** May I? (the polite request). **Vīsne? Placetne tibi?** Do you want to? Do you like it?'
+        body: 'Some verbs appear only in the third person singular (*it ...*), with an infinitive or a clause as their real subject.\n\n- **Mihi īre licet.** I may go.\n- **Tē īre oportet.** You ought to go.\n- **Mē paenitet factī.** I regret the deed.\n\n| verb | meaning | takes |\n|---|---|---|\n| **licet** | it is allowed | dative + infinitive |\n| **oportet, decet** | one ought, it is fitting | accusative + infinitive |\n| **placet** | it pleases, one decides | dative |\n| **paenitet, pudet, taedet** | one regrets, is ashamed, is tired | accusative of person + genitive of cause |\n| **accidit, fit** | it happens | **ut** + subjunctive |\n\n> **Licetne?** May I? **Placetne tibi?** Do you like it?',
+        checks: [
+          { q: 'Pick "I may go".', options: ['Mē īre licet', 'Mihi īre licet'], answer: 1, why: 'licet takes the dative of the person: mihi.' },
+          { q: 'Pick "You ought to go".', options: ['Tē īre oportet', 'Tibi īre oportet'], answer: 0, why: 'oportet takes accusative + infinitive: tē īre.' },
+          { q: 'What does "Mē paenitet factī" mean?', options: ['The deed pleases me', 'I regret the deed', 'I did the deed'], answer: 1, why: 'paenitet: accusative of the person, genitive of the cause.' }
+        ]
       },
       {
         id: 'la.g.dative-verbs',
         title: 'Verbs with the dative',
-        body: 'Many verbs that take a direct object in English govern the dative in Latin, because their original sense is "be ... to/for someone": **noceō** harm, **faveō** favour, **placeō** please, **pāreō** obey, **parcō** spare, **crēdō** trust, **imperō** command, **persuādeō** persuade, **serviō** serve, **studeō** be eager for, **nūbō** marry (of a woman), **invideō** envy, **ignōscō** forgive, **īrāscor** be angry with, **succurrō / subveniō** come to the aid of.\n\n- **Mulier mea nūllī nūbere māvult quam mihi.** My woman prefers to marry no one rather than me.\n- **Sī tibi dī favent.** If the gods favour you.\n\nIn the passive these verbs become impersonal, the dative remaining: **mihi parcitur** I am spared; **eī invidētur** he is envied; **tibi crēditur** you are believed.\n\n> The poets write **mī** for **mihi** (**dā mī bāsia mīlle**), **-īs** for **-ēs** in the accusative plural, and drop final **-s** or elide vowels for metre.'
+        body: 'Some verbs that take a direct object in English take the dative in Latin, because they mean roughly *be ... to someone*: **noceō** harm, **faveō** favour, **placeō** please, **pāreō** obey, **parcō** spare, **crēdō** trust, **imperō** command, **persuādeō** persuade, **serviō** serve, **nūbō** marry (of a woman), **invideō** envy, **ignōscō** forgive.\n\n- **Sī tibi dī favent.** If the gods favour you.\n- **Mulier mea nūllī nūbere māvult quam mihi.** My woman prefers to marry no one rather than me.\n- **Mihi parcitur.** I am spared. (the passive is impersonal; the dative stays)\n\n> Poets write **mī** for **mihi**: **dā mī bāsia mīlle** give me a thousand kisses.',
+        checks: [
+          { q: 'Pick "If the gods favour you".', options: ['Sī tē dī favent', 'Sī tibi dī favent'], answer: 1, why: 'faveō takes the dative: tibi.' },
+          { q: 'What does "Mihi parcitur" mean?', options: ['I am spared', 'I spare', 'It is spared for me'], answer: 0, why: 'Dative verbs are passive only impersonally; the dative stays.' },
+          { q: 'What is "mī" in "dā mī bāsia mīlle"?', options: ['my', 'me (= mihi)', 'a thousand'], answer: 1, why: 'Poets shorten mihi to mī: give me a thousand kisses.' }
+        ]
       }
     ],
     items: [
@@ -222,12 +251,21 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.fear-prevent-doubt',
         title: 'Clauses of fearing, preventing and doubting',
-        body: 'After verbs of fearing (**timeō, metuō, vereor**) the conjunctions are reversed: **nē** = "that (something will happen)", **ut** (or **nē nōn**) = "that ... not".\n\n- **Timeō nē hostēs veniant.** I am afraid that the enemy will come.\n- **Vereor ut amīcus veniat.** I fear that my friend will not come.\n- **Metuēbam nē pater īrātus esset.** I was afraid that my father was angry.\n\nVerbs of preventing (**impediō, prohibeō, obstō, dēterreō**) take **nē**, **quōminus** or, when negated, **quīn** + subjunctive: **Nihil obstat quōminus eāmus.** Nothing prevents us from going.\n\nAfter a negated verb of doubting, **quīn** "but that" + subjunctive: **Nōn dubitō quīn vērum dīcās.** I do not doubt that you are telling the truth. **Nōn dubium est quīn ...** There is no doubt that ...\n\n> **Quis dubitat?** "who doubts?" counts as negative and takes quīn.'
+        body: 'After verbs of fearing the conjunctions are reversed: **nē** = *that*, **ut** (or **nē nōn**) = *that ... not*.\n\n- **Timeō nē hostēs veniant.** I am afraid the enemy will come.\n- **Vereor ut amīcus veniat.** I fear my friend will not come.\n- **Metuēbam nē pater īrātus esset.** I was afraid my father was angry.\n\nVerbs of preventing (**impediō, prohibeō, obstō**) take **nē** or **quōminus**; a negated verb of doubting takes **quīn**:\n\n- **Nihil obstat quōminus eāmus.** Nothing stops us going.\n- **Nōn dubitō quīn vērum dīcās.** I do not doubt that you are telling the truth.\n\n> **Quis dubitat?** counts as negative and takes **quīn**.',
+        checks: [
+          { q: 'What does "Timeō nē hostēs veniant" mean?', options: ['I fear they won’t come', 'I fear they will come'], answer: 1, why: 'After a verb of fearing nē means "that": I fear they will come.' },
+          { q: 'Pick "I fear my friend will not come".', options: ['Vereor nē amīcus veniat', 'Vereor ut amīcus veniat'], answer: 1, why: 'ut (or nē nōn) after a fear verb = that ... not.' },
+          { q: 'Complete: Nōn dubitō ___ vērum dīcās.', options: ['quīn', 'nē', 'ut'], answer: 0, why: 'A negated verb of doubting takes quīn.' }
+        ]
       },
       {
         id: 'la.g.reading-verse',
         title: 'Reading Vergil',
-        body: 'Vergil\'s hexameter rearranges words freely: adjectives are separated from their nouns (**Lāvīnia ... lītora**), the verb may come first, and a relative clause may precede its antecedent. Read by endings, not by order, and look for the agreeing pairs.\n\nPoetic forms: accusative plural **-īs** for **-ēs** (**ferentīs** = ferentēs); third plural perfect **-ēre** for **-ērunt** (**habuēre**); **ōlli** for **illī**; omission of **esse**; genitive **-um** for **-ōrum** (**deum**); the "dative of direction" without a preposition (**Averno** = to Avernus, **Ītaliam** = to Italy). A final vowel (or vowel + m) is elided before an initial vowel: **Troia(e) qu(i)** is read as one sound.\n\nThe Greek names keep Greek endings: **Aenēās, Aenēān** (acc.), **Dīdō, Dīdōnis** or **Dīdūs**. **Danaī** = the Greeks; **Teucrī** = the Trojans; **Dītis** = of Dis, Pluto.'
+        body: '- Word order is free: adjectives sit far from their nouns (**Lāvīnia ... lītora**). Read by endings and pair up the words that agree.\n- Expect short forms: **-īs** for **-ēs** (**ferentīs**), **-ēre** for **-ērunt** (**habuēre**), **deum** for **deōrum**, **ōllī** for **illī**; **esse** is often left out.\n- Motion needs no preposition: **Ītaliam vēnit** he came to Italy; **Avernō** to Avernus.\n- A final vowel (or vowel + **m**) before a vowel is swallowed: **Trōia(e) qu(ī)**, read as one sound.\n- Greek names keep Greek endings: **Aenēān** (accusative), **Dīdō, Dīdūs**; **Danaī** = Greeks, **Teucrī** = Trojans.',
+        checks: [
+          { q: 'What is "habuēre"?', options: ['habuērunt (they had)', 'habēre (to have)'], answer: 0, why: '-ēre is a short form of -ērunt in verse.' },
+          { q: 'What does "Ītaliam vēnit" mean?', options: ['Italy came', 'He came to Italy', 'He came from Italy'], answer: 1, why: 'Poets drop the preposition: the accusative alone shows motion to.' }
+        ]
       }
     ],
     items: [
@@ -293,12 +331,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.relative-subjunctive',
         title: 'Relative clauses with the subjunctive; causal quod',
-        body: 'A relative clause takes the **subjunctive** when it does more than describe:\n\n- **characteristic** (the kind of person who): **Sunt quī dīcant ...** There are people who say ... **Nēmō est quī nesciat.** There is no one who does not know. **Dignus est quī amētur.** He deserves to be loved.\n- **purpose**: **Mīsit lēgātōs quī pācem peterent.** He sent envoys to seek peace.\n- **result** after **tam, ita, tantus**: **Nōn is sum quī hoc faciam.** I am not the man to do this.\n- inside indirect statement or another subjunctive clause (attraction).\n\n**quod / quia** "because" take the **indicative** for a fact the speaker asserts, the **subjunctive** for a reason given by someone else: **Laudātur quod bene scrīpsit** (he did write well) vs **Laudātur quod bene scrīpserit** (on the grounds that, people say, he wrote well).'
+        body: 'A relative clause takes the subjunctive when it does more than describe: it gives the *kind* of person, the *purpose*, or the *result*.\n\n- **Sunt quī dīcant ...** There are people who say ... (kind)\n- **Mīsit lēgātōs quī pācem peterent.** He sent envoys to seek peace. (purpose)\n- **Nōn is sum quī hoc faciam.** I am not the man to do this. (result)\n\n**quod / quia** *because* take the indicative for a reason the speaker vouches for, the subjunctive for a reason reported from someone else:\n\n- **Laudātur quod bene scrīpsit.** He is praised because he wrote well (and he did).\n- **Laudātur quod bene scrīpserit.** He is praised because, they say, he wrote well.',
+        checks: [
+          { q: 'What does "Mīsit lēgātōs quī pācem peterent" mean?', options: ['envoys who sought peace', 'envoys to seek peace'], answer: 1, why: 'The subjunctive in this relative clause shows purpose.' },
+          { q: 'Pick "There are people who say ...".', options: ['Sunt quī dīcant', 'Sunt quī dīcunt'], answer: 0, why: 'A generic kind of person takes the subjunctive: dīcant.' },
+          { q: '"Laudātur quod bene scrīpserit." Whose reason?', options: ['reported from someone else', 'vouched for by the speaker'], answer: 0, why: 'Subjunctive after quod marks a reason reported from someone else.' }
+        ]
       },
       {
         id: 'la.g.temporal-clauses',
         title: 'dum, donec, antequam, postquam',
-        body: '| conjunction | mood | meaning |\n|---|---|---|\n| **dum** + present indicative | indicative | while (even of past events: **dum haec geruntur**, while this was going on) |\n| **dum, dōnec, quoad** | indicative | as long as; until (a fact) |\n| **dum, dōnec** | subjunctive | until (something anticipated or intended): **exspectā dum redeam** |\n| **antequam, priusquam** | indicative | before (a fact): **antequam discessit** |\n| **antequam, priusquam** | subjunctive | before (anticipated): **antequam hostēs venīrent** |\n| **postquam, ubi, ut, simul ac** | perfect indicative | after, when, as soon as |\n| **cum** | see unit 22 | |\n\n- **Dōnec eris sōspes, multōs numerābis amīcōs.** As long as you are safe, you will count many friends. (future indicative, a fact)\n- **Dum Rōmae eram, Ovidium legēbam.** While I was in Rome, I used to read Ovid.'
+        body: '*While* and *after* take the indicative; *until* and *before* take the subjunctive when the event is only expected.\n\n- **Dum haec geruntur, Caesar vēnit.** While this was going on, Caesar came. (**dum** + present, even of the past)\n- **Dōnec eris sōspes, multōs numerābis amīcōs.** As long as you are safe, you will count many friends.\n- **Exspectā dum redeam.** Wait until I come back.\n\n| conjunction | mood | meaning |\n|---|---|---|\n| **dum** | present indicative | while |\n| **dum, dōnec, quoad** | indicative / subjunctive | as long as; until (fact / expected) |\n| **antequam, priusquam** | indicative / subjunctive | before (fact / expected) |\n| **postquam, ubi, ut, simul ac** | perfect indicative | after, when, as soon as |',
+        checks: [
+          { q: '"Dum haec geruntur, Caesar vēnit." Tense of geruntur?', options: ['present, for a past event', 'perfect'], answer: 0, why: 'dum = while takes the present indicative even of the past.' },
+          { q: 'Pick "Wait until I come back".', options: ['Exspectā dum redeō', 'Exspectā dum redeam'], answer: 1, why: '"Until" for an expected event takes the subjunctive: redeam.' },
+          { q: 'Which mood follows postquam (after)?', options: ['subjunctive', 'perfect indicative'], answer: 1, why: 'postquam, ubi, ut, simul ac take the perfect indicative.' }
+        ]
       }
     ],
     items: [
@@ -364,12 +412,21 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.conversation',
         title: 'Everyday Latin',
-        body: '| situation | Latin |\n|---|---|\n| hello / goodbye | **Salvē! Salvēte!** / **Valē! Valēte!** |\n| how are you? | **Quid agis?** — **Bene (optimē, male) valeō. Et tū?** |\n| please | **quaesō; sōdēs; sī placet; amābō tē** |\n| thank you / you are welcome | **Grātiās (tibi) agō.** — **Libenter.** / **Nihil est.** |\n| sorry | **Ignōsce mihi. / Mē paenitet.** |\n| yes | **Ita (est). Certē. Etiam. Sānē. Vērō.** or repeat the verb: **Veniō.** |\n| no | **Nōn (ita). Minimē. Nūllō modō.** or **Nōn veniō.** |\n| what time is it? | **Quota hōra est?** — **Hōra tertia (est).** |\n| how much is it? | **Quantī cōnstat?** — **Decem nummīs.** |\n| I am hungry / thirsty | **Ēsuriō. / Sitiō.** |\n| hurry! / look! | **Festīnā! / Ecce!** |\n| I don\'t understand | **Nōn intellegō. Iterum dīc, quaesō.** |\n\n**Nōnne?** expects yes (**Nōnne venīs?** You are coming, aren\'t you?), **num?** expects no. Interjections: **ecce** look, **euge** bravo, **heu / ēheu** alas, **vae** woe, **ō** O.'
+        body: 'Say these aloud until they come without thinking.\n\n- **Salvē! Quid agis?** — **Bene valeō, grātiās. Et tū?** Hello! How are you? — I am well, thanks. And you?\n- **Quantī cōnstat?** — **Decem nummīs.** How much is it? — Ten coins.\n- **Nōn intellegō. Iterum dīc, quaesō.** I do not understand. Say it again, please.\n\n| | |\n|---|---|\n| goodbye | **Valē! Valēte!** |\n| please / thank you / you’re welcome | **quaesō, sī placet** / **Grātiās agō** / **Libenter** |\n| sorry | **Ignōsce mihi.** |\n| yes / no | **Ita. Certē.** / **Minimē.** or repeat the verb: **Veniō. / Nōn veniō.** |\n| what time is it? | **Quota hōra est?** — **Hōra tertia.** |\n\n> **Nōnne venīs?** expects yes; **Num venīs?** expects no.',
+        checks: [
+          { q: 'How do you reply "I am well, thanks"?', options: ['Bene valeō, grātiās', 'Quid agis?', 'Valē!'], answer: 0, why: 'Bene valeō, grātiās answers Quid agis?' },
+          { q: '"Nōnne venīs?" expects which answer?', options: ['no', 'yes'], answer: 1, why: 'nōnne expects yes; num expects no.' },
+          { q: 'What does "Quantī cōnstat?" mean?', options: ['What time is it?', 'How much is it?'], answer: 1, why: 'Quantī cōnstat? asks the price; Quota hōra est? asks the time.' }
+        ]
       },
       {
         id: 'la.g.epigram',
         title: 'Reading an epigram',
-        body: 'Martial\'s epigrams are short poems in elegiac couplets (a hexameter followed by a pentameter) that save their point for the last words. Notice:\n\n- **nec ... nec** = neither ... nor; **nec** = and not\n- **īdem** "the same" used adverbially: "at the same time, and yet"\n- **tantum** = only; **nimis** = too, too much; **satis** = enough\n- the vocative of the person addressed, often a fictional name: **Sabidī** (vocative of Sabidius)\n- **hominem sapit** "tastes of man": **sapiō** = taste, be wise\n- **rūs in urbe**: **rūs** (n) is the countryside; **rūrī** = in the country, **rūs** = to the country, without preposition, like **domī / domum**'
+        body: '- An epigram is two to a dozen lines and saves its point for the last words: read to the end before judging.\n- The poet addresses someone by name in the vocative, often invented: **Sabidī** = Sabidius.\n- Small words carry the logic: **nec ... nec** neither ... nor; **tantum** only; **nimis** too much; **satis** enough; **īdem** and yet, at the same time.\n- Place words drop the preposition: **rūs** to the country, **rūrī** in the country, like **domum / domī**.\n- Watch for a verb with a twist: **hominem sapit** he tastes of human being (**sapiō** = taste, be wise).',
+        checks: [
+          { q: 'What does "rūrī" mean?', options: ['to the country', 'in the country', 'from the country'], answer: 1, why: 'rūrī is a locative, like domī: in the country.' },
+          { q: 'Where does an epigram keep its point?', options: ['in the last words', 'in the first line'], answer: 0, why: 'An epigram saves its sting for the last words.' }
+        ]
       }
     ],
     items: [
@@ -436,12 +493,21 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.oratio-obliqua-extended',
         title: 'Oratio obliqua in full',
-        body: 'When a whole passage is reported, everything shifts:\n\n- main statements → accusative and infinitive\n- **questions** (real ones) → accusative and infinitive or subjunctive; rhetorical questions → infinitive\n- **commands** → subjunctive (without ut), negative **nē**\n- **all subordinate clauses** (relative, temporal, causal, conditional protasis) → **subjunctive**, following the sequence of tenses from the verb of saying\n\n**Direct:** Hominēs, dum docent, discunt. → **Reported:** Seneca dīcit hominēs, dum doceant, discere.\n\n**Conditions** in indirect speech: the protasis goes into the subjunctive; the apodosis becomes a future infinitive (**-ūrum esse**) for future and ideal conditions, and **-ūrum fuisse** for unreal past ones.\n\n- **Dīxit sē, sī pecūniam habēret, librum ēmptūrum esse.** He said that if he had money he would buy the book.\n- **Caesar respondit sē eōs, quod amīcī populī Rōmānī essent, servātūrum esse.** Caesar replied that he would spare them, because they were friends of the Roman people.\n\n**Subjunctive by attraction**: a clause that is logically part of a subjunctive or infinitive clause takes the subjunctive too: **Nūntiāvit hostēs, quī castra oppugnāvissent, fūgisse.**'
+        body: 'When a whole passage is reported, statements become accusative + infinitive, and commands and all subordinate clauses go into the subjunctive.\n\n- **Hominēs, dum docent, discunt.** → **Seneca dīcit hominēs, dum doceant, discere.** Seneca says that people learn while they teach.\n- **Dīxit sē, sī pecūniam habēret, librum ēmptūrum esse.** He said that if he had money he would buy the book.\n\n| direct | reported |\n|---|---|\n| statement | accusative + infinitive |\n| command | subjunctive (no **ut**); negative **nē** |\n| subordinate clause | subjunctive, following the sequence of tenses |\n| future condition | **-ūrum esse**; unreal past: **-ūrum fuisse** |\n\n> A clause depending on a subjunctive or infinitive also takes the subjunctive: **hostēs, quī castra oppugnāvissent, fūgisse**.',
+        checks: [
+          { q: 'Report "Hominēs discunt": Seneca dīcit ...', options: ['hominēs discere', 'hominēs discant', 'hominēs discunt'], answer: 0, why: 'A reported statement becomes accusative + infinitive.' },
+          { q: 'A subordinate clause in reported speech takes which mood?', options: ['indicative', 'subjunctive'], answer: 1, why: 'All subordinate clauses in ōrātiō oblīqua go into the subjunctive.' },
+          { q: 'Reported future: "he would buy" =', options: ['ēmisse', 'emere', 'ēmptūrum esse'], answer: 2, why: 'A future in reported speech uses -ūrum esse.' }
+        ]
       },
       {
         id: 'la.g.seneca-style',
         title: 'Reading Seneca',
-        body: 'Seneca writes short, pointed sentences (**sententiae**) built on antithesis and chiasmus: **Nōn quia difficilia sunt nōn audēmus, sed quia nōn audēmus difficilia sunt.** He loves the infinitive as a noun (**vīvere mīlitāre est**), the dative of purpose (**nōn vītae sed scholae discimus**, not for life but for school), and the gerund (**timendī causa**).\n\nKey Stoic vocabulary: **virtūs** virtue (the only good), **ratiō** reason, **nātūra** nature (to be followed), **fortūna** the external world, **voluptās** pleasure (to be distrusted), **sapiēns** the wise man, **animus** the mind, **ōtium** leisure for study, **lībertās** inner freedom: **Nēmō līber est quī corporī servit.**'
+        body: '- Short, pointed sentences built on contrast: **Nōn quia difficilia sunt nōn audēmus, sed quia nōn audēmus difficilia sunt.** It is not because things are hard that we do not dare; because we do not dare, they are hard.\n- The infinitive used as a noun: **vīvere mīlitāre est** to live is to be a soldier.\n- Datives of purpose: **nōn vītae sed scholae discimus** we learn not for life but for school.\n- Stoic key words: **virtūs** virtue, **ratiō** reason, **nātūra** nature, **fortūna** outside events, **voluptās** pleasure, **sapiēns** the wise man, **ōtium** leisure for study.\n- Freedom is of the mind: **Nēmō līber est quī corporī servit.** No one is free who is a slave to the body.',
+        checks: [
+          { q: 'What does "vīvere mīlitāre est" mean?', options: ['the soldier lives', 'living is soldiering'], answer: 1, why: 'Both infinitives are used as nouns: living is soldiering.' },
+          { q: '"Nōn vītae sed scholae discimus": what case is vītae?', options: ['dative of purpose', 'genitive'], answer: 0, why: 'Dative of purpose: we learn for life, not for school.' }
+        ]
       }
     ],
     items: [
@@ -502,17 +568,27 @@ SERMO.addUnits('la', [
     id: 'la.b2.32',
     level: 'B2',
     title: 'Vulgata',
-    intro: 'The Latin Bible of Jerome (c. 400 AD) shaped the Latin of fifteen centuries. Its language is simpler than Cicero’s and shows the features of Late Latin: quod and quia clauses instead of the infinitive, ut non for ne, and a word order close to the Greek and Hebrew originals.',
+    intro: 'The Latin Bible of Jerome (c. 400 AD) shaped the Latin of fifteen centuries. Its language is simpler than Cicero’s: quod and quia clauses instead of the infinitive, ut non for ne, and a word order close to the Greek and Hebrew originals.',
     grammar: [
       {
         id: 'la.g.late-latin',
         title: 'Features of Late Latin',
-        body: '| Classical | Late / Christian Latin |\n|---|---|\n| **Dīcit sē venīre.** (acc. + inf.) | **Dīcit quod (quia) venit.** |\n| **nē + subj.** (negative purpose) | **ut nōn + subj.** |\n| **ille, ipse** demonstrative | **ille, ipse** weakening towards an article |\n| perfect **amāvit** | periphrases: **amātum habet** begin to appear |\n| **-que**, participles, subordination | **et ... et ... et** coordination, like Hebrew |\n| **ōrō, precor** | **ōrō** for pray (to God) |\n\nNew or re-used words: **ecclēsia** (church, from Greek), **episcopus**, **angelus**, **baptizō**, **spīritus**, **cāritās** (love), **peccātum** (sin), **salvātor**, **anima** (soul).\n\nVocatives and imperatives are very common: **Pater noster, quī es in caelīs, sānctificētur nōmen tuum** (jussive subjunctive: may your name be made holy).'
+        body: 'The Latin of the Vulgate is simpler than Cicero’s: it says *that* with **quod / quia**, strings clauses together with **et**, and keeps the word order of the Greek and Hebrew.\n\n- **Dīcit quia venit.** He says that he is coming. (classical: **dīcit sē venīre**)\n- **Pater noster, quī es in caelīs, sānctificētur nōmen tuum.** Our Father, who art in heaven, hallowed be thy name.\n\n| classical | Late Latin |\n|---|---|\n| **dīcit sē venīre** | **dīcit quod / quia venit** |\n| **nē** + subjunctive | **ut nōn** + subjunctive |\n| **-que**, participles | **et ... et ... et** |\n\nNew words from Greek and the Church: **ecclēsia, episcopus, angelus, baptizō, spīritus, cāritās, peccātum, anima**.',
+        checks: [
+          { q: 'Late Latin for "He says that he is coming"?', options: ['Dīcit sē venīre', 'Dīcit quia venit'], answer: 1, why: 'The Vulgate says "that" with quod or quia + a finite verb.' },
+          { q: 'Classical "nē veniat" becomes in Late Latin:', options: ['ut nōn veniat', 'quod nōn veniat'], answer: 0, why: 'Late Latin replaces nē with ut nōn.' },
+          { q: 'Which word came from Greek through the Church?', options: ['pater', 'nōmen', 'ecclēsia'], answer: 2, why: 'ecclēsia (church) is a Greek loanword of the Christian period.' }
+        ]
       },
       {
         id: 'la.g.ecclesiastical-pronunciation',
         title: 'Ecclesiastical pronunciation',
-        body: 'This course uses the restored classical pronunciation, but the Vulgate and the medieval texts of the next unit are normally read in the Italianate **ecclesiastical** pronunciation used by the Church. The main differences:\n\n| letter | classical | ecclesiastical |\n|---|---|---|\n| **c** before e, i, ae, oe | k | ch as in church (**caelum** = CHEH-loom) |\n| **g** before e, i | g | j as in gentle (**regina**) |\n| **ae, oe** | ai, oi | eh |\n| **v** | w | v |\n| **ti** + vowel | ti | tsi (**grātia** = GRAH-tsee-ah) |\n| **gn** | gn | ny (**agnus** = AH-nyoos) |\n| **h** | h | silent (except **mihi, nihil** = mee-kee, nee-kil) |\n\nVowel length is ignored; the stress rules are the same.'
+        body: 'Church Latin (the Vulgate, hymns, medieval songs) is read with Italian sounds; this course otherwise uses the classical ones.\n\n- **caelum** heaven: CHEH-loom (classical KAI-loom)\n- **grātia** grace: GRAH-tsee-ah (classical GRAH-tee-ah)\n- **agnus** lamb: AH-nyoos (classical AHG-noos)\n\n| letter | classical | ecclesiastical |\n|---|---|---|\n| **c** before e, i, ae, oe | k | ch as in *church* |\n| **g** before e, i | g | j as in *gentle* |\n| **ae, oe** | ai, oi | eh |\n| **v** | w | v |\n| **ti** + vowel | ti | tsi |\n| **h** | h | silent (**mihi, nihil** = mee-kee, nee-kil) |\n\nThe stress falls on the same syllable in both; Church Latin ignores vowel length.',
+        checks: [
+          { q: 'Church pronunciation of "caelum"?', options: ['CHEH-loom', 'KAI-loom'], answer: 0, why: 'c before ae is "ch", and ae sounds "eh".' },
+          { q: 'How does Church Latin say "grātia"?', options: ['GRAH-tee-ah', 'GRAH-tsee-ah'], answer: 1, why: 'ti before a vowel becomes tsi.' },
+          { q: 'Which letter is silent in Church Latin?', options: ['v', 'h', 'g'], answer: 1, why: 'h is silent; mihi and nihil are said mee-kee, nee-kil.' }
+        ]
       }
     ],
     items: [
@@ -578,7 +654,12 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.medieval-latin',
         title: 'Medieval Latin',
-        body: 'Medieval Latin is classical Latin spoken with a changed accent and written with changed habits:\n\n| classical | medieval |\n|---|---|\n| **ae, oe** | **e** (or **ę**): **etas, celum, pena, que** for aetās, caelum, poena, quae |\n| **ti** before a vowel | **ci**: **gracia, eciam** |\n| **mihi, nihil** | **michi, nichil** |\n| **-um, -us** abbreviated | **-ū, -9** in manuscripts |\n| **u / v** | **v** written at word start, **u** inside: **vniuersitas** |\n\nSyntax: **quod / quia / quoniam** clauses for indirect statement, **ad + gerund** for purpose, **habeō + infinitive** for obligation or future, **ille / ipse** as articles, **suus** for eius, free use of **de** for the genitive (**unus de illīs**). The vocabulary gains words from Christianity (**monachus, abbās, missa**), from Germanic languages (**guerra** war, **feudum**) and new coinages (**ūniversitās** a corporation, then a university).\n\nTo read the texts aloud use the ecclesiastical pronunciation of the previous unit. Rhymed, accentual verse replaces the classical quantitative metres: **Diēs īrae, diēs illa / solvet saeclum in favīllā.**'
+        body: 'Medieval Latin is classical Latin with changed spelling, looser syntax and new words.\n\n- **gracia, eciam, celum** = grātia, etiam, caelum\n- **Diēs īrae, diēs illa / solvet saeclum in favīllā.** Day of wrath, that day will dissolve the world in ashes. (rhymed, stress-based verse)\n- **Gaudeāmus igitur, iuvenēs dum sumus.** Let us rejoice, then, while we are young.\n\n| classical | medieval |\n|---|---|\n| **ae, oe** | **e** (**etas, pena, que**) |\n| **ti** + vowel | **ci** (**gracia**) |\n| **mihi, nihil** | **michi, nichil** |\n| **dīcit sē venīre** | **dīcit quod venit** |\n\nNew words: **monachus, abbās, missa** from the Church; **guerra** war, **feudum** fief from Germanic; **ūniversitās** a guild, then a university. Read aloud with the ecclesiastical pronunciation.',
+        checks: [
+          { q: 'Classical spelling of medieval "gracia"?', options: ['grātia', 'grācia'], answer: 0, why: 'Medieval ci stands for classical ti before a vowel.' },
+          { q: 'What is medieval "michi"?', options: ['meī', 'mīlle', 'mihi'], answer: 2, why: 'Medieval scribes wrote michi and nichil for mihi, nihil.' },
+          { q: 'Which word is Germanic, not classical?', options: ['bellum', 'guerra'], answer: 1, why: 'guerra (war) came from Germanic; bellum is classical.' }
+        ]
       }
     ],
     items: [

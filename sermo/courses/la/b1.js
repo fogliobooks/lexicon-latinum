@@ -9,12 +9,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.perfect-passive',
         title: 'The perfect passive and the participle',
-        body: 'The fourth principal part gives the **perfect passive participle**, an adjective of the first and second declension: **laudātus, -a, -um** "praised", **missus** "sent", **scrīptus** "written". The perfect passive is simply this participle plus the present of **sum**; the pluperfect passive uses the imperfect **eram**, the future perfect passive the future **erō**. The participle agrees with the subject.\n\n| | perfect | pluperfect | future perfect |\n|---|---|---|---|\n| ego | laudātus sum | laudātus eram | laudātus erō |\n| tū | laudātus es | laudātus erās | laudātus eris |\n| is / ea | laudātus / laudāta est | laudātus erat | laudātus erit |\n| nōs | laudātī sumus | laudātī erāmus | laudātī erimus |\n| vōs | laudātī estis | laudātī erātis | laudātī eritis |\n| eī / eae | laudātī / laudātae sunt | laudātī erant | laudātī erunt |\n\n- **Epistula ā Mārcō scrīpta est.** The letter was written by Marcus.\n- **Victī sumus, sed nōn captī.** We were defeated, but not captured.\n\nThe participle also stands alone as an adjective: **nūntius ā cōnsule missus** a messenger sent by the consul.'
+        body: 'The fourth principal part gives the perfect passive participle, **laudātus, -a, -um** praised. Perfect passive = participle + **sum**, pluperfect + **eram**, future perfect + **erō**; the participle agrees with the subject.\n\n- **Epistula ā Mārcō scrīpta est.** The letter was written by Marcus.\n- **Victī sumus, sed nōn captī.** We were defeated, but not captured.\n\n| | perfect | pluperfect |\n|---|---|---|\n| ego | laudātus sum | laudātus eram |\n| tū | laudātus es | laudātus erās |\n| is | laudātus est | laudātus erat |\n| nōs | laudātī sumus | laudātī erāmus |\n| vōs | laudātī estis | laudātī erātis |\n| eī | laudātī sunt | laudātī erant |',
+        checks: [
+          { q: '"The letter was written":', options: ['Epistula scrīpta est.', 'Epistula scrīptus est.', 'Epistula scrībitur.'], answer: 0, why: 'The participle agrees with epistula (feminine); est marks the perfect.' },
+          { q: '"We had been defeated":', options: ['Victī sumus.', 'Victī erāmus.', 'Victī erimus.'], answer: 1, why: 'Pluperfect passive = participle + eram, erāmus.' },
+          { q: 'Perfect passive participle of "laudō"?', options: ['laudāns', 'laudāre', 'laudātus'], answer: 2, why: 'The fourth principal part gives laudātus, -a, -um praised.' }
+        ]
       },
       {
         id: 'la.g.pluperfect-future-perfect',
         title: 'Pluperfect and future perfect active',
-        body: 'Both are formed on the perfect stem. The pluperfect ("had ...") adds the imperfect of **sum**; the future perfect ("will have ...") adds the future of **sum** (but **-erint** in the third plural).\n\n| | pluperfect | future perfect |\n|---|---|---|\n| ego | scrīps**eram** | scrīps**erō** |\n| tū | scrīps**erās** | scrīps**eris** |\n| is | scrīps**erat** | scrīps**erit** |\n| nōs | scrīps**erāmus** | scrīps**erimus** |\n| vōs | scrīps**erātis** | scrīps**eritis** |\n| eī | scrīps**erant** | scrīps**erint** |\n\n**Anteā nihil dē tē audīveram.** Before, I had heard nothing about you.\n\nLatin is precise about time: after **postquam** "after" and **ubi** "when" a past event takes the perfect, not the pluperfect: **Postquam epistulam lēgī, respondī.** After I (had) read the letter, I replied. A future event that must be completed first takes the future perfect: **Ubi epistulam accēperis, respondē!** When you (will) have received the letter, answer!'
+        body: 'Both use the perfect stem. Pluperfect ("had ...") adds **eram, erās, erat ...**; future perfect ("will have ...") adds **erō, eris, erit ...**, third plural **-erint**.\n\n- **Anteā nihil dē tē audīveram.** Before, I had heard nothing about you.\n- **Ubi epistulam accēperis, respondē!** When you have received the letter, answer!\n\n| | pluperfect | future perfect |\n|---|---|---|\n| ego | scrīps**eram** | scrīps**erō** |\n| tū | scrīps**erās** | scrīps**eris** |\n| is | scrīps**erat** | scrīps**erit** |\n| nōs | scrīps**erāmus** | scrīps**erimus** |\n| vōs | scrīps**erātis** | scrīps**eritis** |\n| eī | scrīps**erant** | scrīps**erint** |\n\n> After **postquam** and **ubi**, Latin uses the perfect, not the pluperfect: **Postquam epistulam lēgī, respondī.**',
+        checks: [
+          { q: 'Which means "I had heard"?', options: ['audīvī', 'audīveram', 'audīverō'], answer: 1, why: 'Pluperfect = perfect stem + eram.' },
+          { q: '"They will have written":', options: ['scrīpserant', 'scrīpsērunt', 'scrīpserint'], answer: 2, why: 'Future perfect third plural ends in -erint.' },
+          { q: '"After I read the letter, I answered." After postquam:', options: ['lēgī', 'lēgeram'], answer: 0, why: 'After postquam and ubi Latin uses the perfect.' }
+        ]
       }
     ],
     items: [
@@ -82,12 +92,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.deponents',
         title: 'Deponent verbs',
-        body: 'Deponent verbs have only passive forms but active meanings. They are listed with three principal parts: **loquor, loquī, locūtus sum** "I speak". Their forms are those of the passive you already know; translate them as active.\n\n| | present | imperfect | future | perfect |\n|---|---|---|---|---|\n| ego | loquor | loquēbar | loquar | locūtus sum |\n| tū | loqueris | loquēbāris | loquēris | locūtus es |\n| is | loquitur | loquēbātur | loquētur | locūtus est |\n| nōs | loquimur | loquēbāmur | loquēmur | locūtī sumus |\n| vōs | loquiminī | loquēbāminī | loquēminī | locūtī estis |\n| eī | loquuntur | loquēbantur | loquentur | locūtī sunt |\n\nThe imperative is **loquere!** (sg.), **loquiminī!** (pl.). The infinitive is **loquī** (3rd conj.), **arbitrārī**, **vidērī**, **morīrī**-type verbs in -īrī. The perfect participle **locūtus** means "having spoken" (active), a form Latin otherwise lacks and uses constantly.\n\nCommon deponents: **sequor, secūtus sum** follow; **ūtor, ūsus sum** use (+ ablative); **morior, mortuus sum** die; **nāscor, nātus sum** be born; **proficīscor, profectus sum** set out; **arbitror, arbitrātus sum** think; **cōnor, cōnātus sum** try; **videor, vīsus sum** seem.'
+        body: 'Deponents look passive but mean active: **loquor, loquī, locūtus sum** I speak. Translate them as active.\n\n- **Puerī inter sē loquuntur.** The boys talk among themselves.\n- **Mīlitēs ducem secūtī sunt.** The soldiers followed the leader.\n\n| | present | future | perfect |\n|---|---|---|---|\n| ego | loquor | loquar | locūtus sum |\n| tū | loqueris | loquēris | locūtus es |\n| is | loquitur | loquētur | locūtus est |\n| nōs | loquimur | loquēmur | locūtī sumus |\n| vōs | loquiminī | loquēminī | locūtī estis |\n| eī | loquuntur | loquentur | locūtī sunt |\n\nImperfect **loquēbar**; imperative **loquere!**; infinitive **loquī**. The perfect participle is active: **locūtus** having spoken.',
+        checks: [
+          { q: 'What does "loquuntur" mean?', options: ['they are spoken', 'they speak', 'they were speaking'], answer: 1, why: 'Deponents look passive but mean active; -ntur is present.' },
+          { q: '"The soldiers followed":', options: ['Mīlitēs secūtī sunt.', 'Mīlitēs secūtī erant.', 'Mīlitēs sequuntur.'], answer: 0, why: 'Perfect of a deponent: participle + sum, meaning active.' },
+          { q: 'Which is the infinitive of "loquor"?', options: ['loquere', 'loquī', 'loquor'], answer: 1, why: 'The deponent infinitive is loquī; loquere is the imperative.' }
+        ]
       },
       {
         id: 'la.g.semi-deponents',
         title: 'Semi-deponents and ūtor with the ablative',
-        body: 'Four common verbs are active in the present system but deponent in the perfect: **audeō, ausus sum** dare; **gaudeō, gāvīsus sum** rejoice; **soleō, solitus sum** be accustomed; **fīdō, fīsus sum** trust.\n\n- **Nōn audeō in mare īre.** I do not dare to go to sea.\n- **Nautae māne proficīscī solent.** Sailors usually set out in the morning.\n\n**ūtor** "use" (and **fruor** enjoy, **fungor** perform, **potior** take possession of, **vēscor** feed on) takes the ablative: **Agricola bōbus ūtitur.** The farmer uses oxen.\n\n**videor** "I seem" takes a dative of the person: **Aeger mihi vidēris.** You seem ill to me. The impersonal **vidētur** means "it seems (good)".'
+        body: 'Four verbs are active in the present, imperfect and future but deponent in the perfect: **audeō, ausus sum** dare; **gaudeō, gāvīsus sum** rejoice; **soleō, solitus sum** be used to; **fīdō, fīsus sum** trust.\n\n- **Nōn audeō in mare īre.** I do not dare to go to sea.\n- **Nautae māne proficīscī solent.** Sailors usually set out in the morning.\n\n**ūtor** use (also **fruor** enjoy, **potior** take possession of) takes the ablative: **Agricola bōbus ūtitur.** The farmer uses oxen.\n\n**videor** seem takes the dative: **Aeger mihi vidēris.** You seem ill to me.',
+        checks: [
+          { q: 'Which is "I dared"?', options: ['audēbam', 'audeō', 'ausus sum'], answer: 2, why: 'audeō is deponent only in the perfect: ausus sum.' },
+          { q: '"The farmer uses oxen":', options: ['bōbus ūtitur', 'bovēs ūtitur'], answer: 0, why: 'ūtor takes the ablative.' },
+          { q: '"You seem ill to me":', options: ['Aeger mē vidēris.', 'Aeger mihi vidēris.'], answer: 1, why: 'videor takes the dative of the person.' }
+        ]
       }
     ],
     items: [
@@ -156,12 +176,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.possum-volo-nolo-malo',
         title: 'possum, volo, nolo, malo',
-        body: '**possum, posse, potuī** "I can, I am able" is **pot-** + **sum** (t becomes s before s). **volō, velle, voluī** "I want", **nōlō, nōlle, nōluī** "I do not want" (nōn volō) and **mālō, mālle, māluī** "I prefer" (magis volō) share one pattern. All four are followed by an infinitive.\n\n| | possum | volō | nōlō | mālō |\n|---|---|---|---|---|\n| ego | possum | volō | nōlō | mālō |\n| tū | potes | vīs | nōn vīs | māvīs |\n| is | potest | vult | nōn vult | māvult |\n| nōs | possumus | volumus | nōlumus | mālumus |\n| vōs | potestis | vultis | nōn vultis | māvultis |\n| eī | possunt | volunt | nōlunt | mālunt |\n| imperfect | poteram | volēbam | nōlēbam | mālēbam |\n| future | poterō | volam | nōlam | mālam |\n| perfect | potuī | voluī | nōluī | māluī |\n\n**Nōlī / nōlīte** + infinitive is the usual polite prohibition: **Nōlī timēre!** Do not be afraid! **Quid vīs?** What do you want? **Vīsne vīnum?** Would you like wine?'
+        body: '**possum** I can, **volō** I want, **nōlō** I do not want, **mālō** I prefer: all take an infinitive.\n\n- **Quid vīs?** What do you want?\n- **Nōlī timēre!** Do not be afraid!\n\n| | possum | volō | mālō |\n|---|---|---|---|\n| ego | possum | volō | mālō |\n| tū | potes | vīs | māvīs |\n| is | potest | vult | māvult |\n| nōs | possumus | volumus | mālumus |\n| vōs | potestis | vultis | māvultis |\n| eī | possunt | volunt | mālunt |\n\n**nōlō**: **nōlō, nōn vīs, nōn vult, nōlumus, nōn vultis, nōlunt**. Infinitives **posse, velle, nōlle, mālle**. **Nōlī / nōlīte** + infinitive = do not.',
+        checks: [
+          { q: 'Which means "he wants"?', options: ['vīs', 'vult', 'volunt'], answer: 1, why: 'volō, vīs, vult: vult is the third person singular.' },
+          { q: '"Do not be afraid!"', options: ['Nōlī timēre!', 'Nōn vīs timēre!', 'Nōlī timē!'], answer: 0, why: 'Nōlī + infinitive = do not.' },
+          { q: 'Infinitive of "mālō"?', options: ['māvīs', 'velle', 'mālle'], answer: 2, why: 'mālle is the infinitive of mālō; velle belongs to volō.' }
+        ]
       },
       {
         id: 'la.g.fero-fio-edo',
         title: 'fero, fio, edo',
-        body: '**ferō, ferre, tulī, lātum** "I carry, bring, bear" drops the vowel in some present forms: **ferō, fers, fert, ferimus, fertis, ferunt**; imperative **fer! ferte!**; passive **feror, ferris, fertur**. Its compounds are everywhere: **afferō** (attulī, allātum) bring to, **auferō** carry off, **referō** bring back, report, **differō** differ.\n\n**fīō, fierī, factus sum** "I become, I am made, it happens" serves as the passive of **faciō**: **fīō, fīs, fit, fīmus, fītis, fīunt**; imperfect **fīēbam**; future **fīam**; perfect **factus sum**. **Quid fit?** What is happening? **Fiat lūx.** Let there be light.\n\n**edō, ēsse (edere), ēdī, ēsum** "I eat" has short forms that look like **sum**: **edō, ēs, ēst, edimus, ēstis, edunt** (note the long vowel distinguishing **ēst** "eats" from **est** "is").'
+        body: 'Three irregular verbs with short forms.\n\n**ferō, ferre, tulī, lātum** carry, bring: **ferō, fers, fert, ferimus, fertis, ferunt**; imperative **fer! ferte!** Compounds: **afferō** bring to, **auferō** carry off, **referō** bring back.\n\n**fīō, fierī, factus sum** become, happen, the passive of **faciō**: **fīō, fīs, fit, fīmus, fītis, fīunt**; perfect **factus sum**.\n\n**edō, ēsse, ēdī, ēsum** eat: **edō, ēs, ēst, edimus, ēstis, edunt** (**ēst** eats, **est** is).\n\n- **Fer mihi aquam!** Bring me water!\n- **Quid fit?** What is happening?\n- **Pānem ēst.** He is eating bread.',
+        checks: [
+          { q: '"Bring me water!"', options: ['Fer mihi aquam!', 'Fers mihi aquam!'], answer: 0, why: 'fer! is the singular imperative of ferō.' },
+          { q: 'What does "Quid fit?" mean?', options: ['What is he making?', 'What is happening?', 'What was made?'], answer: 1, why: 'fīō is the passive of faciō: become, happen.' },
+          { q: 'What does "Pānem ēst" mean?', options: ['He is bread.', 'He is eating bread.'], answer: 1, why: 'ēst with long ē is from edō eat; est means is.' }
+        ]
       }
     ],
     items: [
@@ -230,12 +260,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.participles',
         title: 'The three participles',
-        body: 'A participle is a verbal adjective. Latin has three (plus a future passive, the gerundive, taught later).\n\n| | active | passive |\n|---|---|---|\n| present (same time) | **amāns, amantis** loving | — |\n| perfect (earlier) | — (deponents: **secūtus** having followed) | **amātus, -a, -um** (having been) loved |\n| future (later) | **amātūrus, -a, -um** about to love | (gerundive) |\n\nThe present participle is formed on the present stem: **amāns, monēns, dīcēns, capiēns, audiēns**, genitive **-ntis**; it declines like **ingēns** (ablative **-e** when used as a verb, **-ī** when purely adjectival; neuter plural **-ia**). The future participle is formed from the supine stem with **-ūrus**: **vīsūrus, factūrus, ventūrus, futūrus**.\n\n- **Puerī in viā currentēs ā mātre vocātī sunt.** The boys running in the street were called by their mother.\n- **Dux, proelium commissūrus, mīlitēs vocāvit.** The general, about to join battle, called the soldiers.\n\nParticiples agree with their noun in gender, number and case, and may take objects of their own.'
+        body: 'A participle is an adjective made from a verb. Latin has three: present active **amāns** loving (same time), perfect passive **amātus** loved (earlier), future active **amātūrus** about to love (later).\n\n- **Puerī currentēs ā mātre vocātī sunt.** The running boys were called by their mother.\n- **Dux, proelium commissūrus, mīlitēs vocāvit.** The general, about to join battle, called the soldiers.\n\n| | form | declines like |\n|---|---|---|\n| present | amāns, amantis; dīcēns; audiēns | ingēns (abl. -e) |\n| perfect | amātus, -a, -um; dictus | bonus |\n| future | amātūrus, -a, -um; dictūrus | bonus |\n\nParticiples agree with their noun and can take objects. Deponents have an active perfect participle: **secūtus** having followed.',
+        checks: [
+          { q: 'Which participle means "about to say"?', options: ['dīcēns', 'dictus', 'dictūrus'], answer: 2, why: 'The future active participle ends in -ūrus.' },
+          { q: '"The running boys":', options: ['puerī cursūrī', 'puerī currentēs'], answer: 1, why: 'The present participle currēns = running, same time as the verb.' },
+          { q: 'Which participle is passive?', options: ['amātus', 'amāns', 'amātūrus'], answer: 0, why: 'Only the perfect participle is passive: amātus loved.' }
+        ]
       },
       {
         id: 'la.g.ablative-absolute',
         title: 'The ablative absolute',
-        body: 'A noun and a participle, both in the ablative and grammatically detached from the rest of the sentence, form an **ablative absolute**. It states the circumstances: English says "when, after, since, although ..." or uses a clause of its own.\n\n- **Urbe captā, mīlitēs domum rediērunt.** The city having been captured (= when the city had been taken), the soldiers went home.\n- **Hostibus fugientibus, Rōmānī castra cēpērunt.** While the enemy fled, the Romans took the camp.\n- **Caesare duce, Rōmānī numquam victī sunt.** With Caesar as leader (under Caesar), the Romans were never defeated. (sum has no participle: two nouns alone)\n\nThe perfect participle expresses an earlier action, the present a simultaneous one. The noun of the ablative absolute is not the subject or object of the main verb; if it were, Latin would use an ordinary participle instead: **Mīlitēs, ducem secūtī, ad flūmen pervēnērunt.**'
+        body: 'A noun and a participle, both in the ablative and separate from the rest of the sentence, give the circumstances: "when, after, while, since, although ...".\n\n- **Urbe captā, mīlitēs domum rediērunt.** When the city had been taken, the soldiers went home.\n- **Hostibus fugientibus, Rōmānī castra cēpērunt.** While the enemy fled, the Romans took the camp.\n- **Caesare duce, Rōmānī vīcērunt.** With Caesar as leader, the Romans won. (**sum** has no participle: two nouns)\n\nThe perfect participle means an earlier action, the present a simultaneous one. Use it only when the noun is not the subject or object of the main verb.',
+        checks: [
+          { q: '"When the city had been taken":', options: ['Urbs capta', 'Urbe captā', 'Urbem captam'], answer: 1, why: 'Noun and participle both go in the ablative.' },
+          { q: '"Hostibus fugientibus" means ...', options: ['while the enemy fled', 'after the enemy had fled'], answer: 0, why: 'A present participle means a simultaneous action.' },
+          { q: '"With Caesar as leader":', options: ['Caesar dux', 'Caesare duce'], answer: 1, why: 'sum has no participle, so two nouns stand in the ablative.' }
+        ]
       }
     ],
     items: [
@@ -303,12 +343,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.indirect-statement',
         title: 'Indirect statement: accusative and infinitive',
-        body: 'After verbs of saying, thinking, knowing and perceiving (**dīcō, putō, crēdō, sciō, audiō, videō, sentiō, intellegō, negō, spērō, prōmittō**) Latin does not use "that": the subject of the reported statement goes into the **accusative** and its verb into the **infinitive**.\n\n- **Dīcō tē bonum amīcum esse.** I say that you are a good friend.\n- **Putō Mārcum domī esse.** I think (that) Marcus is at home.\n- **Scīmus Rōmam ā Rōmulō conditam esse.** We know that Rome was founded by Romulus.\n\nThe tense of the infinitive is relative to the main verb: present = same time, perfect = earlier, future = later.\n\n| | active | passive |\n|---|---|---|\n| present | amāre | amārī |\n| perfect | amāvisse | amātus, -a, -um esse |\n| future | amātūrus, -a, -um esse | amātum īrī (rare) |\n\n**Cognōvī eum falsa dīxisse.** I learned that he had said false things. **Crēdō eum ventūrum esse.** I believe he will come. Participles in the infinitive agree with the accusative subject: **urbem captam esse, hostēs ventūrōs esse**.'
+        body: 'After verbs of saying, thinking, knowing and perceiving (**dīcō, putō, sciō, audiō**) there is no "that": the reported subject goes into the **accusative**, its verb into the **infinitive**.\n\n- **Dīcō tē bonum amīcum esse.** I say that you are a good friend.\n- **Putō Mārcum domī esse.** I think Marcus is at home.\n- **Crēdō eum ventūrum esse.** I believe he will come.\n\nInfinitive tense is relative to the main verb: present = same time, perfect = earlier, future = later.\n\n| | active | passive |\n|---|---|---|\n| present | amāre | amārī |\n| perfect | amāvisse | amātus esse |\n| future | amātūrus esse | — |\n\nParticiples agree with the accusative subject: **urbem captam esse**.',
+        checks: [
+          { q: '"I say that you are a good friend":', options: ['Dīcō tū bonus amīcus es.', 'Dīcō tē bonum amīcum esse.'], answer: 1, why: 'The reported subject goes accusative, its verb into the infinitive.' },
+          { q: '"I believe he will come":', options: ['Crēdō eum venīre.', 'Crēdō eum vēnisse.', 'Crēdō eum ventūrum esse.'], answer: 2, why: 'An action later than the main verb takes the future infinitive.' },
+          { q: 'Perfect passive infinitive of "amō"?', options: ['amātus esse', 'amāvisse', 'amārī'], answer: 0, why: 'amāvisse is perfect active; amārī is present passive.' }
+        ]
       },
       {
         id: 'la.g.indirect-statement-details',
         title: 'Details: se, nego, spero',
-        body: 'Inside an indirect statement **sē** and **suus** refer to the speaker (the subject of the main verb): **Dīcunt sē Rōmānōs esse.** They say that they (themselves) are Romans. **Eum / eōs** would mean other people.\n\n"Say that ... not" is **negō**, not **dīcō ... nōn**: **Negō hoc vērum esse.** I say this is not true.\n\n**Spērō** "hope" and **prōmittō** "promise" take a future infinitive where English uses a present: **Spērō tē mox ventūrum esse.** I hope you will come soon. **Prōmittō mē crās ventūrum esse.** I promise to come tomorrow.\n\n**Esse** is often omitted with participles: **Audīvī hostēs victōs.** I heard that the enemy had been defeated. The construction is also used after **fāma est** "there is a report", **cōnstat** "it is agreed", **necesse est**.'
+        body: 'Inside an indirect statement **sē** and **suus** refer to the speaker (the main subject); **eum, eōs** mean other people.\n\n- **Dīcunt sē Rōmānōs esse.** They say that they (themselves) are Romans.\n- **Negō hoc vērum esse.** I say this is not true. ("say that ... not" = **negō**)\n- **Spērō tē mox ventūrum esse.** I hope you will come soon.\n\n**spērō** hope and **prōmittō** promise take a future infinitive. **esse** is often dropped with participles: **Audīvī hostēs victōs.** I heard that the enemy had been defeated.',
+        checks: [
+          { q: '"Dīcunt sē Rōmānōs esse." Who are Romans?', options: ['the speakers themselves', 'other people'], answer: 0, why: 'sē inside an indirect statement refers back to the main subject.' },
+          { q: '"I say this is not true":', options: ['Dīcō hoc nōn vērum esse.', 'Negō hoc vērum esse.'], answer: 1, why: 'Latin prefers negō for "say that ... not".' },
+          { q: '"I hope you will come":', options: ['Spērō tē venīre.', 'Spērō tē ventūrum esse.'], answer: 1, why: 'spērō takes a future infinitive.' }
+        ]
       }
     ],
     items: [
@@ -376,12 +426,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.subjunctive-present-imperfect',
         title: 'The subjunctive: present and imperfect',
-        body: 'The subjunctive is the mood of what is wished, intended, possible or dependent. The **present subjunctive** changes the stem vowel: **ā → ē** in the first conjugation, **-a-** elsewhere (mnemonic: *we beat a liar* for the vowels ē, ea, a, ia, ia).\n\n| | amāre | monēre | dīcere | capere | audīre | esse |\n|---|---|---|---|---|---|---|\n| ego | am**em** | mone**am** | dīc**am** | capi**am** | audi**am** | sim |\n| tū | am**ēs** | mone**ās** | dīc**ās** | capi**ās** | audi**ās** | sīs |\n| is | am**et** | mone**at** | dīc**at** | capi**at** | audi**at** | sit |\n| nōs | am**ēmus** | mone**āmus** | dīc**āmus** | capi**āmus** | audi**āmus** | sīmus |\n| vōs | am**ētis** | mone**ātis** | dīc**ātis** | capi**ātis** | audi**ātis** | sītis |\n| eī | am**ent** | mone**ant** | dīc**ant** | capi**ant** | audi**ant** | sint |\n\nIrregular: **possim, velim, nōlim, mālim, eam, feram, fīam**. The **imperfect subjunctive** is the present infinitive plus the personal endings: **amārem, amārēs, amāret, amārēmus, amārētis, amārent; essem, possem, vellem, īrem, ferrem**. Passive: **amer, amēris, amētur ...; amārer, amārēris ...**\n\nIndependent uses: **Eāmus!** Let us go! (hortatory) **Dī tē servent!** May the gods keep you! (optative, often with **utinam**) **Quid faciam?** What am I to do? (deliberative)'
+        body: 'The subjunctive is for wishes, intentions and most dependent clauses. Present: the first conjugation changes **ā** to **ē**, the others add **a**. Imperfect: present infinitive + endings: **amārem, dīcerem, essem**.\n\n- **Quid faciam?** What am I to do?\n\n| | amāre | dīcere | audīre | esse |\n|---|---|---|---|---|\n| ego | am**em** | dīc**am** | audi**am** | sim |\n| tū | am**ēs** | dīc**ās** | audi**ās** | sīs |\n| is | am**et** | dīc**at** | audi**at** | sit |\n| nōs | am**ēmus** | dīc**āmus** | audi**āmus** | sīmus |\n| vōs | am**ētis** | dīc**ātis** | audi**ātis** | sītis |\n| eī | am**ent** | dīc**ant** | audi**ant** | sint |\n\nIrregular **possim, velim**.',
+        checks: [
+          { q: 'Which is the present subjunctive of "amō"?', options: ['amat', 'amet', 'amābat'], answer: 1, why: 'The first conjugation changes ā to ē in the subjunctive.' },
+          { q: '"What am I to do?"', options: ['Quid faciam?', 'Quid faciō?'], answer: 0, why: 'A deliberative question takes the present subjunctive: faciam.' },
+          { q: 'Imperfect subjunctive of "esse", first person?', options: ['sim', 'eram', 'essem'], answer: 2, why: 'Imperfect subjunctive = infinitive + endings: essem.' }
+        ]
       },
       {
         id: 'la.g.purpose-indirect-command',
         title: 'Purpose clauses and indirect commands',
-        body: 'A **purpose clause** says why something is done: **ut** "so that, in order to" or **nē** "so that ... not, lest" + subjunctive. After a present or future main verb use the present subjunctive; after a past main verb the imperfect.\n\n- **Vēnī Rōmam ut amīcōs videam.** I have come to Rome to see my friends.\n- **Medicus vēnit ut puerum cūrāret.** The doctor came to treat the boy.\n- **Servāte patriam nē hostēs urbem capiant!** Save the fatherland so that the enemy may not take the city!\n\nAn **indirect command** reports an order or request with the same **ut / nē** + subjunctive after **imperō** (+ dat.), **rogō, ōrō, hortor, moneō, persuādeō** (+ dat.), **petō (ā + abl.)**:\n\n- **Pater fīliō imperāvit ut domī manēret.** The father ordered his son to stay at home.\n- **Tē ōrō nē discēdās.** I beg you not to leave.\n\n> Exception: **iubeō** "order" takes the accusative and infinitive, not ut: **Servōs labōrāre iussit.**'
+        body: '**ut** (so that, to) and **nē** (so that ... not) + subjunctive express purpose; after a verb of ordering or asking the same clause is an indirect command. Present subjunctive after a present/future main verb, imperfect after a past one.\n\n- **Vēnī Rōmam ut amīcōs videam.** I have come to Rome to see my friends.\n- **Medicus vēnit ut puerum cūrāret.** The doctor came to treat the boy.\n- **Pater fīliō imperāvit ut domī manēret.** The father ordered his son to stay at home.\n\nVerbs of ordering and asking: **imperō** (+ dat.), **rogō, ōrō, moneō, persuādeō** (+ dat.), **petō** (ā + abl.).\n\n> **iubeō** order takes accusative + infinitive instead: **Servōs labōrāre iussit.**',
+        checks: [
+          { q: '"I have come to see my friends":', options: ['ut amīcōs videam', 'ut amīcōs vidērem'], answer: 0, why: 'After a present-time main verb use the present subjunctive.' },
+          { q: '"The doctor came to treat the boy":', options: ['ut puerum cūret', 'ut puerum cūrāret'], answer: 1, why: 'After a past main verb (vēnit) use the imperfect subjunctive.' },
+          { q: '"He ordered the slaves to work" with iubeō:', options: ['Servīs iussit ut labōrārent.', 'Servōs labōrāre iussit.'], answer: 1, why: 'iubeō takes accusative + infinitive, not ut.' }
+        ]
       }
     ],
     items: [
@@ -449,12 +509,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.subjunctive-perfect-pluperfect',
         title: 'Perfect and pluperfect subjunctive; sequence of tenses',
-        body: 'The **perfect subjunctive** is the perfect stem + **-erim, -erīs, -erit, -erīmus, -erītis, -erint** (**amāverim, fuerim, vēnerim**); passive **amātus sim**. The **pluperfect subjunctive** is the perfect infinitive + personal endings: **amāvissem, amāvissēs, amāvisset ...; fuissem; vēnissem**; passive **amātus essem**.\n\nWhich subjunctive to use in a dependent clause follows the **sequence of tenses**:\n\n| main verb | same time or later | earlier |\n|---|---|---|\n| present, future (primary) | present subj. | perfect subj. |\n| past (secondary) | imperfect subj. | pluperfect subj. |\n\n- **Quaerō quārē nōn vēneris.** I ask why you did not come. (primary → perfect)\n- **Cum Caesar in Galliam vēnisset, Gallī lēgātōs mīsērunt.** When Caesar had come into Gaul, the Gauls sent envoys. (secondary → pluperfect)'
+        body: '**Perfect subjunctive**: perfect stem + **-erim, -erīs, -erit, -erīmus, -erītis, -erint** (**amāverim, vēnerim**); passive **amātus sim**. **Pluperfect subjunctive**: perfect infinitive + endings (**amāvissem, vēnissem**); passive **amātus essem**.\n\nWhich one a dependent clause uses depends on the main verb (sequence of tenses):\n\n| main verb | same time or later | earlier |\n|---|---|---|\n| present, future | present subj. | perfect subj. |\n| past | imperfect subj. | pluperfect subj. |\n\n- **Quaerō quārē nōn vēneris.** I ask why you did not come.\n- **Cum Caesar vēnisset, Gallī lēgātōs mīsērunt.** When Caesar had come, the Gauls sent envoys.',
+        checks: [
+          { q: 'Which is perfect subjunctive?', options: ['vēnerat', 'vēnerit', 'vēnisset'], answer: 1, why: 'Perfect subjunctive: perfect stem + -erit.' },
+          { q: '"I ask why you did not come":', options: ['quārē nōn vēneris', 'quārē nōn vēnissēs'], answer: 0, why: 'Present main verb + earlier action = perfect subjunctive.' },
+          { q: '"When Caesar had come, ... sent envoys":', options: ['Cum Caesar vēnerit', 'Cum Caesar vēnisset'], answer: 1, why: 'Past main verb + earlier action = pluperfect subjunctive.' }
+        ]
       },
       {
         id: 'la.g.result-cum',
         title: 'Result clauses and cum clauses',
-        body: 'A **result clause** follows a word of degree, **tam, ita, adeō, tantus, tot, tālis**, and is introduced by **ut** (negative **ut nōn**) + subjunctive: **Tam fortiter pugnāvērunt ut hostēs fugerent.** They fought so bravely that the enemy fled.\n\nThe conjunction **cum** (distinct from the preposition) has several meanings:\n\n- with the indicative: **when** (a definite time): **Cum tē videō, laetus sum.**\n- with the imperfect/pluperfect subjunctive in narrative: **when** (circumstances): **Cum aeger essem, domī mānsī.**\n- with the subjunctive: **since, because**: **Cum pauper esset, nihil emere poterat.**\n- with the subjunctive and **tamen** in the main clause: **although**: **Cum paucī essent, tamen fortiter pugnāvērunt.**\n\n**quamquam** "although" takes the indicative. Connectors: **igitur, itaque, ergō** therefore (igitur usually second word); **nam, enim** for (enim always second word); **autem** but, however (second word); **tamen** nevertheless.'
+        body: 'A **result clause** follows a word like **tam, ita, adeō, tantus, tot** and takes **ut** (negative **ut nōn**) + subjunctive.\n\n- **Tam fortiter pugnāvērunt ut hostēs fugerent.** They fought so bravely that the enemy fled.\n\n**cum** as a conjunction means:\n\n- when (indicative, a plain time): **Cum tē videō, laetus sum.**\n- when, in a story (imperfect or pluperfect subjunctive): **Cum aeger essem, domī mānsī.**\n- since (subjunctive): **Cum pauper esset, nihil emere poterat.**\n- although (subjunctive, often **tamen** in the main clause): **Cum paucī essent, tamen vīcērunt.**\n\n> **quamquam** although takes the indicative. **igitur** therefore, **enim** for and **autem** however stand second in their sentence.',
+        checks: [
+          { q: '"Tam fortiter pugnāvērunt ut hostēs ..."', options: ['fugiēbant', 'fugerent'], answer: 1, why: 'A result clause after tam takes the subjunctive.' },
+          { q: '"Cum paucī essent, tamen vīcērunt." Here cum means ...', options: ['when', 'since', 'although'], answer: 2, why: 'tamen in the main clause signals "although".' },
+          { q: 'Which "although" takes the indicative?', options: ['quamquam', 'cum'], answer: 0, why: 'quamquam takes the indicative; cum "although" takes the subjunctive.' }
+        ]
       }
     ],
     items: [
@@ -521,12 +591,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.indirect-question',
         title: 'Indirect questions',
-        body: 'A question reported after a verb of asking, knowing or telling keeps its question word but puts its verb into the **subjunctive**, following the sequence of tenses.\n\n- **Nesciō quid faciam.** I do not know what to do (what I am doing).\n- **Rogāvit mē num Rōmam īvissem.** He asked me whether I had gone to Rome.\n- **Quaerō quārē nōn vēneris.** I ask why you did not come.\n\n"Whether" is **num** or **-ne**; "whether ... or" is **utrum ... an** (or **-ne ... an**); "or not" is **an nōn** (direct) / **necne** (indirect). The question words: **quis, quid, quī, quālis** what kind, **quantus** how big, **quot** how many, **ubi, unde** from where, **quō** to where, **quandō, quārē / cūr, quōmodo** how.\n\n> In a direct question **num** expects the answer no (**Num mē ōdistī?** You don\'t hate me, do you?) and **nōnne** expects yes.'
+        body: 'A question reported after asking, knowing or telling keeps its question word, but its verb goes into the **subjunctive** (following the sequence of tenses).\n\n- **Nesciō quid faciam.** I do not know what to do.\n- **Rogāvit mē num Rōmam īvissem.** He asked me whether I had gone to Rome.\n- **Quaerō quārē nōn vēneris.** I ask why you did not come.\n\n"Whether" is **num** or **-ne**; "whether ... or" **utrum ... an**; "or not" **necne**. Useful question words: **quālis** what kind, **quantus** how big, **quot** how many, **unde** from where, **quō** to where, **quōmodo** how.\n\n> In a direct question **num** expects "no", **nōnne** expects "yes".',
+        checks: [
+          { q: '"I do not know what to do":', options: ['Nesciō quid faciō.', 'Nesciō quid faciam.'], answer: 1, why: 'An indirect question takes the subjunctive.' },
+          { q: '"He asked whether I had gone":', options: ['num īvissem', 'num īveram'], answer: 0, why: 'Past main verb, earlier action: pluperfect subjunctive.' },
+          { q: 'Which direct question expects "yes"?', options: ['Num venit?', 'Nōnne venit?'], answer: 1, why: 'nōnne expects yes; num expects no.' }
+        ]
       },
       {
         id: 'la.g.gerund-gerundive',
         title: 'Gerund, gerundive and supine',
-        body: 'The **gerund** is a neuter verbal noun, "the act of ...ing", with only four cases: gen. **amandī**, dat. **amandō**, acc. **(ad) amandum**, abl. **amandō**. **Legendō discimus.** We learn by reading. **Puer ad discendum in lūdum it.** The boy goes to school (in order) to learn.\n\nThe **gerundive** is a verbal adjective, **amandus, -a, -um** "to be loved, that must be loved". With an object Latin prefers the gerundive agreeing with the noun: **cupidus urbis videndae** desirous of seeing the city; **pācis petendae causā** for the sake of seeking peace.\n\nGerundive + **sum** = the **passive periphrastic**, expressing necessity; the person who must act is in the **dative**: **Carthāgō dēlenda est.** Carthage must be destroyed. **Hoc mihi faciendum est.** I must do this.\n\nThe **supine** in **-um** expresses purpose after verbs of motion (**spectātum eunt**, they go to watch); in **-ū** it is used with adjectives: **facile dictū**, easy to say; **mīrābile dictū**, wonderful to relate.'
+        body: 'The **gerund** is a noun, "-ing": **amandī** (gen.), **amandō** (dat./abl.), **ad amandum** (acc.). The **gerundive** is an adjective, "to be -ed": **amandus, -a, -um**.\n\n- **Legendō discimus.** We learn by reading.\n- **Ad discendum in lūdum it.** He goes to school to learn.\n- **Carthāgō dēlenda est.** Carthage must be destroyed.\n- **Hoc mihi faciendum est.** I must do this. (the person goes in the dative)\n\nWith an object, Latin prefers the gerundive agreeing with the noun: **cupidus urbis videndae** eager to see the city. Gerundive + **sum** means "must be".\n\nThe **supine**: **spectātum eunt** they go to watch (purpose after a verb of motion); **facile dictū** easy to say.',
+        checks: [
+          { q: '"We learn by reading":', options: ['Legendō discimus.', 'Legendus discimus.', 'Legere discimus.'], answer: 0, why: 'The gerund in the ablative means "by -ing".' },
+          { q: '"Carthage must be destroyed":', options: ['Carthāgō dēlēta est.', 'Carthāgō dēlenda est.'], answer: 1, why: 'Gerundive + sum means "must be"; dēlēta est is "was destroyed".' },
+          { q: '"I must do this." Who goes in the dative?', options: ['Hoc mihi faciendum est.', 'Hoc mē faciendum est.'], answer: 0, why: 'With gerundive + sum the person goes in the dative.' }
+        ]
       }
     ],
     items: [
@@ -591,12 +671,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.conditionals',
         title: 'Conditional sentences',
-        body: 'The "if" clause (protasis) begins with **sī**, negative **nisi** "unless, if not"; **sīn** "but if" introduces an alternative; **sīve ... sīve** "whether ... or".\n\n| type | protasis | main clause | example |\n|---|---|---|---|\n| simple fact | indicative | indicative | **Sī valēs, gaudeō.** If you are well, I am glad. |\n| future | future / future perfect | future | **Sī vēneris, tē videbō.** If you come, I shall see you. |\n| ideal (should ... would) | present subj. | present subj. | **Sī quis hoc dīcat, nēmō eī crēdat.** If anyone should say this, no one would believe him. |\n| unreal present | imperfect subj. | imperfect subj. | **Sī pecūniam habērem, librum emerem.** If I had money, I would buy the book. |\n| unreal past | pluperfect subj. | pluperfect subj. | **Sī hoc scīvissem, nōn vēnissem.** If I had known this, I would not have come. |\n\nLatin uses the future perfect for a condition that must be fulfilled first, where English uses the present: **sī vēneris** "if you (will have) come".'
+        body: 'The "if" clause begins with **sī** (negative **nisi** unless). The mood shows how real the condition is:\n\n| type | if-clause | main clause |\n|---|---|---|\n| fact | indicative | indicative |\n| future | future perfect / future | future |\n| should ... would | present subj. | present subj. |\n| unreal now | imperfect subj. | imperfect subj. |\n| unreal past | pluperfect subj. | pluperfect subj. |\n\n- **Sī vēneris, tē vidēbō.** If you come, I shall see you.\n- **Sī pecūniam habērem, librum emerem.** If I had money, I would buy the book.\n- **Sī hoc scīvissem, nōn vēnissem.** If I had known this, I would not have come.',
+        checks: [
+          { q: '"If I had money, I would buy ...":', options: ['Sī pecūniam habeō', 'Sī pecūniam habērem', 'Sī pecūniam habuissem'], answer: 1, why: 'Unreal now takes the imperfect subjunctive.' },
+          { q: '"Sī hoc scīvissem, nōn vēnissem" is ...', options: ['unreal now', 'future', 'unreal past'], answer: 2, why: 'Pluperfect subjunctive in both clauses marks an unreal past.' },
+          { q: 'Which word means "unless"?', options: ['nisi', 'sī'], answer: 0, why: 'nisi is the negative of sī.' }
+        ]
       },
       {
         id: 'la.g.numerals-ordinals-dates',
         title: 'Ordinals, large numbers and dates',
-        body: '| 1st prīmus | 2nd secundus / alter | 3rd tertius | 4th quārtus | 5th quīntus | 6th sextus |\n|---|---|---|---|---|---|\n| 7th septimus | 8th octāvus | 9th nōnus | 10th decimus | 20th vīcēsimus | 100th centēsimus |\n\nCardinals 11–19: **ūndecim, duodecim, tredecim, quattuordecim, quīndecim, sēdecim, septendecim, duodēvīgintī (18), ūndēvīgintī (19)**; tens: **vīgintī 20, trīgintā 30, quadrāgintā 40, quīnquāgintā 50, sexāgintā 60, septuāgintā 70, octōgintā 80, nōnāgintā 90**; hundreds decline like plural adjectives: **ducentī, -ae, -a 200, trecentī 300, quadringentī 400, quīngentī 500**. **mīlia** (pl.) takes the genitive: **duo mīlia mīlitum**. Roman numerals: I V X L C D M.\n\nThe months are adjectives (**mēnsis Iānuārius**). Three days anchor each month: **Kalendae** the 1st, **Nōnae** the 5th (7th in March, May, July, October), **Īdūs** the 13th (15th in those months). Dates are given in the ablative: **Īdibus Mārtiīs** on the Ides of March (15 March); **Kalendīs Iānuāriīs** on 1 January. Other days count backwards: **ante diem tertium Kalendās Mārtiās** (a.d. III Kal. Mart.) = 27 February. Years are counted **ab urbe conditā** (a.u.c., from 753 BC); age with **nātus**: **vīgintī annōs nātus**, twenty years old.'
+        body: 'Ordinals are adjectives like **bonus**: **prīmus, secundus (alter), tertius, quārtus, quīntus, sextus, septimus, octāvus, nōnus, decimus**.\n\n- **Hōra sexta est.** It is the sixth hour.\n- **Īdibus Mārtiīs** on the Ides of March (15 March)\n- **Vīgintī annōs nātus est.** He is twenty years old.\n\nTens: **vīgintī 20, trīgintā 30, quadrāgintā 40, quīnquāgintā 50, sexāgintā 60, centum 100**; **ducentī, -ae, -a 200**; **mīlle 1000**, plural **mīlia** + genitive: **duo mīlia mīlitum**. Teens: **ūndecim 11, duodecim 12, tredecim 13 ... duodēvīgintī 18, ūndēvīgintī 19**.\n\nThree fixed days anchor each month: **Kalendae** the 1st, **Nōnae** the 5th (7th in March, May, July, October), **Īdūs** the 13th (15th in those months). Dates go in the ablative: **Kalendīs Iānuāriīs** on 1 January.',
+        checks: [
+          { q: 'Which means "sixth"?', options: ['septimus', 'sextus', 'secundus'], answer: 1, why: 'sextus sixth; septimus seventh; secundus second.' },
+          { q: '"Two thousand soldiers":', options: ['duo mīlia mīlitum', 'duo mīlia mīlitēs'], answer: 0, why: 'Plural mīlia takes the genitive.' },
+          { q: '"On 1 January":', options: ['Kalendae Iānuāriae', 'Kalendīs Iānuāriīs'], answer: 1, why: 'Dates go in the ablative.' }
+        ]
       }
     ],
     items: [

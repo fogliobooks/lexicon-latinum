@@ -11,10 +11,10 @@ for (const f of ['engine/srs.js', 'engine/md.js', 'engine/check.js', 'engine/sto
 const entry = g.SERMO.registry.find(r => r.code === code);
 for (const f of entry.files) vm.runInNewContext(fs.readFileSync(path.join(APP, f), 'utf8'), g, { filename: f });
 const raw = {}; // rebuild via index(): defineCourse stored data privately, so re-run files into a collector
-const col = { course: null, units: [] };
-const g2 = { SERMO: { defineCourse: c => col.course = c, addUnits: (c, u) => col.units.push(...u), defineScript: () => { } } };
+const col = { course: null, units: [], vocab: [] };
+const g2 = { SERMO: { defineCourse: c => col.course = c, addUnits: (c, u) => col.units.push(...u), addVocab: (c, v) => col.vocab.push(...v), defineScript: () => { } } };
 for (const f of entry.files) vm.runInNewContext(fs.readFileSync(path.join(APP, f), 'utf8'), g2, { filename: f });
-const C = g.SERMO.index(col.course, col.units);
+const C = g.SERMO.index(col.course, col.units, col.vocab);
 const Gen = g.Gen, FSRS = g.FSRS, Check = g.Check;
 let fails = 0; const ok = (cond, msg) => { if (!cond) { fails++; console.log('FAIL', msg); } };
 const S = { lessonLength: 20, inputMode: 'type', introStyle: 'card', reviewMix: 0.3, retention: 0.9, speaking: false };
@@ -37,6 +37,13 @@ for (const u of C.units) {
   const steps2 = Gen.lesson(C, P, S, u, []); steps2.forEach((ex, i) => { checkEx(ex, u.id + ' second #' + i); if (ex.key) P.cards[ex.key] = FSRS.review(P.cards[ex.key] || FSRS.newCard(), 3); });
 }
 console.log('exercise types over all lessons:', typeCount);
+// 1b. vocabulary builder sets: a fresh pass, then a pass with everything due
+for (const set of C.vocab) {
+  const steps = Gen.vocabSet(C, P, S, set);
+  ok(steps.length >= 8, 'vocab set ' + set.id + ' has ' + steps.length + ' steps');
+  steps.forEach((ex, i) => { checkEx(ex, set.id + '#' + i); ok(!ex.key || ex.key.startsWith('v:'), set.id + '#' + i + ': vocab key'); if (ex.key) P.cards[ex.key] = FSRS.review(P.cards[ex.key] || FSRS.newCard(), 3); if (ex.keys) for (const k of ex.keys) P.cards[k] = FSRS.review(P.cards[k] || FSRS.newCard(), 3); });
+}
+if (C.vocab.length) { for (const k of Object.keys(P.cards)) if (k[0] === 'v') P.cards[k].due = 0; const rv = Gen.vocabReview(C, P, S); ok(rv.length >= 5, 'vocab review has ' + rv.length + ' steps'); rv.forEach((ex, i) => checkEx(ex, 'vocabreview#' + i)); ok(Gen.review(C, P, S).some(ex => ex.key && ex.key[0] === 'v'), 'course review includes due vocabulary'); }
 // 2. reviews, weak, practice, placement
 for (const k in P.cards) P.cards[k].due -= 30 * FSRS.DAY;
 const due = Gen.dueKeys(C, P); ok(due.length > 50, 'cards become due after 30 days: ' + due.length);

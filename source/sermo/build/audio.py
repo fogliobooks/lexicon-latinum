@@ -78,6 +78,10 @@ def collect_texts(data):
             for f in (it.get('forms') or {}).values(): add(f, 'form', f if sf else None)
         for s in u.get('sentences', []): add(s['l2'], 'sentence', s.get(sf) if sf else None, s.get('tts'))
         for d in u.get('dialogue', []) or []: add(d['l2'], 'dialogue', d.get(sf) if sf else None)
+    for v in data.get('vocab', []) or []:
+        for it in v.get('words', []):
+            add(it['l2'], 'word', it.get(sf) if sf else None, it.get('tts'))
+            for f in (it.get('forms') or {}).values(): add(f, 'form', f if sf else None)
     return order, seen
 
 # ---------------- Lingua Libre ----------------

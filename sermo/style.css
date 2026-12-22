@@ -309,3 +309,26 @@ input[type=range]{width:160px;accent-color:var(--navy)}
 .pulse{animation:pulse .4s ease-out}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.02)}100%{transform:scale(1)}}
 hr.orn{border:0;margin:26px auto;width:120px;border-top:1px solid var(--rule)}
+
+/* ---- vocabulary builder ---- */
+.vsets{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.vset{display:flex;align-items:center;gap:12px;background:var(--paper2);border:1px solid var(--rule);border-radius:22px;padding:14px 16px;box-shadow:var(--shadow)}
+.vset.done{opacity:.85}
+.vset .vmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none}
+.vset .vtitle{font-weight:700;font-size:1.08rem}
+.vset .vl2{color:var(--muted);font-size:.95rem}
+.vset .stack.small{height:6px;margin:6px 0 0;border-radius:4px}
+.vset .vside{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vset .vwords{text-decoration:underline dotted}
+
+/* ---- grammar checks ---- */
+.gchecks{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.gcheck{background:var(--acc-soft);border-radius:var(--r-md);padding:14px 14px 12px;animation:fadeup .42s ease-out both}
+.gcheck.later{display:none}
+.gcheck .gq{font-weight:700;margin:0 0 10px;font-size:1.02rem}
+.gopts{display:flex;flex-wrap:wrap;gap:8px}
+.gopt{width:auto;flex:1 1 30%;min-height:48px;justify-content:center;text-align:center;padding:10px 12px;font-size:1.05rem}
+.gopt.long{flex-basis:100%}
+.gwhy{margin:10px 2px 0;font-size:.95rem;line-height:1.45}
+.gwhy.ok{color:var(--ok)} .gwhy.no{color:var(--bad)}
+.gnote .gchecks{margin:12px 0 6px}
