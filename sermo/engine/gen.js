@@ -9,7 +9,8 @@
   const uniq = a => Array.from(new Set(a));
   const stripMarks = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
   const tokens = s => String(s || '').normalize('NFC').split(/\s+/).map(t => t.replace(/^[«»"„“”‘’(\[¿¡]+|[«»"„“”‘’.,;:!?)\]…]+$/g, '')).filter(Boolean);
-  const keyItem = id => 'i:' + id, keySent = id => 's:' + id, keyForm = id => 'f:' + id;
+  const keyItem = id => 'i:' + id, keySent = id => 's:' + id, keyForm = id => 'f:' + id, keyVocab = id => 'v:' + id;
+  const keyOf = x => x.set ? keyVocab(x.id) : keyItem(x.id);   // vocabulary-builder words carry .set
   const card = (P, k) => P.cards[k];
   const reps = (P, k) => (P.cards[k] && P.cards[k].reps) || 0;
   const glossList = l1 => uniq(String(l1 || '').split(/\s*;\s*/).filter(Boolean).flatMap(g => { const noParen = g.replace(/\s*\([^)]*\)/g, '').trim(); return noParen && noParen !== g ? [g, noParen] : [g]; }));
@@ -20,6 +21,7 @@
 
   /* ---- distractors ---- */
   function itemDistractors(C, it, n) {
+    if (it.set) return vocabDistractors(C, it, n);
     const same = x => x.id !== it.id && stripMarks(x.l2).toLowerCase() !== stripMarks(it.l2).toLowerCase() && glossList(x.l1)[0] !== glossList(it.l1)[0];
     const unit = C.unitById[it.unit]; const ui = unit ? unit.index : 0;
     const near = C.units.filter(u => Math.abs(u.index - ui) <= 2).flatMap(u => u.items);
@@ -34,6 +36,15 @@
     for (const x of pool) { const g = glossList(x.l1)[0].toLowerCase(); if (seen1.has(g) || seen2.has(x.l2.toLowerCase())) continue; seen1.add(g); seen2.add(x.l2.toLowerCase()); out.push(x); if (out.length >= n) break; }
     return out;
   }
+  function vocabDistractors(C, it, n) {
+    const same = x => x.id !== it.id && stripMarks(x.l2).toLowerCase() !== stripMarks(it.l2).toLowerCase() && glossList(x.l1)[0].toLowerCase() !== glossList(it.l1)[0].toLowerCase();
+    const set = C.vocabById[it.set]; const own = (set ? set.words : []).filter(same);
+    const all = Object.values(C.vocabWords).filter(x => same(x) && !own.includes(x));
+    const pool = shuffle(own.filter(x => x.pos === it.pos)).concat(shuffle(own.filter(x => x.pos !== it.pos)), shuffle(all.filter(x => x.pos === it.pos)), shuffle(all));
+    const seen1 = new Set([glossList(it.l1)[0].toLowerCase()]), seen2 = new Set([it.l2.toLowerCase()]), out = [];
+    for (const x of pool) { const g = glossList(x.l1)[0].toLowerCase(); if (seen1.has(g) || seen2.has(x.l2.toLowerCase())) continue; seen1.add(g); seen2.add(x.l2.toLowerCase()); out.push(x); if (out.length >= n) break; }
+    return out;
+  }
   function tokenDistractors(C, s, n) {
     const have = new Set(tokens(C.disp(s)).map(t => t.toLowerCase()));
     const unit = C.unitById[s.unit]; const near = C.units.filter(u => Math.abs(u.index - unit.index) <= 1).flatMap(u => u.sentences);
@@ -42,13 +53,13 @@
   }
 
   /* ---- exercise constructors ---- */
-  function exMeet(C, it) { return { type: 'meet', key: keyItem(it.id), item: it, prompt: C.disp(it), tts: it.l2, l1: it.l1 }; }
-  function exMcL2L1(C, it) { const d = itemDistractors(C, it, 3); return { type: 'mc', key: keyItem(it.id), item: it, dir: 'l1', prompt: C.disp(it), tts: it.l2, choices: shuffle([it].concat(d)).map(x => ({ text: glossList(x.l1)[0], ok: x.id === it.id })), accepted: itemAccepted1(it) }; }
-  function exMcL1L2(C, it) { const d = itemDistractors(C, it, 3); return { type: 'mc', key: keyItem(it.id), item: it, dir: 'l2', prompt: glossList(it.l1)[0], choices: shuffle([it].concat(d)).map(x => ({ text: C.disp(x), tts: x.l2, ok: x.id === it.id })), accepted: itemAccepted2(C, it) }; }
-  function exTypeL2(C, it) { return { type: 'type', key: keyItem(it.id), item: it, dir: 'l2', prompt: it.l1, hint: it.pos === 'n' && it.gender ? null : null, accepted: itemAccepted2(C, it), answerTts: it.l2 }; }
-  function exTypeL1(C, it) { return { type: 'type', key: keyItem(it.id), item: it, dir: 'l1', prompt: C.disp(it), tts: it.l2, accepted: itemAccepted1(it) }; }
-  function exListenType(C, x, isSent) { return { type: 'listen', key: isSent ? keySent(x.id) : keyItem(x.id), item: isSent ? null : x, sentence: isSent ? x : null, dir: 'l2', tts: x.l2, accepted: uniq([x.l2, C.disp(x)]), reveal: C.disp(x), l1: x.l1 }; }
-  function exListenMc(C, it) { const d = itemDistractors(C, it, 3); return { type: 'mc', key: keyItem(it.id), item: it, dir: 'l1', listenOnly: true, tts: it.l2, prompt: '', choices: shuffle([it].concat(d)).map(x => ({ text: glossList(x.l1)[0], ok: x.id === it.id })), accepted: itemAccepted1(it), reveal: C.disp(it) }; }
+  function exMeet(C, it) { return { type: 'meet', key: keyOf(it), item: it, prompt: C.disp(it), tts: it.l2, l1: it.l1 }; }
+  function exMcL2L1(C, it) { const d = itemDistractors(C, it, 3); return { type: 'mc', key: keyOf(it), item: it, dir: 'l1', prompt: C.disp(it), tts: it.l2, choices: shuffle([it].concat(d)).map(x => ({ text: glossList(x.l1)[0], ok: x.id === it.id })), accepted: itemAccepted1(it) }; }
+  function exMcL1L2(C, it) { const d = itemDistractors(C, it, 3); return { type: 'mc', key: keyOf(it), item: it, dir: 'l2', prompt: glossList(it.l1)[0], choices: shuffle([it].concat(d)).map(x => ({ text: C.disp(x), tts: x.l2, ok: x.id === it.id })), accepted: itemAccepted2(C, it) }; }
+  function exTypeL2(C, it) { return { type: 'type', key: keyOf(it), item: it, dir: 'l2', prompt: it.l1, hint: it.pos === 'n' && it.gender ? null : null, accepted: itemAccepted2(C, it), answerTts: it.l2 }; }
+  function exTypeL1(C, it) { return { type: 'type', key: keyOf(it), item: it, dir: 'l1', prompt: C.disp(it), tts: it.l2, accepted: itemAccepted1(it) }; }
+  function exListenType(C, x, isSent) { return { type: 'listen', key: isSent ? keySent(x.id) : keyOf(x), item: isSent ? null : x, sentence: isSent ? x : null, dir: 'l2', tts: x.l2, accepted: uniq([x.l2, C.disp(x)]), reveal: C.disp(x), l1: x.l1 }; }
+  function exListenMc(C, it) { const d = itemDistractors(C, it, 3); return { type: 'mc', key: keyOf(it), item: it, dir: 'l1', listenOnly: true, tts: it.l2, prompt: '', choices: shuffle([it].concat(d)).map(x => ({ text: glossList(x.l1)[0], ok: x.id === it.id })), accepted: itemAccepted1(it), reveal: C.disp(it) }; }
   function exTranslateL1(C, s) { return { type: 'type', key: keySent(s.id), sentence: s, dir: 'l1', prompt: C.disp(s), tts: s.l2, accepted: sentAccepted1(s), long: true }; }
   function exTranslateL2(C, s) { return { type: 'type', key: keySent(s.id), sentence: s, dir: 'l2', prompt: s.l1, accepted: sentAccepted2(C, s), long: true, answerTts: s.l2 }; }
   function exBuild(C, s) { const t = tokens(C.disp(s)); return { type: 'build', key: keySent(s.id), sentence: s, dir: 'l2', prompt: s.l1, tiles: shuffle(t.concat(tokenDistractors(C, s, Math.min(4, Math.max(2, Math.round(t.length / 2)))))), answer: t, accepted: sentAccepted2(C, s), answerTts: s.l2 }; }
@@ -72,7 +83,7 @@
   }
   function exForm(C, it, label) { const labels = Object.keys(it.forms || {}); if (!labels.length) return null; label = label || pick(labels); return { type: 'type', key: keyForm(it.id), item: it, dir: 'l2', form: true, prompt: C.disp(it), sub: (it.formsTitle ? it.formsTitle + ' · ' : '') + label, accepted: [it.forms[label]], l1: it.l1, answerTts: it.forms[label], tts: null }; }
   function exSpeak(C, s) { return { type: 'speak', key: keySent(s.id), sentence: s, tts: s.l2 }; }
-  function exMatch(C, items) { return { type: 'match', key: null, keys: items.map(i => keyItem(i.id)), pairs: items.map(i => ({ id: i.id, l2: C.disp(i), tts: i.l2, l1: glossList(i.l1)[0] })) }; }
+  function exMatch(C, items) { return { type: 'match', key: null, keys: items.map(i => keyOf(i)), pairs: items.map(i => ({ id: i.id, l2: C.disp(i), tts: i.l2, l1: glossList(i.l1)[0] })) }; }
   function exRead(C, u) { return { type: 'read', key: null, unit: u, lines: u.dialogue, title: u.title }; }
 
   /* Choose an exercise for a card given how often it has been seen. opts.easier forces a recognition task. */
@@ -103,6 +114,16 @@
       return exTranslateL1(C, s);
     }
     if (kind === 'f') { const it = C.items[id]; return it ? exForm(C, it) : null; }
+    if (kind === 'v') {
+      const it = C.vocabWords[id]; if (!it) return null;
+      if (n === 0) return exMcL2L1(C, it);
+      if (n === 1) return exMcL1L2(C, it);
+      const r = Math.random();
+      if (r < 0.35) return exMcL1L2(C, it);
+      if (r < 0.6) return exListenMc(C, it);
+      if (r < 0.75 && !bank) return exTypeL2(C, it);
+      return exMcL2L1(C, it);
+    }
     return null;
   }
 
@@ -176,7 +197,7 @@
     now = now || Date.now();
     return Object.keys(P.cards).filter(k => F.isDue(P.cards[k], now) && exists(C, k)).sort((a, b) => P.cards[a].due - P.cards[b].due);
   }
-  function exists(C, k) { const kind = k[0], id = k.slice(2); return kind === 's' ? !!C.sentences[id] : !!C.items[id]; }
+  function exists(C, k) { const kind = k[0], id = k.slice(2); return kind === 's' ? !!C.sentences[id] : kind === 'v' ? !!C.vocabWords[id] : !!C.items[id]; }
   function review(C, P, S, n) {
     const keys = dueKeys(C, P); const chosen = keys.slice(0, n || S.lessonLength || 20);
     return withSpeaking(spread(chosen.map(k => forCard(C, P, S, k)).filter(Boolean)), C, S);
@@ -210,6 +231,38 @@
     }
     if (items.length >= 5) steps.splice(Math.min(steps.length, 5), 0, exMatch(C, items.slice(0, 5)));
     return withSpeaking(steps.filter(Boolean), C, S);
+  }
+  /* ---- vocabulary builder: one themed set, easy recognition exercises ----
+     Due words of the set come first, then new words in batches of four: meet each, choose its meaning,
+     then a matching grid; a second pass (meaning -> word) follows later in the session. */
+  function vocabSet(C, P, S, set, n) {
+    const L = n || S.lessonLength || 20; const now = Date.now();
+    const words = set.words.filter(w => !(card(P, keyVocab(w.id)) || {}).suspended);
+    const due = words.filter(w => { const c = card(P, keyVocab(w.id)); return c && c.state !== 0 && F.isDue(c, now); });
+    const fresh = words.filter(w => reps(P, keyVocab(w.id)) === 0);
+    const steps = [];
+    for (const w of shuffle(due).slice(0, Math.max(4, Math.round(L * 0.4)))) steps.push(forCard(C, P, S, keyVocab(w.id)));
+    const batches = []; const take = fresh.slice(0, Math.max(4, Math.ceil((L - steps.length) / 3)));
+    for (let i = 0; i < take.length; i += 4) batches.push(take.slice(i, i + 4));
+    for (const b of batches) {
+      for (const w of b) steps.push(exMeet(C, w));
+      let order = shuffle(b); if (order.length > 1 && order[0] === b[b.length - 1]) order = order.slice(1).concat(order[0]);   // do not quiz the word just met first
+      for (const w of order) steps.push(exMcL2L1(C, w));
+      if (b.length >= 3) steps.push(exMatch(C, b.length >= 4 ? b : b.concat(shuffle(words.filter(x => !b.includes(x))).slice(0, 4 - b.length))));
+    }
+    for (const b of batches) for (const w of shuffle(b)) steps.push(Math.random() < 0.6 ? exMcL1L2(C, w) : exListenMc(C, w));
+    if (!steps.length) { // everything known and nothing due: a light refresher
+      for (const w of shuffle(words).slice(0, L)) steps.push(forCard(C, P, S, keyVocab(w.id)));
+    }
+    return spread(steps.filter(Boolean));
+  }
+  function vocabDueKeys(C, P, now) { return dueKeys(C, P, now).filter(k => k[0] === 'v'); }
+  function vocabReview(C, P, S, n) {
+    const keys = vocabDueKeys(C, P).slice(0, n || S.lessonLength || 20);
+    const steps = keys.map(k => forCard(C, P, S, k)).filter(Boolean);
+    const ws = keys.map(k => C.vocabWords[k.slice(2)]).filter(Boolean);
+    if (ws.length >= 5) steps.splice(Math.min(steps.length, 6), 0, exMatch(C, ws.slice(0, 5)));
+    return spread(steps);
   }
   /* ---- placement: one batch per level ---- */
   function placementBatch(C, levelId) {
@@ -248,5 +301,5 @@
     const fast = ex.long || ex.type === 'build' ? 15000 : ex.type === 'mc' || ex.type === 'clozemc' ? 4000 : 7000;
     return elapsedMs < fast ? 3 : 3; // "easy" is reserved for the explicit "I know this" action
   }
-  root.Gen = { lesson, review, weak, practice, placementBatch, scriptSteps, listenSteps, forCard, dueKeys, weakKeys, grade, tokens, glossList, keyItem, keySent, keyForm, exMeet, exMatch, exRead, exCloze, exBuild, shuffle };
+  root.Gen = { lesson, review, weak, practice, placementBatch, scriptSteps, listenSteps, forCard, dueKeys, weakKeys, grade, tokens, glossList, keyItem, keySent, keyForm, keyVocab, vocabSet, vocabReview, vocabDueKeys, exMeet, exMatch, exRead, exCloze, exBuild, shuffle };
 })(typeof window !== 'undefined' ? window : globalThis);

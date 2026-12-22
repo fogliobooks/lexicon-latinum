@@ -13,11 +13,12 @@ function loadRegistry() {
   return sb.SERMO.registry || [];
 }
 function loadCourse(entry) {
-  const data = { course: null, units: [], scripts: {} };
+  const data = { course: null, units: [], scripts: {}, vocab: [] };
   const SERMO = {
     defineCourse(c) { if (data.course) throw new Error('defineCourse called twice'); data.course = c; },
     addUnits(code, units) { if (!data.course) throw new Error('addUnits before defineCourse'); if (code !== data.course.code) throw new Error(`addUnits for '${code}' inside course '${data.course.code}'`); data.units.push(...units); },
     defineScript(s) { data.scripts[s.id] = s; },
+    addVocab(code, sets) { if (!data.course || code !== data.course.code) throw new Error(`addVocab for '${code}' inside course '${data.course && data.course.code}'`); data.vocab.push(...sets); },
   };
   const sb = { SERMO };
   for (const f of entry.files) {
@@ -65,6 +66,18 @@ function validate(entry) {
       if (!g.id || !g.title || !g.body) E(`${where}: grammar note needs id, title, body`);
       if (gramIds.has(g.id)) E(`${where}: duplicate grammar id ${g.id}`); gramIds.add(g.id); stats.grammar++;
       if (g.body && g.body.length > 2500) W(`${where}: grammar ${g.id} is long (${g.body.length} chars)`);
+      if (g.checks != null) {
+        if (!Array.isArray(g.checks)) E(`${where}: grammar ${g.id} checks must be an array`);
+        else g.checks.forEach((ck, ci) => {
+          const w = `${where} grammar ${g.id} check ${ci + 1}`;
+          if (!ck || !ck.q || !Array.isArray(ck.options)) return E(`${w}: needs q and options`);
+          if (ck.options.length < 2 || ck.options.length > 3) E(`${w}: 2 or 3 options, not ${ck.options.length}`);
+          if (!(Number.isInteger(ck.answer) && ck.answer >= 0 && ck.answer < ck.options.length)) E(`${w}: answer must index options`);
+          if (!ck.why) W(`${w}: no why`);
+          if (new Set(ck.options.map(o => norm(o))).size !== ck.options.length) E(`${w}: duplicate options`);
+          stats.checks = (stats.checks || 0) + 1;
+        });
+      }
     }
     if ((u.grammar || []).length === 0) W(`${where}: no grammar note`);
     const unitItemIds = [];
@@ -107,6 +120,26 @@ function validate(entry) {
     if ((u.items || []).length < 8) W(`${where}: only ${(u.items || []).length} items`);
     if ((u.sentences || []).length < 8) W(`${where}: only ${(u.sentences || []).length} sentences`);
   });
+  /* Vocabulary builder sets (optional). */
+  const vocabIds = new Set(), vocabL2 = new Map(); stats.vocabSets = 0; stats.vocabWords = 0;
+  for (const v of data.vocab) {
+    const where = `vocab set ${v.id || '?'}`;
+    for (const k of ['id', 'title', 'words']) if (v[k] == null) E(`${where}: ${k} missing`);
+    if (v.id && !v.id.startsWith(c.code + '.v.')) E(`${where}: id must start with '${c.code}.v.'`);
+    if (vocabIds.has(v.id)) E(`${where}: duplicate set id`); vocabIds.add(v.id); stats.vocabSets++;
+    if (!Array.isArray(v.words) || v.words.length < 12) W(`${where}: only ${(v.words || []).length} words`);
+    for (const it of v.words || []) {
+      const w = `${where} word ${it.id || JSON.stringify(it).slice(0, 40)}`;
+      for (const k of ['id', 'l2', 'l1', 'pos']) if (it[k] == null || it[k] === '') E(`${w}: ${k} missing`);
+      if (it.id && !it.id.startsWith(c.code + '.v.')) E(`${w}: id must start with '${c.code}.v.'`);
+      if (vocabIds.has(it.id) || itemIds.has(it.id)) E(`${w}: duplicate id`); vocabIds.add(it.id);
+      if (it.pos && !POS.has(it.pos)) E(`${w}: unknown pos '${it.pos}'`);
+      if (it.gender && !GENDER.has(it.gender)) E(`${w}: unknown gender '${it.gender}'`);
+      if (showField && !it[showField]) E(`${w}: ${showField} missing (display form)`);
+      if (it.l2) { const k = norm(it.l2); if (vocabL2.has(k)) W(`${w}: l2 '${it.l2}' duplicates vocab word ${vocabL2.get(k)}`); else vocabL2.set(k, it.id); }
+      stats.vocabWords++;
+    }
+  }
   for (const lid of levelIds) if (!stats.perLevel[lid]) W(`level ${lid} has no units`);
   if (c.script !== 'latin') {
     const sp = data.scripts[c.script];
@@ -130,13 +163,15 @@ function main() {
       const s = r.stats;
       console.log(`${s.units} units, ${s.items} items (${s.forms} with forms), ${s.sentences} sentences (${s.withAlt1} with alt1, ${s.withGap} with gap), ${s.grammar} grammar notes, ${s.dialogueLines} dialogue lines`);
       for (const [l, v] of Object.entries(s.perLevel)) console.log(`  ${l}: ${v.units} units, ${v.items} items, ${v.sentences} sentences`);
+      if (s.vocabSets) console.log(`  vocabulary builder: ${s.vocabSets} sets, ${s.vocabWords} words`);
+      if (s.checks) console.log(`  grammar checks: ${s.checks} questions under ${s.grammar} notes`);
     }
     for (const w of r.warns.slice(0, 60)) console.log('  warn: ' + w);
     if (r.warns.length > 60) console.log(`  ... ${r.warns.length - 60} more warnings`);
     for (const e of r.errors.slice(0, 80)) console.log('  ERROR: ' + e);
     if (r.errors.length > 80) console.log(`  ... ${r.errors.length - 80} more errors`);
     if (r.errors.length) bad++;
-    else if (r.data) fs.writeFileSync(path.join(OUT, entry.code + '.json'), JSON.stringify({ course: r.data.course, units: r.data.units }));
+    else if (r.data) fs.writeFileSync(path.join(OUT, entry.code + '.json'), JSON.stringify({ course: r.data.course, units: r.data.units, vocab: r.data.vocab }));
   }
   console.log(bad ? `\n${bad} course(s) with errors` : '\nall courses valid');
   process.exit(bad ? 1 : 0);

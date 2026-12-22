@@ -1,7 +1,7 @@
 /* Sermo — app shell, views and the session runner. Vanilla JS, hash routing. */
 (function () {
   'use strict';
-  const APP_BUILD = '2026-12-19.3';
+  const APP_BUILD = '2026-12-22.1';
   const $ = s => document.querySelector(s);
   const view = $('#view');
   const esc = MD.esc;
@@ -91,6 +91,7 @@
         if (sub === 'words') return wordsPage(parts[3] ? decodeURIComponent(parts[3]) : '');
         if (sub === 'script') return parts[3] === 'learn' ? startSession('script') : scriptPage();
         if (sub === 'grammar') return grammarPage();
+        if (sub === 'vocab') return parts[3] === 'review' ? startSession('vocabreview') : parts[3] ? startSession('vocab', decodeURIComponent(parts[3])) : vocabPage();
         if (sub === 'listen') return parts[3] === 'go' ? startSession('listen') : listenPage();
         return courseHome();
       }
@@ -143,6 +144,7 @@
       weakN ? `<a href="#/c/${C.code}/weak">Weak words <b>${weakN}</b></a>` : '',
       `<a href="#/c/${C.code}/words">Words</a>`,
       `<a href="#/c/${C.code}/grammar">Grammar</a>`,
+      C.vocab.length ? `<a href="#/c/${C.code}/vocab">Vocabulary${vocabDueN() ? ` <b>${vocabDueN()}</b>` : ''}</a>` : '',
       C.code !== 'la' ? `<a href="#/c/${C.code}/listen">Listen</a>` : '',
       C.scriptPack && started ? `<a href="#/c/${C.code}/script">${esc(C.scriptPack.name)}</a>` : '',
       `<a href="#/c/${C.code}/stats">Progress</a>`].filter(Boolean).join('');
@@ -182,17 +184,61 @@
   function markUnitKnown(u) { const now = Date.now(); for (const it of u.items) { const k = Gen.keyItem(it.id); if (!P.cards[k] || P.cards[k].state === 0) P.cards[k] = FSRS.knownCard(now, 21); } for (const s of u.sentences) { const k = Gen.keySent(s.id); if (!P.cards[k] || P.cards[k].state === 0) P.cards[k] = FSRS.knownCard(now, 28); } P.units[u.id] = Object.assign({}, P.units[u.id], { started: now, completed: now, known: true }); Store.saveProgress(C.code, true); toast('Marked as known'); }
   function confirmSheet(title, body, label, fn, danger) { sheet(`<h2>${title}</h2><p>${body}</p><div class="btnrow"><button class="btn ${danger ? '' : 'primary'}" id="cf-ok" ${danger ? 'style="border-color:var(--bad);color:var(--bad)"' : ''}>${esc(label)}</button><button class="btn ghost" id="cf-no">Cancel</button></div>`); $('#cf-ok').onclick = () => { closeSheet(); fn(); }; $('#cf-no').onclick = closeSheet; }
   function itemSheet(id) {
-    const it = C.items[id]; if (!it) return; const k = Gen.keyItem(id); const c = cardOf(k); const st = status(k);
+    const it = C.items[id] || C.vocabWords[id]; if (!it) return; const k = it.set ? Gen.keyVocab(id) : Gen.keyItem(id); const c = cardOf(k); const st = status(k);
     const sents = (C.sentencesByItem[id] || []).map(sid => C.sentences[sid]).slice(0, 8);
     const sched = c && c.state ? `Stability ${c.s < 1 ? '< 1 day' : Math.round(c.s) + ' days'} · difficulty ${c.d.toFixed(1)} · ${plural(c.reps, 'review')} · ${plural(c.lapses, 'lapse')} · next ${c.due <= Date.now() ? 'now' : 'in ' + Math.max(1, Math.round((c.due - Date.now()) / DAY)) + ' d'}` : 'Not yet studied';
     sheet(`<div class="row"><span class="grow"><div class="l2" style="font-size:1.9rem">${esc(C.disp(it))}</div><div class="muted">${esc(posLabel(it))}${it.ipa ? ' · /' + esc(it.ipa) + '/' : ''}</div></span>${spkBtn(C.code, it.l2, 'big', '')}</div>
       <p style="font-size:1.2rem">${esc(it.l1)}</p>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}${renderForms(it)}
       <p class="small muted"><span class="chip ${st === 'known' ? 'ok' : st === 'learning' ? 'warn' : ''}">${st}</span> ${sched}<br>${esc(AudioKit.voiceLabel(C.code, it.l2, C.meta.locale))}</p>
       ${sents.length ? `<h3>In sentences</h3><ul class="list">${sents.map(s => `<li>${spkBtn(C.code, s.l2)}<span class="grow"><div class="l2">${esc(C.disp(s))}</div><div class="muted small">${esc(s.l1)}</div></span></li>`).join('')}</ul>` : ''}
-      <div class="btnrow"><button class="btn small" id="it-known">I know this</button><button class="btn small" id="it-susp">${c && c.suspended ? 'Resume' : 'Suspend'}</button><button class="btn small ghost" id="it-reset">Reset</button><a class="btn small ghost" href="#/c/${C.code}/u/${C.itemUnit[id]}" onclick="document.getElementById('sheet').hidden=true">Unit</a></div>`);
+      <div class="btnrow"><button class="btn small" id="it-known">I know this</button><button class="btn small" id="it-susp">${c && c.suspended ? 'Resume' : 'Suspend'}</button><button class="btn small ghost" id="it-reset">Reset</button>${it.set ? `<a class="btn small ghost" href="#/c/${C.code}/vocab" onclick="document.getElementById('sheet').hidden=true">${esc((C.vocabById[it.set] || {}).title || 'Set')}</a>` : `<a class="btn small ghost" href="#/c/${C.code}/u/${C.itemUnit[id]}" onclick="document.getElementById('sheet').hidden=true">Unit</a>`}</div>`);
     $('#it-known').onclick = () => { P.cards[k] = FSRS.knownCard(Date.now(), 21); Store.saveProgress(C.code); toast('Scheduled as known'); itemSheet(id); };
     $('#it-susp').onclick = () => { const cc = P.cards[k] || (P.cards[k] = FSRS.newCard()); cc.suspended = !cc.suspended; if (cc.suspended && cc.state === 0) cc.state = 2; Store.saveProgress(C.code); toast(cc.suspended ? 'Suspended: it will not be asked' : 'Resumed'); itemSheet(id); };
     $('#it-reset').onclick = () => { delete P.cards[k]; Store.saveProgress(C.code); toast('Reset'); itemSheet(id); };
+  }
+  /* ---------- grammar checks: Babbel-style two-or-three-way choices under an explanation ---------- */
+  function renderChecks(g) {
+    const cs = (g.checks || []).filter(c => c && Array.isArray(c.options) && c.options.length >= 2);
+    if (!cs.length) return '';
+    return `<div class="gchecks"><div class="task" style="margin:0 0 -4px">Check yourself</div>${cs.map((c, i) => `<div class="gcheck${i ? ' later' : ''}" data-i="${i}"><div class="gq">${esc(c.q)}</div><div class="gopts">${c.options.map((o, j) => `<button class="choice gopt${o.length > 28 ? ' long' : ''}" data-j="${j}" type="button"><span class="l2">${esc(o)}</span></button>`).join('')}</div><div class="gwhy" hidden></div></div>`).join('')}</div>`;
+  }
+  function wireChecks(rootEl, onAnswer) {
+    const g = rootEl.querySelector('.gchecks'); if (!g) return;
+    const checks = Array.from(g.querySelectorAll('.gcheck'));
+    checks.forEach((el, i) => {
+      el.querySelectorAll('.gopt').forEach(b => b.onclick = () => {
+        if (el.classList.contains('answered')) return; el.classList.add('answered');
+        const c = (currentChecks || [])[i] || {}; const j = +b.dataset.j; const ok = j === (c.answer || 0);
+        el.querySelectorAll('.gopt').forEach(x => { const xj = +x.dataset.j; if (xj === (c.answer || 0)) x.classList.add('right'); else if (xj === j) x.classList.add('wrong'); else x.classList.add('dim'); x.disabled = true; });
+        const why = el.querySelector('.gwhy'); why.hidden = false; why.className = 'gwhy ' + (ok ? 'ok' : 'no'); why.textContent = (ok ? 'Right. ' : 'Not quite. ') + (c.why || '');
+        const nx = checks[i + 1]; if (nx) { nx.classList.remove('later'); nx.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        if (onAnswer) onAnswer(ok);
+      });
+    });
+  }
+  let currentChecks = null;
+  /* ---------- vocabulary builder ---------- */
+  function vocabDueN() { return C.vocab.length ? Gen.vocabDueKeys(C, P).length : 0; }
+  function vocabSetStats(set) { const now = Date.now(); let known = 0, learning = 0; for (const w of set.words) { const st = FSRS.status(P.cards[Gen.keyVocab(w.id)], now); if (st === 'known') known++; else if (st === 'learning') learning++; } return { known, learning, total: set.words.length, fresh: set.words.length - known - learning }; }
+  function vocabPage() {
+    setTitle('Vocabulary', '#/c/' + C.code);
+    const due = vocabDueN(); let known = 0, total = 0;
+    const cards = C.vocab.map(set => {
+      const vs = vocabSetStats(set); known += vs.known; total += vs.total;
+      const started = vs.known + vs.learning > 0; const done = vs.known === vs.total;
+      const label = done ? 'Refresh' : started ? 'Continue' : 'Start';
+      return `<div class="vset${done ? ' done' : ''}"><a class="vmain" href="#/c/${C.code}/vocab/${encodeURIComponent(set.id)}"><span class="vtitle">${esc(set.title)}</span><span class="vl2 l2">${esc(set.titleL2 || '')}</span><span class="stack small"><i class="known" style="width:${100 * vs.known / vs.total}%"></i><i class="learning" style="width:${100 * vs.learning / vs.total}%"></i></span><span class="vmeta muted small">${vs.known} of ${vs.total} known${vs.learning ? ` · ${vs.learning} learning` : ''}</span></a><div class="vside"><a class="btn small ${done ? '' : 'primary'}" href="#/c/${C.code}/vocab/${encodeURIComponent(set.id)}">${label}</a><a class="small muted vwords" href="#" data-vset="${esc(set.id)}">words</a></div></div>`;
+    }).join('');
+    view.innerHTML = `<div class="wrap fade"><h1>Vocabulary builder</h1><p class="muted">Themed word sets with easy exercises: meet a word, pick its meaning, hear it, match it. Everything you learn here is scheduled for review on this device, alongside the course.</p>
+      <div class="figures"><div class="fig"><b>${known}</b><span>words known</span></div><div class="fig"><b>${total}</b><span>in ${plural(C.vocab.length, 'set')}</span></div><div class="fig"><b>${due}</b><span>due now</span></div></div>
+      ${due ? `<a class="btn primary wide" href="#/c/${C.code}/vocab/review">Review ${plural(due, 'word')} due</a>` : ''}
+      <div class="vsets">${cards}</div></div>`;
+    view.querySelectorAll('[data-vset]').forEach(a => a.onclick = e => { e.preventDefault(); vocabWordsSheet(a.dataset.vset); });
+  }
+  function vocabWordsSheet(setId) {
+    const set = C.vocabById[setId]; if (!set) return;
+    sheet(`<h2 style="margin:0 0 2px">${esc(set.title)}</h2><p class="muted" style="margin:0 0 12px">${esc(set.blurb || '')}</p><ul class="list">${set.words.map(w => { const st = status(Gen.keyVocab(w.id)); return `<li><span class="dot ${st}" title="${st}"></span>${spkBtn(C.code, w.l2)}<a class="rowlink" href="#" data-item="${esc(w.id)}"><span class="grow"><div class="l2" style="font-size:1.2rem">${esc(C.disp(w))} <span class="badge">${esc(posLabel(w))}</span></div><div class="muted">${esc(w.l1)}</div></span></a></li>`; }).join('')}</ul>`);
+    $('#sheet').querySelectorAll('[data-item]').forEach(a => a.onclick = e => { e.preventDefault(); itemSheet(a.dataset.item); });
   }
   const listenData = {};
   async function loadListen(code) { if (listenData[code]) return listenData[code]; try { const r = await fetch(SERMO.base + 'listen/' + code + '.json'); if (!r.ok) return null; const d = await r.json(); for (const row of d.sentences) AudioKit.register(code, row.l2, d.audio.replace('{id}', row.id)); listenData[code] = d; return d; } catch (e) { return null; } }
@@ -209,7 +255,8 @@
   }
   function grammarPage() {
     setTitle('Grammar', '#/c/' + C.code);
-    view.innerHTML = `<div class="wrap fade"><h1>Grammar · ${esc(C.meta.name)}</h1><p class="muted">Every note in the course, in teaching order. Notes are also linked from the exercises that use them.</p>${C.units.map(u => `<h3>${esc(u.level)} · ${esc(u.title)}</h3>${(u.grammar || []).map(g => `<details class="gnote" id="${esc(g.id)}"><summary>${esc(g.title)}</summary>${MD.render(g.body)}</details>`).join('')}`).join('')}</div>`;
+    view.innerHTML = `<div class="wrap fade"><h1>Grammar · ${esc(C.meta.name)}</h1><p class="muted">Every note in the course, in teaching order. Notes are also linked from the exercises that use them.</p>${C.units.map(u => `<h3>${esc(u.level)} · ${esc(u.title)}</h3>${(u.grammar || []).map(g => `<details class="gnote" id="${esc(g.id)}"><summary>${esc(g.title)}</summary>${MD.render(g.body)}${renderChecks(g)}</details>`).join('')}`).join('')}</div>`;
+    view.querySelectorAll('details.gnote').forEach(d => d.addEventListener('toggle', () => { if (d.open) { currentChecks = (C.grammar[d.id] || {}).checks || []; wireChecks(d); } }));
     if (location.hash.includes('?')) { } 
   }
   function wordsPage(q) {
@@ -248,6 +295,7 @@
       <div class="stack"><i class="known" style="width:${100 * st.known / st.total}%"></i><i class="learning" style="width:${100 * st.learning / st.total}%"></i></div>
       <p class="muted small">“Known” means the scheduler expects you to still recall the word after three weeks or more. ${sentKnown} sentences are at that level too.${cefr ? ` Working level: about <b>${cefr}</b>.` : ''}</p>
       <h3>By level</h3><div>${levels}</div>
+      ${C.vocab.length ? (() => { let k = 0, t = 0; for (const v of C.vocab) { const vs = vocabSetStats(v); k += vs.known; t += vs.total; } return `<h3>Vocabulary builder</h3><div class="lvlrow"><span class="id">${k}</span><span class="bar grow"><i style="width:${Math.round(100 * k / Math.max(1, t))}%"></i></span><span class="muted small" style="width:7em;text-align:right">of ${t} words</span></div>`; })() : ''}
       <h3>Activity</h3><div><div class="heat">${grid.join('')}</div><p class="muted small">Last 16 weeks. ${plural(daysActive(P, 30), 'day')} active in the last 30 · ${fmtMin(P.meta.totalSecs)} in total · ${plural(P.meta.totalReviews, 'answer')}${n7 ? ` · ${Math.round(100 * ok7 / n7)}% correct this week` : ''}</p></div>
       <h3>Coming up</h3><div class="queue">${queue.map((n, i) => `<div class="q ${i === 0 ? 'today' : ''}"><span>${n}</span><i style="height:${Math.max(2, 50 * n / qmax)}px"></i><span>${i === 0 ? 'today' : i === 1 ? 'tmrw' : '+' + i + 'd'}</span></div>`).join('')}</div>
       <h3>Hardest words</h3><div>${weak.length ? weak.map(it => `<div class="leech">${spkBtn(C.code, it.l2)}<a class="grow" href="#" data-item="${esc(it.id)}" style="color:inherit"><span class="l2">${esc(C.disp(it))}</span> <span class="muted">${esc(Gen.glossList(it.l1)[0])}</span></a><span class="chip">${plural(cardOf(Gen.keyItem(it.id)).lapses, 'lapse')}</span></div>`).join('') + `<div class="btnrow"><a class="btn small" href="#/c/${C.code}/weak">Practise weak words</a></div>` : '<p class="muted">Nothing stands out yet.</p>'}</div>
@@ -313,18 +361,20 @@
   /* ---------- session runner ---------- */
   function startSession(mode, arg) {
     const back = '#/c/' + C.code;
-    let steps = [], title = '';
+    let steps = [], title = '', this_set = null;
     const unit = arg ? C.unitById[arg] : null;
     if (mode === 'lesson') { if (!unit) return courseHome(); title = unit.title; steps = Gen.lesson(C, P, S, unit, Gen.dueKeys(C, P).filter(k => { const kind = k[0], id = k.slice(2); return kind === 's' ? C.sentUnit[id] !== unit.id : C.itemUnit[id] !== unit.id; })); if (!(P.units[unit.id] || {}).started && unit.grammar && unit.grammar.length && steps.length) { const L = steps.length, n = unit.grammar.length; unit.grammar.forEach((g, i) => steps.splice(Math.min(steps.length, Math.round((i + 1) * L / (n + 1)) + i), 0, { type: 'note', grammar: g })); } P.units[unit.id] = Object.assign({}, P.units[unit.id], { started: (P.units[unit.id] || {}).started || Date.now() }); }
     else if (mode === 'practice') { if (!unit) return courseHome(); title = 'Practice · ' + unit.title; steps = Gen.practice(C, P, S, unit); }
     else if (mode === 'review') { title = 'Review'; steps = Gen.review(C, P, S); if (!steps.length) { setTitle(title, back); view.innerHTML = `<div class="wrap fade summary"><h1>Nothing is due</h1><p class="muted">The next cards come back ${nextDueText()}.</p><div class="btnrow" style="justify-content:center"><a class="btn primary" href="#/c/${C.code}/lesson/${nextUnit(C, P).id}">Lesson instead</a><a class="btn" href="#/c/${C.code}/weak">Weak words</a><a class="btn ghost" href="${back}">Back</a></div></div>`; return; } }
     else if (mode === 'weak') { title = 'Weak words'; steps = Gen.weak(C, P, S); if (!steps.length) { setTitle(title, back); view.innerHTML = `<div class="wrap fade summary"><h1>No weak words yet</h1><p class="muted">Words you miss more than once will collect here.</p><p><a class="btn" href="${back}">Back</a></p></div>`; return; } }
+    else if (mode === 'vocab') { const set = C.vocabById[arg]; if (!set) return nav('#/c/' + C.code + '/vocab'); title = set.title; steps = Gen.vocabSet(C, P, S, set); this_set = set; }
+    else if (mode === 'vocabreview') { title = 'Vocabulary review'; steps = Gen.vocabReview(C, P, S); if (!steps.length) { toast('No vocabulary is due'); return nav('#/c/' + C.code + '/vocab'); } }
     else if (mode === 'placement') { title = 'Placement'; return placement(); }
     else if (mode === 'script') { title = C.scriptPack ? C.scriptPack.name : 'Script'; steps = Gen.scriptSteps(C.scriptPack, C.code, Math.min(S.lessonLength, 30)); }
     else if (mode === 'listen') { title = 'Listen'; return loadListen(C.code).then(d => { if (!d) return nav(back); const st = Gen.listenSteps(d, P, Math.min(S.lessonLength, 40)); if (!st.length) { toast('All done!'); return nav(back); } setTitle(title, back); session = new Session('listen', st, null); session.render(); }); }
     if (!steps.length) { toast('Nothing to do here'); return nav(back); }
     setTitle(title, back);
-    session = new Session(mode, steps, unit); session.render();
+    session = new Session(mode, steps, unit); session.set = this_set; session.render();
   }
   function nextDueText() { const now = Date.now(); const next = Object.values(P.cards).filter(c => c.state !== 0 && !c.suspended && c.due > now).sort((a, b) => a.due - b.due)[0]; if (!next) return 'when you learn more'; const d = (next.due - now) / DAY; return d < 1 ? 'later today' : d < 2 ? 'tomorrow' : 'in ' + Math.round(d) + ' days'; }
 
@@ -369,7 +419,8 @@
     }
     r_note(ex) {
       const g = ex.grammar;
-      this.body.innerHTML = `${this.taskLabel('Grammar')}<h2 style="margin:0">${esc(g.title)}</h2><div class="gbody">${MD.render(g.body)}</div>`;
+      this.body.innerHTML = `${this.taskLabel('Grammar')}<h2 style="margin:0">${esc(g.title)}</h2><div class="gbody">${MD.render(g.body)}</div>${renderChecks(g)}`;
+      currentChecks = g.checks || []; wireChecks(this.body);
       this.footer('Continue', () => this.next(), '<span class="kbhint">Enter ↵</span>');
     }
     r_mc(ex) {
@@ -448,7 +499,7 @@
       this.body.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (b.classList.contains('done')) return; this.matchLeft = b; sel(b); const p = ex.pairs.find(x => x.id === b.dataset.l); if (p && S.autoplay) say(C.code, p.tts); });
       this.body.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
         if (!this.matchLeft || b.classList.contains('done')) return; const lid = this.matchLeft.dataset.l;
-        if (lid === b.dataset.r) { this.matchLeft.classList.add('done', 'right'); b.classList.add('done', 'right'); this.matchLeft = null; sel(null); remaining--; if (!remaining) { for (const p of ex.pairs) this.touch(Gen.keyItem(p.id), this.matchWrong.has(p.id) ? 1 : 3, false); this.total += ex.pairs.length; this.correct += ex.pairs.length - this.matchWrong.size; this.answered = true; this.feedbackBar('right', `${ex.pairs.length - this.matchWrong.size} of ${ex.pairs.length} on the first try`, null, null, ex); } }
+        if (lid === b.dataset.r) { this.matchLeft.classList.add('done', 'right'); b.classList.add('done', 'right'); this.matchLeft = null; sel(null); remaining--; if (!remaining) { ex.pairs.forEach((p, pi) => this.touch(ex.keys ? ex.keys[pi] : Gen.keyItem(p.id), this.matchWrong.has(p.id) ? 1 : 3, false)); this.total += ex.pairs.length; this.correct += ex.pairs.length - this.matchWrong.size; this.answered = true; this.feedbackBar('right', `${ex.pairs.length - this.matchWrong.size} of ${ex.pairs.length} on the first try`, null, null, ex); } }
         else { this.matchWrong.add(lid); b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 500); }
       });
       this.footer('Skip', () => this.next(), '', 'ghost');
@@ -524,13 +575,13 @@
       if (levelDone) lines.push(`That finishes level ${esc(levelDone)}.`);
       if (milestone) lines.push(esc(milestone));
       const wrong = this.done.filter(d => d.verdict === 'wrong').map(d => d.key).filter(Boolean);
-      const missed = Array.from(new Set(wrong)).map(k => k[0] === 'i' ? C.items[k.slice(2)] : k[0] === 'f' ? C.items[k.slice(2)] : null).filter(Boolean).slice(0, 8);
+      const missed = Array.from(new Set(wrong)).map(k => k[0] === 'i' || k[0] === 'f' ? C.items[k.slice(2)] : k[0] === 'v' ? C.vocabWords[k.slice(2)] : null).filter(Boolean).slice(0, 8);
       const nu = nextUnit(C, P); const enc = encouragement(acc, this.total, st);
       setTitle('Done', '#/c/' + C.code); view.scrollTop = 0;
-      const what = this.mode === 'lesson' && this.unit ? esc(this.unit.title) : this.mode === 'practice' ? 'Practice' : this.mode === 'review' ? 'Review' : this.mode === 'weak' ? 'Weak words' : this.mode === 'listen' ? 'Listening' : this.mode === 'script' ? 'Script' : 'Session';
+      const what = this.mode === 'lesson' && this.unit ? esc(this.unit.title) : this.mode === 'practice' ? 'Practice' : this.mode === 'review' ? 'Review' : this.mode === 'weak' ? 'Weak words' : this.mode === 'listen' ? 'Listening' : this.mode === 'script' ? 'Script' : this.mode === 'vocab' && this.set ? 'Vocabulary · ' + esc(this.set.title) : this.mode === 'vocabreview' ? 'Vocabulary review' : 'Session';
       view.innerHTML = `<div class="wrap fade summary"><div class="cap">${what}</div><div class="num">${acc}<span style="font-size:.5em;color:var(--muted)">%</span></div><p class="muted">${plural(this.total, 'answer')} · ${fmtMin(secs) === '0 min' ? secs + ' s' : fmtMin(secs)}</p><p class="enc">${enc}</p><p class="lines">${lines.join(' ')}</p>
         ${missed.length ? `<div class="lookagain"><h3>Worth another look</h3>${missed.map(it => `<div class="leech">${spkBtn(C.code, it.l2)}<span class="grow"><span class="l2">${esc(C.disp(it))}</span> <span class="muted">${esc(Gen.glossList(it.l1)[0])}</span></span></div>`).join('')}</div>` : ''}
-        <div class="btnrow" style="justify-content:center">${this.mode === 'lesson' || this.mode === 'practice' ? `<a class="btn primary" href="#/c/${C.code}/lesson/${nu.id}">${nu.id === (this.unit || {}).id ? 'Continue this unit' : 'Next: ' + esc(nu.title)}</a>` : `<a class="btn primary" href="#/c/${C.code}/lesson/${nu.id}">Lesson: ${esc(nu.title)}</a>`}${st.due ? `<a class="btn" href="#/c/${C.code}/review">Review ${st.due} due</a>` : ''}${this.mode === 'script' ? `<a class="btn" href="#/c/${C.code}/script/learn">Again</a>` : ''}${this.mode === 'listen' ? `<a class="btn" href="#/c/${C.code}/listen/go">Keep listening</a>` : ''}<a class="btn ghost" href="#/c/${C.code}">Done</a></div></div>`;
+        <div class="btnrow" style="justify-content:center">${this.mode === 'vocab' || this.mode === 'vocabreview' ? `${this.set && vocabSetStats(this.set).fresh ? `<a class="btn primary" href="#/c/${C.code}/vocab/${encodeURIComponent(this.set.id)}">Continue ${esc(this.set.title)}</a>` : ''}<a class="btn${this.set && vocabSetStats(this.set).fresh ? '' : ' primary'}" href="#/c/${C.code}/vocab">All sets</a>` : this.mode === 'lesson' || this.mode === 'practice' ? `<a class="btn primary" href="#/c/${C.code}/lesson/${nu.id}">${nu.id === (this.unit || {}).id ? 'Continue this unit' : 'Next: ' + esc(nu.title)}</a>` : `<a class="btn primary" href="#/c/${C.code}/lesson/${nu.id}">Lesson: ${esc(nu.title)}</a>`}${st.due ? `<a class="btn" href="#/c/${C.code}/review">Review ${st.due} due</a>` : ''}${this.mode === 'script' ? `<a class="btn" href="#/c/${C.code}/script/learn">Again</a>` : ''}${this.mode === 'listen' ? `<a class="btn" href="#/c/${C.code}/listen/go">Keep listening</a>` : ''}<a class="btn ghost" href="#/c/${C.code}">Done</a></div></div>`;
     }
   }
   // taps that arrive during a session's lockout never reach the exercise
@@ -576,6 +627,7 @@
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeunload', () => { for (const k in Store.S.progress) Store.saveProgress(k, true); });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('sw.js').catch(() => { }); }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });   // ask the browser not to evict progress under storage pressure
   // apply per-course display preference (marks on/off) by wrapping disp when a course loads
   const origLoad = SERMO.load; SERMO.load = async code => { const [c] = await Promise.all([origLoad(code), AudioKit.manifest(code)]); if (!c._wrapped) { c._wrapped = true; const d = c.disp; c.disp = x => (S.showMarks[code] === false ? (x && x.l2) || '' : d(x)); } return c; };
   route();

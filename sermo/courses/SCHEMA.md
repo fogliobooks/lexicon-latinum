@@ -67,7 +67,10 @@ SERMO.addUnits('fr', [
       {
         id: 'fr.g.tu-vous',         // unique across the course
         title: 'tu and vous',
-        body: 'Lite markdown, see §4. Paragraphs, **bold**, *italic*, bullet lists and tables.'
+        body: 'Lite markdown, see §4. Paragraphs, **bold**, *italic*, bullet lists and tables.',
+        checks: [                   // optional, 1–3 quick questions shown under the note (two or three options each)
+          { q: 'Which form means "on the island"?', options: ['in īnsulā', 'in īnsulam', 'in īnsulae'], answer: 0, why: 'The long -ā is the ablative; in + ablative says where.' }
+        ]
       }
     ],
     items: [ ... ],                 // §2.1, 12–22 per unit
@@ -133,6 +136,24 @@ but each sentence must list at least one item id. Avoid proper names that are al
 language's own punctuation conventions (« », „ “, French spaces before ? ! ; :). Every unit should
 include a few questions and a few first-person sentences so the learner practises speaking about
 themselves.
+
+### 2.3 Vocabulary builder sets (optional)
+
+A course may add themed word sets for the "Vocabulary builder": easy recognition exercises (meet, choose
+the meaning, choose the word, listen, match) scheduled with the same spaced repetition as the course,
+under their own keys (`v:<id>`). List the files in `index.js` after the unit files.
+
+```js
+SERMO.addVocab('la', [
+  { id: 'la.v.aves', title: 'Birds', titleL2: 'Avēs', blurb: 'One sentence on the set.',
+    words: [
+      { id: 'la.v.aquila', l2: 'aquila', show: 'aquila', l1: 'eagle', pos: 'n', gender: 'f', forms: { 'gen. sg.': 'aquilae' }, note: 'optional' }
+    ] }
+]);
+```
+
+Word fields are those of §2.1 (`show` is required when the course has a display field). Ids start with
+`<code>.v.`; glosses must be distinct within a set so multiple choice is fair. 24–32 words per set.
 
 ## 3. Script packs (`sermo/scripts/<id>.js`)
 

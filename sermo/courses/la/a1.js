@@ -9,17 +9,32 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.nom-decl-1-2',
         title: 'Nouns of the first and second declension',
-        body: 'Latin has no articles: **īnsula** means "island", "an island" or "the island" depending on context. Every noun belongs to a declension (a pattern of endings) and has a gender. The first declension ends in **-a** and is mostly feminine; the second ends in **-us** (masculine) or **-um** (neuter).\n\n| | 1st (f) | 2nd (m) | 2nd (n) |\n|---|---|---|---|\n| singular | īnsul**a** | fluvi**us** | oppid**um** |\n| plural | īnsul**ae** | fluvi**ī** | oppid**a** |\n\nAdjectives such as **magnus, magna, magnum** take the ending of the gender and number of their noun: **īnsula magna, fluvius magnus, oppidum magnum; īnsulae magnae, fluviī magnī, oppida magna**.\n\n> A macron (ā, ē, ī, ō, ū) marks a long vowel. It is not a stress mark; it tells you to hold the vowel twice as long. Final **-a** of the nominative is short; the **-ā** after **in** (in Ītali**ā**) is long and belongs to the ablative case, which you will meet properly in unit 4.'
+        body: 'Latin has no words for "a" or "the": **īnsula** is "island", "an island" or "the island". Every noun follows a pattern of endings called a declension. First-declension nouns end in **-a** and are mostly feminine; second-declension nouns end in **-us** (masculine) or **-um** (neuter).\n\n| | 1st (f) | 2nd (m) | 2nd (n) |\n|---|---|---|---|\n| singular | īnsul**a** | fluvi**us** | oppid**um** |\n| plural | īnsul**ae** | fluvi**ī** | oppid**a** |\n\nAdjectives take the ending that matches their noun:\n\n- **īnsula magna** a big island\n- **fluvius magnus** a big river\n- **oppida magna** big towns\n\n> A macron (ā, ē, ī, ō, ū) marks a long vowel: hold it a little longer.',
+        checks: [
+          { q: 'Which is the plural of "oppidum"?', options: ['oppidī', 'oppida', 'oppidae'], answer: 1, why: 'Neuter nouns in -um make their plural in -a.' },
+          { q: 'Pick the right form: "fluviī ___" (big rivers).', options: ['magnī', 'magna', 'magnae'], answer: 0, why: 'fluviī is masculine plural, so the adjective takes -ī.' },
+          { q: 'What does "īnsula" mean?', options: ['the island', 'an island', 'both are possible'], answer: 2, why: 'Latin has no words for "a" or "the".' }
+        ]
       },
       {
         id: 'la.g.est-sunt',
         title: 'est and sunt; word order',
-        body: '**est** means "is" or "there is", **sunt** "are" or "there are". The verb usually stands at the end of a Latin sentence, but it can go anywhere: **Rōma in Ītaliā est** and **Rōma est in Ītaliā** are both correct. Word order carries emphasis, not grammar.\n\n- **Sicilia īnsula est.** Sicily is an island.\n- **In Ītaliā multa oppida sunt.** There are many towns in Italy.\n\n**in** with the ablative (**-ā**, **-ō**) means "in" or "on": **in Ītaliā, in oppidō, in imperiō Rōmānō**. Negation is **nōn** placed before the word it denies: **Rōma nōn in Graeciā est, sed in Ītaliā.**'
+        body: '**est** means "is" or "there is", **sunt** "are" or "there are". The verb usually stands at the end of a Latin sentence, but it can go anywhere: **Rōma in Ītaliā est** and **Rōma est in Ītaliā** are both correct. Word order carries emphasis, not grammar.\n\n- **Sicilia īnsula est.** Sicily is an island.\n- **In Ītaliā multa oppida sunt.** There are many towns in Italy.\n\n**in** with the ablative (**-ā**, **-ō**) means "in" or "on": **in Ītaliā, in oppidō, in imperiō Rōmānō**. Negation is **nōn** placed before the word it denies: **Rōma nōn in Graeciā est, sed in Ītaliā.**',
+        checks: [
+          { q: '"In Ītaliā multa oppida ___."', options: ['est', 'sunt'], answer: 1, why: 'oppida is plural, so the verb is sunt, "there are".' },
+          { q: '"Rome is not in Greece": where does nōn go?', options: ['Rōma nōn in Graeciā est', 'Rōma in Graeciā est nōn'], answer: 0, why: 'nōn stands before the word it denies, never at the end.' },
+          { q: 'Is "Rōma est in Ītaliā" correct Latin?', options: ['No, est must come last', 'Yes, word order is free'], answer: 1, why: 'The verb is usually last but may stand anywhere.' }
+        ]
       },
       {
         id: 'la.g.questions-ne',
         title: 'Asking questions: -ne, ubi, quid',
-        body: 'A yes/no question is made by attaching **-ne** to the first word, usually the verb: **Estne Rōma in Ītaliā?** "Is Rome in Italy?" Latin has no single word for "yes"; the natural answer repeats the verb: **Est.** / **Nōn est.**\n\n- **Ubi est Rōma?** Where is Rome?\n- **Quid est Sicilia?** What is Sicily? — **Sicilia īnsula est.**\n\n**quoque** ("also") follows the word it belongs to: **Sicilia quoque īnsula est.**'
+        body: 'A yes/no question is made by attaching **-ne** to the first word, usually the verb: **Estne Rōma in Ītaliā?** "Is Rome in Italy?" Latin has no single word for "yes"; the natural answer repeats the verb: **Est.** / **Nōn est.**\n\n- **Ubi est Rōma?** Where is Rome?\n- **Quid est Sicilia?** What is Sicily? — **Sicilia īnsula est.**\n\n**quoque** ("also") follows the word it belongs to: **Sicilia quoque īnsula est.**',
+        checks: [
+          { q: 'How do you ask "Is Sicily an island?"', options: ['Sicilia īnsula est?', 'Estne Sicilia īnsula?', 'Ne Sicilia īnsula est?'], answer: 1, why: '-ne is attached to the first word, usually the verb.' },
+          { q: 'What does "Ubi est Rōma?" mean?', options: ['What is Rome?', 'Is Rome an island?', 'Where is Rome?'], answer: 2, why: 'ubi asks "where"; quid asks "what".' },
+          { q: 'Where does "quoque" go in "Sicily is also an island"?', options: ['Sicilia quoque īnsula est', 'Quoque Sicilia īnsula est'], answer: 0, why: 'quoque follows the word it belongs to.' }
+        ]
       }
     ],
     items: [
@@ -86,12 +101,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.genitive-1-2',
         title: 'The genitive: whose?',
-        body: 'The genitive case answers **cuius?** "whose?" and corresponds to English "of" or the possessive **-\'s**: **fīlius Iūliī** "the son of Iulius, Iulius\' son". It needs no preposition.\n\n| | 1st | 2nd m | 2nd n |\n|---|---|---|---|\n| nom. sg. | puella | servus | oppidum |\n| gen. sg. | puell**ae** | serv**ī** | oppid**ī** |\n| nom. pl. | puellae | servī | oppida |\n| gen. pl. | puell**ārum** | serv**ōrum** | oppid**ōrum** |\n\nThe genitive usually follows its noun (**fīlia Aemiliae**) but may precede it for emphasis (**Iūliī fīlia**). A few masculine nouns of the second declension have no **-us**: **puer** (gen. **puerī**), **vir** (gen. **virī**).'
+        body: 'The genitive case answers **cuius?** "whose?" and corresponds to English "of" or the possessive **-\'s**: **fīlius Iūliī** "the son of Iulius, Iulius\' son". It needs no preposition.\n\n| | 1st | 2nd m | 2nd n |\n|---|---|---|---|\n| nom. sg. | puella | servus | oppidum |\n| gen. sg. | puell**ae** | serv**ī** | oppid**ī** |\n| nom. pl. | puellae | servī | oppida |\n| gen. pl. | puell**ārum** | serv**ōrum** | oppid**ōrum** |\n\nThe genitive usually follows its noun (**fīlia Aemiliae**) but may precede it for emphasis (**Iūliī fīlia**). A few masculine nouns of the second declension have no **-us**: **puer** (gen. **puerī**), **vir** (gen. **virī**).',
+        checks: [
+          { q: 'Which form says "of the girl"?', options: ['puellam', 'puellae', 'puellā'], answer: 1, why: 'The genitive singular of the first declension ends in -ae.' },
+          { q: 'Translate "the master of the slaves".', options: ['dominus servōrum', 'dominus servī', 'dominus servōs'], answer: 0, why: '-ōrum is the genitive plural of the second declension.' },
+          { q: 'What is the genitive of "puer"?', options: ['puerus', 'puerī'], answer: 1, why: 'puer has no -us, but its genitive is regular: puerī.' }
+        ]
       },
       {
         id: 'la.g.sum-ego-tu',
         title: 'ego sum, tu es; meus and tuus',
-        body: 'The verb **sum** "I am" is irregular. Because the ending already shows the person, the pronouns **ego** and **tū** are added only for emphasis or contrast.\n\n| | singular | plural |\n|---|---|---|\n| 1st | **sum** I am | **sumus** we are |\n| 2nd | **es** you are | **estis** you are |\n| 3rd | **est** he/she/it is | **sunt** they are |\n\n**meus, -a, -um** "my" and **tuus, -a, -um** "your" are adjectives: they agree with the thing possessed, not with the owner. **fīlius meus** my son, **fīlia mea** my daughter, **servī tuī** your slaves.\n\n> **-que** attached to a word means "and" joining it to what precedes: **pater māterque** = **pater et māter**.'
+        body: 'The verb **sum** "I am" is irregular. Because the ending already shows the person, the pronouns **ego** and **tū** are added only for emphasis or contrast.\n\n| | singular | plural |\n|---|---|---|\n| 1st | **sum** I am | **sumus** we are |\n| 2nd | **es** you are | **estis** you are |\n| 3rd | **est** he/she/it is | **sunt** they are |\n\n**meus, -a, -um** "my" and **tuus, -a, -um** "your" are adjectives: they agree with the thing possessed, not with the owner. **fīlius meus** my son, **fīlia mea** my daughter, **servī tuī** your slaves.\n\n> **-que** attached to a word means "and" joining it to what precedes: **pater māterque** = **pater et māter**.',
+        checks: [
+          { q: '"Who are you?" — "___ Mārcus."', options: ['Es', 'Est', 'Sum'], answer: 2, why: 'The answer is "I am": sum.' },
+          { q: 'Pick the right form: "fīlia ___" (my daughter).', options: ['meus', 'mea', 'meum'], answer: 1, why: 'meus agrees with fīlia, which is feminine.' },
+          { q: 'What does "pater māterque" mean?', options: ['father and mother', 'father or mother'], answer: 0, why: '-que attached to a word means "and".' }
+        ]
       }
     ],
     items: [
@@ -158,17 +183,31 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.accusative-1-2',
         title: 'The accusative: the object',
-        body: 'The person or thing that the action is done to stands in the accusative case. Because the ending shows the role, word order is free; the verb normally comes last.\n\n| | 1st | 2nd m | 2nd n |\n|---|---|---|---|\n| nom. sg. | puella | servus | oppidum |\n| acc. sg. | puell**am** | serv**um** | oppid**um** |\n| nom. pl. | puellae | servī | oppida |\n| acc. pl. | puell**ās** | serv**ōs** | oppid**a** |\n\n- **Mārcus Iūliam pulsat.** Marcus hits Iulia.\n- **Iūlia Mārcum pulsat.** Iulia hits Marcus.\n- **Mārcum Iūlia pulsat.** It is Marcus that Iulia hits.\n\nNeuter nouns have the same form in the nominative and the accusative, in both numbers. Adjectives follow: **puerum improbum, puellās laetās**.'
+        body: 'The person or thing the action is done to stands in the accusative. The ending shows the role, so word order is free; the verb usually comes last.\n\n| | 1st | 2nd m | 2nd n |\n|---|---|---|---|\n| nom. sg. | puella | servus | oppidum |\n| acc. sg. | puell**am** | serv**um** | oppid**um** |\n| nom. pl. | puellae | servī | oppida |\n| acc. pl. | puell**ās** | serv**ōs** | oppid**a** |\n\n- **Mārcus Iūliam pulsat.** Marcus hits Iulia.\n- **Iūlia Mārcum pulsat.** Iulia hits Marcus.\n- **Mārcum Iūlia pulsat.** It is Marcus that Iulia hits.\n\nNeuter nouns look the same as subject and object. Adjectives match their noun: **puerum improbum**, **puellās laetās**.',
+        checks: [
+          { q: 'Who is hit in "Iūliam Mārcus pulsat"?', options: ['Marcus', 'Iulia'], answer: 1, why: 'Iūliam is accusative, the object; word order does not decide.' },
+          { q: 'Choose the object: "Puella ___ videt." (the slaves)', options: ['servī', 'servōrum', 'servōs'], answer: 2, why: 'The accusative plural of the second declension is -ōs.' },
+          { q: 'Pick the accusative of "oppidum".', options: ['oppidum', 'oppidam', 'oppidō'], answer: 0, why: 'Neuters have the same form as subject and object.' }
+        ]
       },
       {
         id: 'la.g.present-3rd-person',
         title: 'The present tense: he/she/it and they',
-        body: 'The ending **-t** means "he, she or it ...s"; **-nt** means "they ...". Latin needs no pronoun subject. The vowel before the ending depends on the conjugation (the verb\'s class), which you recognise from the infinitive.\n\n| conjugation | infinitive | he/she | they |\n|---|---|---|---|\n| 1st (ā) | cant**āre** | cant**at** | cant**ant** |\n| 2nd (ē) | rīd**ēre** | rīd**et** | rīd**ent** |\n| 3rd (consonant) | dīc**ere** | dīc**it** | dīc**unt** |\n| 4th (ī) | dorm**īre** | dorm**it** | dorm**iunt** |\n\n**Puella cantat.** The girl sings / is singing. Latin has one present tense for both English forms.\n\n> Learn each verb with its infinitive: **amō, amāre; videō, vidēre; veniō, venīre**. In this course verbs are listed by the first-person form (amō "I love") and the infinitive is given in the forms table.'
+        body: 'The ending **-t** means "he, she or it ...s", and **-nt** means "they ...". No pronoun is needed. The vowel before the ending depends on the verb\'s conjugation (its class), which you can see in the infinitive.\n\n| conjugation | infinitive | he/she | they |\n|---|---|---|---|\n| 1st (ā) | cant**āre** | cant**at** | cant**ant** |\n| 2nd (ē) | rīd**ēre** | rīd**et** | rīd**ent** |\n| 3rd | dīc**ere** | dīc**it** | dīc**unt** |\n| 4th (ī) | dorm**īre** | dorm**it** | dorm**iunt** |\n\n- **Puella cantat.** The girl sings / is singing.\n- **Puerī rīdent.** The boys laugh.\n\n> Learn each verb with its infinitive: **amō, amāre; videō, vidēre; veniō, venīre**.',
+        checks: [
+          { q: 'What does "puerī rīdent" mean?', options: ['The boy laughs', 'The boys laugh', 'The boys are sleeping'], answer: 1, why: '-nt means "they"; rīdēre is "to laugh".' },
+          { q: '"The girls are sleeping": puellae ___.', options: ['dormit', 'dormant', 'dormiunt'], answer: 2, why: 'dormīre is 4th conjugation: the they-form is -iunt.' },
+          { q: 'Which infinitive goes with "videt"?', options: ['vidāre', 'vidēre', 'vidīre'], answer: 1, why: 'videō is 2nd conjugation: infinitive in -ēre.' }
+        ]
       },
       {
         id: 'la.g.cur-quia',
         title: 'cur? and quia',
-        body: '**Cūr** asks "why?"; the answer begins with **quia** "because".\n\n- **Cūr Iūlia plōrat?** Why is Iulia crying?\n- **Iūlia plōrat, quia Mārcus eam pulsat.** Iulia is crying because Marcus is hitting her.\n\n**neque** (or **nec**) means "and not, nor": **Dāvus dormit neque dominum audit.** Davus is asleep and does not hear his master. **neque ... neque** = "neither ... nor". **iam** means "already" or "now (at last)": **Iam Iūlia nōn plōrat.**'
+        body: '**Cūr** asks "why?"; the answer begins with **quia** "because".\n\n- **Cūr Iūlia plōrat?** Why is Iulia crying?\n- **Iūlia plōrat, quia Mārcus eam pulsat.** Iulia is crying because Marcus is hitting her.\n\n**neque** (or **nec**) means "and not, nor": **Dāvus dormit neque dominum audit.** Davus is asleep and does not hear his master. **neque ... neque** = "neither ... nor". **iam** means "already" or "now (at last)": **Iam Iūlia nōn plōrat.**',
+        checks: [
+          { q: '"Cūr Iūlia plōrat?" The answer begins with…', options: ['quia', 'cūr', 'iam'], answer: 0, why: 'quia "because" answers cūr "why".' },
+          { q: 'What does "neque" mean?', options: ['and also', 'and not', 'already'], answer: 1, why: 'neque (nec) is "and not, nor".' }
+        ]
       }
     ],
     items: [
@@ -233,12 +272,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.ablative-prepositions',
         title: 'The ablative with prepositions',
-        body: 'After the prepositions **in** "in, on", **ab/ā** "from, away from", **ex/ē** "out of", **cum** "with" and **sine** "without" the noun stands in the ablative case.\n\n| | 1st | 2nd m | 2nd n |\n|---|---|---|---|\n| abl. sg. | vīll**ā** | hort**ō** | cubicul**ō** |\n| abl. pl. | vīll**īs** | hort**īs** | cubicul**īs** |\n\n- **Iūlius in vīllā habitat.** Iulius lives in a country house.\n- **Mārcus ex hortō venit.** Marcus comes out of the garden.\n- **Aemilia cum fīliā in hortō est.** Aemilia is in the garden with her daughter.\n\nOther prepositions take the accusative: **ad** "to, towards", **per** "through", and **in** when it means "into": **Mārcus in hortum venit** (into the garden) but **Mārcus in hortō est** (in the garden). Before a vowel use **ab** and **ex**; before a consonant **ā** and **ē** are also common (**ā vīllā, ē cubiculō**).'
+        body: 'After **in** "in, on", **ab/ā** "from", **ex/ē** "out of", **cum** "with" and **sine** "without", the noun stands in the ablative.\n\n| | 1st | 2nd m | 2nd n |\n|---|---|---|---|\n| abl. sg. | vīll**ā** | hort**ō** | cubicul**ō** |\n| abl. pl. | vīll**īs** | hort**īs** | cubicul**īs** |\n\n- **Iūlius in vīllā habitat.** Iulius lives in a country house.\n- **Mārcus ex hortō venit.** Marcus comes out of the garden.\n- **Aemilia cum fīliā in hortō est.** Aemilia is in the garden with her daughter.\n\n**ad** "to" and **per** "through" take the accusative, and so does **in** when it means "into": **in hortum venit** (into the garden), but **in hortō est** (in the garden).',
+        checks: [
+          { q: 'Which form says "in the garden"?', options: ['in hortum', 'in hortō', 'in hortī'], answer: 1, why: 'in + ablative says where something is; -ō is the ablative of hortus.' },
+          { q: '"With her daughter": cum ___.', options: ['fīliā', 'fīliam', 'fīliae'], answer: 0, why: 'cum takes the ablative; the long -ā marks it.' },
+          { q: '"Marcus goes into the garden." Which is right?', options: ['in hortō', 'in hortum'], answer: 1, why: 'Movement into takes in + accusative.' }
+        ]
       },
       {
         id: 'la.g.imperative-vocative',
         title: 'Commands and addressing people',
-        body: 'The imperative gives an order. The singular is the present stem alone; the plural adds **-te**.\n\n| | 1st conj. | 2nd conj. | 3rd conj. | 4th conj. |\n|---|---|---|---|---|\n| one person | vocā! | tacē! | dīc! (dūc, fac, fer) | venī! |\n| several | vocāte! | tacēte! | dīcite! | venīte! |\n\nThe person addressed stands in the vocative case, which is identical to the nominative except in the second declension singular: **-us** becomes **-e** (**Mārce!**, **domine!**) and **-ius** becomes **-ī** (**Iūlī!**, **fīlī!**). **meus** has the vocative **mī**: **mī fīlī!** "my son!".\n\n- **Venī, Iūlia!** Come, Iulia!\n- **Tacēte, puerī!** Be quiet, boys!\n- **Salvē, Mārce!** Hello, Marcus! **Valē, Aemilia!** Goodbye, Aemilia!'
+        body: 'The imperative gives an order. For one person use the bare stem; for several add **-te**.\n\n| 1st conj. | 2nd conj. | 3rd conj. | 4th conj. |\n|---|---|---|---|\n| vocā! vocāte! | tacē! tacēte! | dīc! dīcite! | venī! venīte! |\n\nThe person you speak to stands in the vocative, which is the same as the nominative except for second-declension **-us**, which becomes **-e**, and **-ius**, which becomes **-ī**: **Mārce!**, **domine!**, **Iūlī!**, **mī fīlī!** (my son!).\n\n- **Venī, Iūlia!** Come, Iulia!\n- **Tacēte, puerī!** Be quiet, boys!\n- **Salvē, Mārce! Valē, Aemilia!** Hello, Marcus! Goodbye, Aemilia!',
+        checks: [
+          { q: 'Tell several boys to be quiet.', options: ['Tacē, puerī!', 'Tacēte, puerī!'], answer: 1, why: 'The plural imperative adds -te.' },
+          { q: 'How do you address Marcus?', options: ['Mārcus!', 'Mārcum!', 'Mārce!'], answer: 2, why: 'Second-declension -us becomes -e in the vocative.' },
+          { q: 'Tell Iulia to come.', options: ['Venī, Iūlia!', 'Venīte, Iūlia!', 'Venit, Iūlia!'], answer: 0, why: 'One person: bare stem venī; venīte is for several.' }
+        ]
       }
     ],
     items: [
@@ -306,12 +355,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.decl-3',
         title: 'The third declension',
-        body: 'Third-declension nouns can be masculine, feminine or neuter and have many different nominatives, so each must be learnt with its genitive, which shows the stem: **pāstor, pāstōris; urbs, urbis; homō, hominis; nōmen, nōminis**. The endings are then the same for masculine and feminine; neuters differ in the nominative and accusative.\n\n| | m/f | | neuter | |\n|---|---|---|---|---|\n| nom. sg. | pāstor | urbs | nōmen | |\n| acc. sg. | pāstōr**em** | urb**em** | nōmen | |\n| gen. sg. | pāstōr**is** | urb**is** | nōmin**is** | |\n| abl. sg. | pāstōr**e** | urb**e** | nōmin**e** | |\n| nom. pl. | pāstōr**ēs** | urb**ēs** | nōmin**a** | |\n| acc. pl. | pāstōr**ēs** | urb**ēs** | nōmin**a** | |\n| gen. pl. | pāstōr**um** | urb**ium** | nōmin**um** | |\n| abl. pl. | pāstōr**ibus** | urb**ibus** | nōmin**ibus** | |\n\nNouns like **urbs**, with a stem ending in two consonants, and nouns with equal syllables in nominative and genitive (**ovis, ovis; canis, canis**) have **-ium** in the genitive plural. First- and second-declension adjectives keep their own endings: **pāstor bonus, urbs magna, ovēs multae**.'
+        body: 'Third-declension nouns have many different nominatives, so learn each with its genitive, which shows the stem: **pāstor, pāstōris; urbs, urbis; nōmen, nōminis**. Masculine and feminine share endings; neuters differ in the nominative and accusative.\n\n| | pāstor (m) | urbs (f) | nōmen (n) |\n|---|---|---|---|\n| nom. sg. | pāstor | urbs | nōmen |\n| acc. sg. | pāstōr**em** | urb**em** | nōmen |\n| gen. sg. | pāstōr**is** | urb**is** | nōmin**is** |\n| abl. sg. | pāstōr**e** | urb**e** | nōmin**e** |\n| nom./acc. pl. | pāstōr**ēs** | urb**ēs** | nōmin**a** |\n\nPlural endings: genitive **-um** (**pāstōrum**, but **urbium**), ablative **-ibus** (**pāstōribus**).\n\n- **Pāstor ovēs videt.** The shepherd sees the sheep.\n- **Nōmen pāstōris Iūlius est.** The shepherd\'s name is Iulius.',
+        checks: [
+          { q: 'Which is the accusative singular of "pāstor"?', options: ['pāstōris', 'pāstōrem', 'pāstōre'], answer: 1, why: 'The third-declension accusative singular ends in -em.' },
+          { q: 'What does "Nōmen pāstōris Iūlius est" mean?', options: ['The shepherd is called Iulius', 'The shepherd sees Iulius'], answer: 0, why: 'pāstōris is genitive: "the name of the shepherd".' },
+          { q: '"The shepherd sees the sheep (plural)": pāstor ___ videt.', options: ['ovis', 'ovem', 'ovēs'], answer: 2, why: 'Masculine and feminine plurals end in -ēs as subject and object.' }
+        ]
       },
       {
         id: 'la.g.eo-prepositions-acc',
         title: 'eo "I go" and prepositions of place',
-        body: 'The verb **eō, īre** "to go" is irregular but very common.\n\n| | singular | plural |\n|---|---|---|\n| 1st | eō | īmus |\n| 2nd | īs | ītis |\n| 3rd | it | eunt |\n\nWith the accusative: **ante** "in front of, before", **post** "behind, after", **inter** "between, among", **prope** "near", **ad** "to", **per** "through". With the ablative: **ab**, **ex**, **in**, **cum**, **sine**, and **procul ab** "far from".\n\n- **Canis post ovēs currit.** The dog runs behind the sheep.\n- **Inter montēs via est.** There is a road between the mountains.\n- **Vīlla procul ab urbe est.** The villa is far from the city.'
+        body: 'The verb **eō, īre** "to go" is irregular but very common.\n\n| | singular | plural |\n|---|---|---|\n| 1st | eō | īmus |\n| 2nd | īs | ītis |\n| 3rd | it | eunt |\n\nWith the accusative: **ante** "in front of, before", **post** "behind, after", **inter** "between, among", **prope** "near", **ad** "to", **per** "through". With the ablative: **ab**, **ex**, **in**, **cum**, **sine**, and **procul ab** "far from".\n\n- **Canis post ovēs currit.** The dog runs behind the sheep.\n- **Inter montēs via est.** There is a road between the mountains.\n- **Vīlla procul ab urbe est.** The villa is far from the city.',
+        checks: [
+          { q: 'What does "eunt" mean?', options: ['he goes', 'they go', 'we go'], answer: 1, why: 'eunt is the they-form of eō, īre.' },
+          { q: 'Which preposition takes the ablative?', options: ['post', 'inter', 'procul ab'], answer: 2, why: 'post and inter take the accusative; ab takes the ablative.' },
+          { q: '"The dog runs behind the sheep": canis post ___ currit.', options: ['ovēs', 'ovibus'], answer: 0, why: 'post takes the accusative: ovēs.' }
+        ]
       }
     ],
     items: [
@@ -380,12 +439,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.present-full',
         title: 'The present tense in all persons',
-        body: 'The personal endings are the same for every verb: **-ō** I, **-s** you, **-t** he/she/it, **-mus** we, **-tis** you (plural), **-nt** they. What differs is the vowel between stem and ending.\n\n| | 1st amō | 2nd moneō | 3rd dīcō | 3rd -iō capiō | 4th audiō |\n|---|---|---|---|---|---|\n| ego | am**ō** | mone**ō** | dīc**ō** | capi**ō** | audi**ō** |\n| tū | amā**s** | monē**s** | dīci**s** | capi**s** | audī**s** |\n| is/ea | ama**t** | mone**t** | dīci**t** | capi**t** | audi**t** |\n| nōs | amā**mus** | monē**mus** | dīci**mus** | capi**mus** | audī**mus** |\n| vōs | amā**tis** | monē**tis** | dīci**tis** | capi**tis** | audī**tis** |\n| eī/eae | ama**nt** | mone**nt** | dīc**unt** | capi**unt** | audi**unt** |\n\nThe infinitive ends in **-re**: **amāre, monēre, dīcere, capere, audīre**. Note the short **-ere** of the third conjugation against the long **-ēre** of the second. A verb like **dēbeō** "I must" is followed by an infinitive: **Puer patrem audīre dēbet.**'
+        body: 'Every verb uses the same personal endings; only the vowel before them changes.\n\n| | singular | plural |\n|---|---|---|\n| I / we | **-ō** | **-mus** |\n| you | **-s** | **-tis** |\n| he, she, it / they | **-t** | **-nt** |\n\n- 1st: **amō, amās, amat, amāmus, amātis, amant**\n- 2nd: **moneō, monēs, monet, monēmus, monētis, monent**\n- 3rd: **dīcō, dīcis, dīcit, dīcimus, dīcitis, dīcunt**\n- 4th: **audiō, audīs, audit, audīmus, audītis, audiunt**\n\nVerbs like **capiō** mix the 3rd and 4th: **capiō, capis, capit, capimus, capitis, capiunt**.\n\n- **Quid dīcis?** What are you saying?\n- **Puer patrem audīre dēbet.** The boy must listen to his father. (**dēbeō** "I must" takes an infinitive)',
+        checks: [
+          { q: 'What does "labōrāmus" mean?', options: ['you work', 'we work', 'they work'], answer: 1, why: '-mus is the "we" ending.' },
+          { q: '"You (one person) are drinking wine": vīnum ___.', options: ['bibis', 'bibitis', 'bibit'], answer: 0, why: '-s is "you" singular; -tis is plural.' },
+          { q: 'Pick the right form: "puerī ___" (the boys take).', options: ['capunt', 'capent', 'capiunt'], answer: 2, why: 'capiō mixes 3rd and 4th: the they-form is capiunt.' }
+        ]
       },
       {
         id: 'la.g.personal-pronouns',
         title: 'Personal pronouns',
-        body: 'Pronouns are used as subject only for emphasis or contrast (**ego laborō, tū dormīs**); as objects they are essential.\n\n| | I | you | we | you (pl.) |\n|---|---|---|---|---|\n| nom. | ego | tū | nōs | vōs |\n| acc. | mē | tē | nōs | vōs |\n| dat. | mihi | tibi | nōbīs | vōbīs |\n| abl. | mē | tē | nōbīs | vōbīs |\n\n- **Videsne mē?** Do you see me?\n- **Māter nōs monet.** Mother warns us.\n- **Venī mēcum!** Come with me! (**cum** is attached: mēcum, tēcum, nōbīscum, vōbīscum)\n\n**Vōs** is strictly plural: a Roman addressed one person, however important, as **tū**.'
+        body: 'Pronouns are used as subject only for emphasis (**ego labōrō, tū dormīs**); as objects they are needed.\n\n| | subject | object | to / for |\n|---|---|---|---|\n| I | ego | mē | mihi |\n| you | tū | tē | tibi |\n| we | nōs | nōs | nōbīs |\n| you (pl.) | vōs | vōs | vōbīs |\n\nThe ablative is **mē, tē, nōbīs, vōbīs**; **cum** is attached to it: **mēcum, tēcum, nōbīscum**.\n\n- **Vidēsne mē?** Do you see me?\n- **Māter nōs monet.** Mother warns us.\n- **Venī mēcum!** Come with me!\n\n> **vōs** is always plural: one person is **tū**, however important.',
+        checks: [
+          { q: '"Do you see me?"', options: ['Vidēsne ego?', 'Vidēsne mē?'], answer: 1, why: 'The object form of ego is mē.' },
+          { q: '"Come with me!"', options: ['Venī cum ego!', 'Venī mihi!', 'Venī mēcum!'], answer: 2, why: 'cum is attached to the ablative: mēcum.' },
+          { q: '"Mother warns us": māter ___ monet.', options: ['nōs', 'vōs', 'nōbīs'], answer: 0, why: 'nōs is the object form of "we"; nōbīs is "to us".' }
+        ]
       }
     ],
     items: [
@@ -457,12 +526,22 @@ SERMO.addUnits('la', [
       {
         id: 'la.g.dative',
         title: 'The dative: to whom?',
-        body: 'The dative marks the person to whom something is given, said, shown or told. English uses "to" or simply word order (give **him** the book).\n\n| | 1st | 2nd m | 2nd n | 3rd |\n|---|---|---|---|---|\n| dat. sg. | puell**ae** | serv**ō** | oppid**ō** | pāstōr**ī** |\n| dat. pl. | puell**īs** | serv**īs** | oppid**īs** | pāstōr**ibus** |\n\nThe dative plural is always identical to the ablative plural; in the 2nd declension the dative singular is identical to the ablative singular, and in the 1st to the genitive singular. Context decides.\n\n- **Iūlius fīliō librum dat.** Iulius gives his son a book.\n- **Magister discipulīs litterās mōnstrat.** The teacher shows the pupils the letters.\n- **Dā mihi stilum!** Give me the pen! (dative of the pronouns: **mihi, tibi, nōbīs, vōbīs**)\n\nVerbs of giving (**dō**), saying (**dīcō, respondeō, nārrō**) and showing (**mōnstrō**) regularly take a dative.'
+        body: 'The dative marks the person something is given, said or shown **to**.\n\n| | 1st | 2nd | 3rd |\n|---|---|---|---|\n| dat. sg. | puell**ae** | serv**ō** | pāstōr**ī** |\n| dat. pl. | puell**īs** | serv**īs** | pāstōr**ibus** |\n\nThe dative plural always looks like the ablative plural; context decides. Pronouns: **mihi, tibi, nōbīs, vōbīs**.\n\n- **Iūlius fīliō librum dat.** Iulius gives his son a book.\n- **Magister discipulīs litterās mōnstrat.** The teacher shows the pupils the letters.\n- **Dā mihi stilum!** Give me the pen!\n\nVerbs of giving (**dō**), saying (**dīcō, respondeō, nārrō**) and showing (**mōnstrō**) take a dative.',
+        checks: [
+          { q: '"Iulius gives his son a book": Iūlius ___ librum dat.', options: ['fīlium', 'fīliō', 'fīliī'], answer: 1, why: 'The person given to stands in the dative: -ō.' },
+          { q: '"Give me the pen!"', options: ['Dā mihi stilum!', 'Dā mē stilum!'], answer: 0, why: 'mihi is the dative, "to me".' },
+          { q: 'Which is the dative plural of "puella"?', options: ['puellās', 'puellārum', 'puellīs'], answer: 2, why: 'Dative plural -īs, the same as the ablative plural.' }
+        ]
       },
       {
         id: 'la.g.numerals-1-10',
         title: 'Numerals 1–10, 100, 1000',
-        body: '| 1 | ūnus | 6 | sex |\n|---|---|---|---|\n| 2 | duo | 7 | septem |\n| 3 | trēs | 8 | octō |\n| 4 | quattuor | 9 | novem |\n| 5 | quīnque | 10 | decem |\n\n**centum** 100 and **mīlle** 1000 are indeclinable, as are 4–10. Only the first three decline:\n\n| | ūnus (m/f/n) | duo (m/f/n) | trēs (m/f/n) |\n|---|---|---|---|\n| nom. | ūnus, ūna, ūnum | duo, duae, duo | trēs, trēs, tria |\n| acc. | ūnum, ūnam, ūnum | duōs, duās, duo | trēs, trēs, tria |\n| gen. | ūnīus | duōrum, duārum, duōrum | trium |\n| dat./abl. | ūnī / ūnō, ūnā, ūnō | duōbus, duābus, duōbus | tribus |\n\n**Quot?** "how many?" does not change: **Quot discipulī in lūdō sunt?** Numbers from 4 upward are simply placed before the noun: **decem numerī, centum servī**.'
+        body: '| 1 | ūnus | 6 | sex |\n|---|---|---|---|\n| 2 | duo | 7 | septem |\n| 3 | trēs | 8 | octō |\n| 4 | quattuor | 9 | novem |\n| 5 | quīnque | 10 | decem |\n\nOnly 1–3 change their endings to match the noun: **ūnus, ūna, ūnum**; **duo, duae, duo**; **trēs, trēs, tria**. From 4 upwards, and **centum** 100 and **mīlle** 1000, the number never changes.\n\n- **ūna puella, ūnus puer, ūnum oppidum** one girl, one boy, one town\n- **duae puellae, duo puerī, tria oppida** two girls, two boys, three towns\n- **Quot discipulī in lūdō sunt? Decem discipulī.** How many pupils are at school? Ten pupils.',
+        checks: [
+          { q: '"Two girls"?', options: ['duo puellae', 'duae puellae'], answer: 1, why: 'duo changes its ending: duae is feminine.' },
+          { q: '"Three towns"?', options: ['tria oppida', 'trēs oppida'], answer: 0, why: 'The neuter of trēs is tria.' },
+          { q: 'Which numeral changes to match its noun?', options: ['quīnque', 'centum', 'ūnus'], answer: 2, why: 'Only 1–3 decline; from 4 upwards the number never changes.' }
+        ]
       }
     ],
     items: [
