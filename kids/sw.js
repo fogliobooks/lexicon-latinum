@@ -1,5 +1,5 @@
 /* Ciao Gigi service worker: app shell precached, pictures and voices cached as they are used. */
-const VERSION = 'gigi-2026-12-23.1';
+const VERSION = 'gigi-2026-12-24.1';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'mascot.js', 'sfx.js', 'content/kids.js', 'content/it.js', 'audio/manifest.json', 'manifest.webmanifest', 'icon.svg', 'fonts/Nunito-400-800-latin.woff2', 'fonts/Nunito-400-800-latin-ext.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k.startsWith('gigi-')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

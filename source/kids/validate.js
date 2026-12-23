@@ -15,6 +15,11 @@ for (const t of L.topics) {
   if ((t.sentences || []).length < 3) { console.log('  few sentences in', t.id); err++; }
 }
 for (const p of L.praise.concat(L.again, L.extra || [])) voiced('it', p);
+const sids = new Set(); let pages = 0;
+for (const st of L.stories || []) { if (sids.has(st.id)) { console.log('dup story', st.id); err++; } sids.add(st.id); voiced('it', st.title); st.cover.forEach(pic); if (st.pages.length < 6) { console.log('short story', st.id); err++; }
+  for (const pg of st.pages) { pages++; pg.pics.forEach(pic); voiced('it', pg.it); voiced('it-slow', pg.it); voiced('en', pg.en); if (!pg.en) err++; } }
+for (const c of Object.values(L.characters || {})) { pic(c.pic); voiced('it', c.it); }
+console.log(`stories: ${(L.stories || []).length}, pages: ${pages}`);
 for (const l of fs.readFileSync(root + '/source/kids/helper-en.txt', 'utf8').split('\n').filter(Boolean)) voiced('en', l.trim());
 console.log(`kids/it: ${L.topics.length} topics, ${words} words, ${sents} sentences, ${Object.keys(man.it).length + Object.keys(man['it-slow']).length + Object.keys(man.en).length} clips, ${err} errors`);
 process.exit(err ? 1 : 0);
