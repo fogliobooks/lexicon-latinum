@@ -14,19 +14,24 @@ for t in data['topics']:
     for w in t['words']: texts['it'].add(w['it']); texts['it-slow'].add(w['it'])
     for s in t.get('sentences', []): texts['it'].add(s['it']); texts['it-slow'].add(s['it'])
 for p in data['praise'] + data['again'] + data.get('extra', []): texts['it'].add(p)
+for c in data.get('characters', {}).values(): texts['it'].add(c['it'])
+for st in data.get('stories', []):
+    texts['it'].add(st['title'])
+    for pg in st['pages']: texts['it'].add(pg['it']); texts['it-slow'].add(pg['it']); texts['en'].add(pg['en'])
 
-def fname(text): return hashlib.sha1(text.encode()).hexdigest()[:12] + '.mp3'
+EN_VERSION = 'en-v2'  # slower, warmer helper voice
+def fname(kind, text): return hashlib.sha1(((EN_VERSION + ':') if kind == 'en' else '') .encode() + text.encode()).hexdigest()[:12] + '.mp3'
 def params(kind):
     if kind == 'it': return VOICE, '-8%'
     if kind == 'it-slow': return VOICE, '-40%'
-    return 'en-US-AvaNeural', '-5%'
+    return 'en-US-AvaNeural', '-22%'
 
 async def make(sem, kind, text, path):
     voice, rate = params(kind)
     async with sem:
         for attempt in range(6):
             try:
-                await edge_tts.Communicate(text, voice, rate=rate).save(str(path))
+                await edge_tts.Communicate(text, voice, rate=rate, pitch=('+6Hz' if kind == 'en' else '+0Hz')).save(str(path))
                 if path.stat().st_size > 1000: return True
             except Exception as e:
                 err = e
@@ -38,7 +43,7 @@ async def main():
     for kind, ts in texts.items():
         d = root / 'kids/audio' / kind; d.mkdir(parents=True, exist_ok=True); manifest[kind] = {}
         for t in sorted(ts):
-            p = d / fname(t); manifest[kind][t] = fname(t)
+            p = d / fname(kind, t); manifest[kind][t] = fname(kind, t)
             if not p.exists() or p.stat().st_size < 1000: jobs.append(make(sem, kind, t, p))
     print({k: len(v) for k, v in texts.items()}, 'to make:', len(jobs))
     res = await asyncio.gather(*jobs)
