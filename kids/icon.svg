@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><radialGradient id="g" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF1B8"/><stop offset="1" stop-color="#FFC94D"/></radialGradient></defs>
+<rect width="512" height="512" rx="120" fill="url(#g)"/>
+<g transform="translate(76 86) scale(2)">
+<path d="M46 60 l-8 -34 l32 16 z" fill="#F7A54A" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round"/>
+<path d="M134 60 l8 -34 l-32 16 z" fill="#F7A54A" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 56 l-4 -20 l18 9 z" fill="#FFC8DD"/><path d="M130 56 l4 -20 l-18 9 z" fill="#FFC8DD"/>
+<circle cx="90" cy="88" r="48" fill="#F7A54A" stroke="#2B2D42" stroke-width="3"/>
+<path d="M70 46 q6 10 0 20 M90 42 q6 10 0 20 M110 46 q6 10 0 20" fill="none" stroke="#D9822B" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="90" cy="104" rx="26" ry="18" fill="#FFF1D6"/>
+<ellipse cx="72" cy="78" rx="9" ry="11" fill="#2B2D42"/><ellipse cx="108" cy="78" rx="9" ry="11" fill="#2B2D42"/><circle cx="75" cy="74" r="3.2" fill="#fff"/><circle cx="111" cy="74" r="3.2" fill="#fff"/>
+<path d="M84 90 l12 0 l-6 6 z" fill="#F28482" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M90 96 v4 M80 96 q5 7 10 0 q5 7 10 0" fill="none" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+<path d="M36 92 l22 2 M36 104 l22 -3 M144 92 l-22 2 M144 104 l-22 -3" fill="none" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="58" cy="94" rx="8" ry="5" fill="#FFB5C2" opacity=".7"/><ellipse cx="122" cy="94" rx="8" ry="5" fill="#FFB5C2" opacity=".7"/>
+</g>
+<text x="256" y="462" text-anchor="middle" font-family="Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="800" font-size="92" fill="#2B2D42">Ciao!</text>
+</svg>
