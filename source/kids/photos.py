@@ -21,7 +21,7 @@ def fetch(url, data=None, headers=None, tries=6, binary=False):
         except Exception as e:
             asked = getattr(e, 'headers', None) and e.headers.get('Retry-After')
             if getattr(e, 'code', 0) in (400, 404): return b'' if binary else None
-            time.sleep(max(12, int(asked) + 2 if asked and asked.isdigit() else 12) + 4 * i)
+            if i + 1 < tries: time.sleep(max(12, int(asked) + 2 if asked and asked.isdigit() else 12) + 4 * i)
     return None
 
 def thumb_url(name, width):
@@ -36,12 +36,12 @@ def square(im, size):
     return im.crop((left, top, left + s, top + s)).resize((size, size), Image.LANCZOS)
 
 def photo(name):
-    """960px rendition; smaller originals fall back to 500px, then to the file itself."""
-    for width in (960, 500, 0):
-        raw = fetch(thumb_url(name, width), binary=True, tries=6)
+    """Wikimedia serves anonymous scripts only the renditions it already has ready, and refuses the rest.
+    So ask once for each common size, slowly, and take the first that comes; never hammer a refusal."""
+    for width in (500, 960, 330):
+        raw = fetch(thumb_url(name, width), binary=True, tries=1)
+        time.sleep(2)
         if raw: return raw
-        if raw is None: return None      # throttled out, try again on a later run
-        time.sleep(2.5)
     return None
 
 def candidates(work, rounds=PER):
@@ -74,9 +74,7 @@ def candidates(work, rounds=PER):
                 try:
                     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'); im.thumbnail((960, 960)); im.save(p, quality=85); n += 1
                 except Exception as e: print('  bad image', names[i], e)
-            else: print('  gave up', wid, i, flush=True)
-            if n % 20 == 0: print('  ..', n, flush=True)
-            time.sleep(2.5)
+            if n and n % 20 == 0: print('  ..', n, flush=True)
     print('downloaded', n)
 
 def sheets(work):
