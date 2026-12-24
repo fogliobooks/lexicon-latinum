@@ -1,7 +1,8 @@
 /* Little synthesized sounds: no files, no latency. */
 window.Sfx = (() => {
-  let ctx = null;
-  const ac = () => { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } } if (ctx && ctx.state === 'suspended') ctx.resume(); return ctx; };
+  let own = null;
+  /* one audio output shared with the voices */
+  const ac = () => { if (window.Voice) return Voice.wake(); if (!own) { try { own = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { own = null; } } if (own && own.state === 'suspended') own.resume(); return own; };
   function tone(f, t0, dur, type, gain) {
     const c = ac(); if (!c) return;
     const o = c.createOscillator(), g = c.createGain();
